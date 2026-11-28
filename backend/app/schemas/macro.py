@@ -94,6 +94,10 @@ class MacroFinding(ContractModel):
         min_length=1
     )
 
+    passage_ids: list[NonEmptyString] = Field(
+        default_factory=list
+    )
+
 
 class MacroAgentOutput(ContractModel):
     """Output from Macro Analysis Agent."""

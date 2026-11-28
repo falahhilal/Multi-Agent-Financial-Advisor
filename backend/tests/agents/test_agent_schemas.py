@@ -348,6 +348,27 @@ def test_market_view_rejects_duplicate_sector():
 # Macro Agent tests
 # ---------------------------------------------------------------------
 
+def test_macro_finding_accepts_passage_ids():
+    finding = MacroFinding(
+        finding="Inflation trend is moderating",
+        impact="positive",
+        explanation="Recent retrieved evidence supports this trend",
+        source_citation_ids=["src-1"],
+        passage_ids=["passage-1", "passage-2"],
+    )
+
+    assert finding.passage_ids == ["passage-1", "passage-2"]
+
+
+def test_macro_finding_allows_no_passage_ids():
+    finding = MacroFinding(
+        finding="Policy rate remains unchanged",
+        impact="neutral",
+        explanation="The numerical indicator shows no change",
+        source_citation_ids=["src-1"],
+    )
+
+    assert finding.passage_ids == []
 
 def test_macro_input_accepts_timezone_aware_timestamps():
     macro_input = MacroAgentInput(

@@ -27,6 +27,7 @@ Status: Draft v2 — proposed for team review.
 
 ## Important boundaries
 
+- Macro findings may reference supporting retrieved passages through passage_ids. These IDs must resolve against the retrieved passages supplied in MacroAgentInput, which should be retained in the execution audit trace.
 - Macro and Sector must never receive investor questionnaire answers or risk constraints.
 - Debate must not receive Risk Profiler output or investor constraints.
 - Portfolio Constructor must not receive the raw questionnaire, investment capital or existing holdings.
