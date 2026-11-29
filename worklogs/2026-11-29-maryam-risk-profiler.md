@@ -76,3 +76,74 @@ All by Maryam, on branch `maryam/risk-profiler` (from `main` at `70a6533`):
 2. Start the FinBERT work: score the full news archive, do the 60-article
    spot-check, tag articles with companies and sectors.
 3. Raise the contract gaps above with Falah.
+
+---
+
+# Later on 2026-11-29 — FinBERT over the full archive; company and sector tags
+
+**Who:** Maryam Asif
+
+Branch `maryam/finbert` (from `main` at `dc04460`, after
+falahhilal/Multi-Agent-Financial-Advisor#18 merged the Risk Profiler).
+
+## Decisions taken
+
+All by Maryam; open to team review.
+
+1. **Score every news dataset with text**, including the GDELT full text and
+   The Nation archive; skip rows whose `status` is not `ok`. The scores carry
+   `first_public_at` as the point-in-time key (Rule 6).
+2. **Tag articles by keyword rules** (`jobs/config/news_tags.yaml`,
+   `tags-v1`) checked against `psx_v1.yaml`, not by a model. Company names
+   are matched case-insensitively; tickers only in capitals, and not in lines
+   written mostly in capitals.
+3. **Record headline tags separately** (`title_tickers`, `title_sectors`)
+   after finding that most company tags come from daily market reports.
+4. **The spot-check sheet is blind and samples only what the Sector Analyst
+   will use**: market-relevant articles with text, 20 per FinBERT label.
+
+## Work done
+
+All by Maryam:
+
+- `e2b3436` `jobs/news_finbert.py`: two new sources, `status` filter,
+  `first_public_at`; `jobs/news_tags.py` and `jobs/config/news_tags.yaml`
+  (new dataset `news_ticker_tags`), with tests.
+- Headline tags; spot-check sheet moved into `news_tags`.
+- FinBERT run 2026-11-29: 26,327 new scores, 31,730 in total (negative
+  12,440, positive 11,037, neutral 8,253). HF revision `3d49e285`.
+- Tagging run: 31,735 rows, 22,946 distinct articles, 12,349
+  market-relevant, 6,402 naming a universe company, 342 with one in the
+  headline. HF revision `69aae965`.
+- `docs/data-sources.md`: FinBERT entry updated; `news_ticker_tags` added.
+- Checks: `pytest tests` from `backend/` 633 passed; ruff, black and mypy
+  `--strict` clean on the changed job files.
+
+### Datasets touched
+
+| Dataset | Range (first public) | Rows | Gaps / notes |
+|---|---|---|---|
+| `news_finbert_sentiment` | 2016-01-11 to 2026-11-29 | 31,730 | 167 rows not `ok` skipped; 5 Urdu Aaj rows excluded; spot-check not done |
+| `news_ticker_tags` (new) | 2016-01-11 to 2026-11-29 | 31,735 | fewest articles: GATM 71, NETSOL 136, FATIMA 160, NCL 179 |
+| sources (read only) | | RSS 5,303; Aaj 418; GDELT index 8,983; GDELT text 8,946; Nation 8,252 | |
+
+## Problems found
+
+- **Company-specific news is thin.** Over ten years only 342 articles have a
+  universe company in the headline; most company tags are passing mentions
+  in market reports, whose sentiment is the market's, not the company's. The
+  Sector Analyst should lean on sector-level news and headline tags.
+- The first spot-check sample (in the FinBERT job) was mostly non-market and
+  headline-only rows; replaced.
+- The same article scored from its headline (GDELT index) and from its text
+  can get different labels; headline-only inputs are more often neutral.
+- `market_relevant` is loose: any mention of the stock exchange counts.
+- The jobs folder has lint errors in the company files (not changed here).
+
+## Still open
+
+- **Maryam to label the 60-article sheet** (`news/tags/tags-v1/
+  spotcheck_blind.csv`), then compare with `spotcheck_key.csv`.
+- ADR-0005: team to confirm FinBERT stays and update its status.
+- Tell Falah about `news_ticker_tags` for the Sector Analyst, including the
+  "mentioned vs about" caveat.

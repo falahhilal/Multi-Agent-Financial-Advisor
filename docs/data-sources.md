@@ -319,21 +319,74 @@ RSS section above). robots.txt allows the sitemaps and article paths for
 our User-Agent. The same full-text decision applies: private,
 non-commercial academic research, never redistributed.
 
-### news_finbert_sentiment (status: use under review, ADR-0005)
+### news_finbert_sentiment (FinBERT kept on Maryam's task list; ADR-0005 still Proposed)
 
 | | |
 |---|---|
-| Purpose | Headline sentiment labels for the Sector Analyst, as in proposal FR-05. **ADR-0005 (Proposed) drops FinBERT**; until the team decides, this dataset is not used by anything. |
-| Loader | `backend/jobs/news_finbert.py` (run once, 2026-11-09; not scheduled) |
+| Purpose | Article sentiment labels for the Sector Analyst, as in proposal FR-05. Read through `news_ticker_tags`, which joins them to company and sector tags. ADR-0005 (Proposed) would drop FinBERT, but the team's task list keeps it; its status is to be updated. |
+| Loader | `backend/jobs/news_finbert.py` (run on demand: 2026-11-09, 2026-11-29; re-runs score only new rows) |
 | Fetch mode | `reproducible`: derived from the news datasets with a pinned model |
-| Location | HF `news/sentiment/finbert_0bc2ac10_t128/`: `scores.parquet`, `label_by_month.csv`, `spotcheck_sample.csv`, `runs/` |
-| Format | Parquet, one row per (`source_dataset`, `article_id`): `label`, `score_positive`, `score_negative`, `score_neutral`, `input_kind`, `n_input_tokens`, `truncated`, `model_name`, `model_revision`, `max_tokens`, `scored_at` |
+| Location | HF `news/sentiment/finbert_0bc2ac10_t128/`: `scores.parquet`, `label_by_month.csv`, `runs/`. The `spotcheck_*.csv` files there are superseded by the sheet in `news_ticker_tags`. |
+| Format | Parquet, one row per (`source_dataset`, `article_id`): `label`, `score_positive`, `score_negative`, `score_neutral`, `published_at`, `first_public_at` (point-in-time key), `input_kind`, `input_sha256`, `n_input_tokens`, `truncated`, `model_name`, `model_revision`, `max_tokens`, `scored_at`, `run_id` |
 
-5,403 rows (RSS 299, Aaj 413, GDELT 4,691) scored with `ProsusAI/finbert`
-at revision `0bc2ac10` (model licence CC BY-NC-SA 4.0), title + start of
-body, 128 tokens. **Unvalidated:** the 60-row hand spot-check was not done.
-Known symptoms: almost no neutral labels for Aaj (2%); non-market stories
-labelled, often positive. Source datasets were read only.
+31,730 rows scored with `ProsusAI/finbert` at revision `0bc2ac10` (model
+licence CC BY-NC-SA 4.0), title + start of body, 128 tokens (22,044 inputs
+truncated). Rows whose source `status` is not `ok` are skipped (165 GDELT
+full-text, 2 Nation).
+
+| Source | negative | neutral | positive |
+|---|---|---|---|
+| news_rss_articles | 1,750 | 1,878 | 1,675 |
+| news_aaj_psx_archive | 154 | 10 | 249 |
+| news_gdelt_index (title only) | 3,193 | 2,843 | 2,947 |
+| news_gdelt_fulltext | 4,320 | 1,144 | 3,317 |
+| news_nation_archive | 3,023 | 2,378 | 2,849 |
+
+**Unvalidated:** the 60-article hand spot-check has not been done
+(`news_ticker_tags`, `spotcheck_blind.csv`). Known symptoms: almost no
+neutral labels for Aaj (2%); non-market stories are labelled too (filter on
+`market_relevant`); the same article scored from its headline only (GDELT
+index) and from its text (GDELT full text) can get different labels. Source
+datasets were read only.
+
+### news_ticker_tags
+
+| | |
+|---|---|
+| Purpose | Which universe companies and sectors each news article mentions, whether it is about the stock market, and its FinBERT sentiment: the news input for the Sector Analyst (`NewsSentimentItem`). |
+| Loader | `backend/jobs/news_tags.py` (run on demand after `news_finbert`); rules in `backend/jobs/config/news_tags.yaml` (`tags-v1`), checked against `backend/universe/psx_v1.yaml` |
+| Fetch mode | `reproducible`: derived from the news datasets and FinBERT scores |
+| Location | HF `news/tags/tags-v1/`: `tags.parquet`, `articles_by_ticker_year.csv`, `spotcheck_blind.csv`, `spotcheck_key.csv`, `runs/` |
+| Format | Parquet, one row per (`source_dataset`, `article_id`): `url`, `title`, `first_public_at`, `input_kind`, `related_tickers`, `related_sectors`, `title_tickers`, `title_sectors`, `market_relevant`, `is_primary`, `sentiment_label`, `sentiment_score` (P(positive) - P(negative)), `finbert_run`, `tag_rules` |
+| Point-in-time key | `first_public_at` (each source's own key; see the source entries) |
+
+Run 2026-11-29 (Maryam): 31,735 rows; 22,946 distinct articles
+(`is_primary`), of which 12,349 are market-relevant and 6,402 name a
+universe company. Articles naming each sector (primary rows, 2016 to
+2026-11-29): Cement 5,087, Commercial Banks 4,772, Oil & Gas Exploration
+4,639, Fertilizer 4,029, Technology & Communication 2,967, Textile 2,256.
+Every company has articles in most years (`articles_by_ticker_year.csv`);
+the fewest are GATM (71), NETSOL (136), FATIMA (160) and NCL (179).
+
+Known issues, to be handled by whoever reads this dataset:
+
+- **A company tag usually means "mentioned", not "about".** Most tags come
+  from daily market reports that list the day's movers. Only 342 articles
+  name a universe company in the headline (`title_tickers`); those are
+  about the company. Sentiment of a market report is the market's mood, not
+  the company's.
+- `market_relevant` fires on any mention of the PSX, the KSE or "stock
+  exchange", so a few non-market stories pass (e.g. a security cordon near
+  the exchange).
+- Tags are keyword matches, not entity linking. Tested against known false
+  friends (Habib Bank AG Zurich, Habib Metropolitan, Fauji Fertilizer Bin
+  Qasim, "good luck"); ticker symbols count only in capitals and not in
+  lines written mostly in capitals.
+- ENGRO is tagged under Fertilizer as in the universe file
+  (`historical_companies`; delisted January 2025).
+- The hand spot-check sheet (`spotcheck_blind.csv`, 60 articles: 20 per
+  FinBERT label, market-relevant, with text, shuffled, no FinBERT output)
+  is waiting for labels; `spotcheck_key.csv` holds FinBERT's answers.
 
 ### PSX Data Portal announcements and filings: not collected
 
