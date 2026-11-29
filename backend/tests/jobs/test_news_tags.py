@@ -158,6 +158,7 @@ def test_run_tags_dedupes_and_joins_scores(
     nation = rows[("news_nation_archive", "x1")]
     assert nation["related_tickers"] == ["LUCK"]
     assert nation["related_sectors"] == ["Cement"]
+    assert nation["title_tickers"] == ["LUCK"] and nation["title_sectors"] == ["Cement"]
     assert nation["market_relevant"] and nation["is_primary"]
     assert nation["sentiment_label"] == "positive"
     assert nation["sentiment_score"] == pytest.approx(0.65)
@@ -168,7 +169,13 @@ def test_run_tags_dedupes_and_joins_scores(
 
     with (root / "articles_by_ticker_year.csv").open() as fh:
         assert list(csv.DictReader(fh)) == [
-            {"ticker": "LUCK", "sector": "Cement", "year": "2024", "articles": "1"}
+            {
+                "ticker": "LUCK",
+                "sector": "Cement",
+                "year": "2024",
+                "articles": "1",
+                "in_headline": "1",
+            }
         ]
     m = json.loads((tmp_path / "manifests" / "news_ticker_tags.json").read_text())
     assert m["row_count"] == 3

@@ -3,80 +3,98 @@
   "id": "news_finbert_sentiment",
   "stream": "news",
   "dataset": "finbert_sentiment",
-  "source": "ProsusAI/finbert@0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031 over news_rss_articles, news_aaj_psx_archive, news_gdelt_index",
+  "source": "ProsusAI/finbert@0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031 over news_rss_articles, news_aaj_psx_archive, news_gdelt_index, news_gdelt_fulltext, news_nation_archive",
   "fetch_mode": "reproducible",
-  "fetched_at": "2026-11-09T19:10:55Z",
+  "fetched_at": "2026-11-29T12:35:30Z",
   "script": "backend/jobs/news_finbert.py",
-  "git_commit": "30614c7912975e92f0445377dcf1c14cec3b7398",
+  "git_commit": "e2b34368e96036fdd907944e285fc12d058423ab",
   "git_dirty": false,
-  "row_count": 5403,
-  "file_count": 4,
+  "row_count": 31730,
+  "file_count": 5,
   "date_range": {
-    "min": "2017-01-01T02:45:00+00:00",
-    "max": "2026-11-09T11:33:08+00:00"
+    "min": "2016-01-11T02:25:30+00:00",
+    "max": "2026-11-29T11:42:07+00:00"
   },
   "files": [
     {
       "path": "news/sentiment/finbert_0bc2ac10_t128/scores.parquet",
-      "bytes": 368283,
-      "sha256": "4a744300346771c455e54cda1a8433f80733ccc38f3df82a79145883c54504b0"
+      "bytes": 2376801,
+      "sha256": "dc29a9859f86f1deee2560aa177cba1ef6f246af8137182c880c1fe2621ab3a4"
     },
     {
       "path": "news/sentiment/finbert_0bc2ac10_t128/label_by_month.csv",
-      "bytes": 13611,
-      "sha256": "2bc39b1c177f9d07acc2d1571b4c15384ac34880c5d6a03a5d8cf4e0425e244f"
+      "bytes": 45931,
+      "sha256": "0e630a4b36949af915ad1ec3f90ceeac28d5029997089d75439bd266d6c69a93"
     },
     {
-      "path": "news/sentiment/finbert_0bc2ac10_t128/spotcheck_sample.csv",
-      "bytes": 6624,
-      "sha256": "79e1fd66a05ab0d46d7069b9a2fd710fee872ad164f72b10fbd1c5edeec847c6"
+      "path": "news/sentiment/finbert_0bc2ac10_t128/spotcheck_blind.csv",
+      "bytes": 26437,
+      "sha256": "9cf1711ea6b20f9e63d9237a798f3c6e9bb32f0aa882562d8ef78206f87faf76"
     },
     {
-      "path": "news/sentiment/finbert_0bc2ac10_t128/runs/run-20261109T190929Z.json",
-      "bytes": 730,
-      "sha256": "d39e65d7f96770ae36d0c04eb9c74ce6a12cb26a68a33b9b287ebf462123dc39"
+      "path": "news/sentiment/finbert_0bc2ac10_t128/spotcheck_key.csv",
+      "bytes": 1151,
+      "sha256": "0edb787675f74feeda2961758363483f7d9929a5d81aa44e26441271bb9a0dab"
+    },
+    {
+      "path": "news/sentiment/finbert_0bc2ac10_t128/runs/run-20261129T120954Z.json",
+      "bytes": 1040,
+      "sha256": "6f85ef9c1b54a3dbf9f86a526db15f58f1727af992f6e34f54f290c2da96d350"
     }
   ],
   "hf_repo": "fyp-psx-advisor/fyp-data",
   "hf_repo_type": "dataset",
   "hf_path": "news/sentiment/finbert_0bc2ac10_t128/",
-  "hf_revision": "ada7493ea22719d4556ab650e869dd37978bcd5a",
-  "notes": "ProsusAI/finbert at revision 0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031 (model licence CC BY-NC-SA 4.0: non-commercial, share-alike). Input = title + start of body, truncated to 128 tokens; GDELT rows are title only (GDELT titles have tokenised spacing, e.g. 'shares , oil'). FinBERT is English-only and was not trained on Pakistani text: these labels are an UNVALIDATED PROXY until the hand spot-check (spotcheck_sample.csv) is done. Urdu and other non-English rows are excluded. Source datasets are read-only; nothing in them is modified. The same article can appear in more than one source dataset with different inputs; each is scored separately (key: source_dataset + article_id). The RSS feeds include non-market stories (sport, greetings, awards) that FinBERT also labels, often 'positive': filter to market-relevant articles (ticker/sector tagging, not built yet) before using these as a market signal.",
+  "hf_revision": "3d49e2853bb035bf82ef26256cd32ca5b717256e",
+  "notes": "ProsusAI/finbert at revision 0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031 (model licence CC BY-NC-SA 4.0: non-commercial, share-alike). Input = title + start of body, truncated to 128 tokens; GDELT rows are title only (GDELT titles have tokenised spacing, e.g. 'shares , oil'). FinBERT is English-only and was not trained on Pakistani text: these labels are an UNVALIDATED PROXY until the hand spot-check (spotcheck_blind.csv) is done. Urdu and other non-English rows are excluded. Source datasets are read-only; nothing in them is modified. The same article can appear in more than one source dataset with different inputs; each is scored separately (key: source_dataset + article_id). The RSS feeds include non-market stories (sport, greetings, awards) that FinBERT also labels, often 'positive': filter to market-relevant articles (ticker/sector tagging, not built yet) before using these as a market signal.",
   "warnings": [
-    "unvalidated proxy: hand spot-check (spotcheck_sample.csv) not done yet"
+    "unvalidated proxy: hand spot-check (spotcheck_blind.csv) not done yet"
   ],
   "extra": {
     "last_run": {
-      "run_id": "20261109T190929Z",
-      "scored_at": "2026-11-09T19:09:29Z",
+      "run_id": "20261129T120954Z",
+      "scored_at": "2026-11-29T12:09:54Z",
       "git": {
-        "commit": "30614c7912975e92f0445377dcf1c14cec3b7398",
+        "commit": "e2b34368e96036fdd907944e285fc12d058423ab",
         "dirty": false
       },
       "model": "ProsusAI/finbert",
       "model_revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
       "max_tokens": 128,
-      "new_scores": 5403,
-      "total_scores": 5403,
+      "new_scores": 26327,
+      "total_scores": 31730,
       "labels": {
-        "positive": 1732,
-        "negative": 1935,
-        "neutral": 1736
+        "positive": 11037,
+        "negative": 12440,
+        "neutral": 8253
       },
-      "truncated": 624,
+      "truncated": 22044,
       "sources": {
         "news_rss_articles": {
-          "rows": 299,
-          "to_score": 299
+          "rows": 5303,
+          "already_scored": 299,
+          "to_score": 5004
         },
         "news_aaj_psx_archive": {
           "rows": 418,
+          "already_scored": 413,
           "excluded_non_english": 5,
-          "to_score": 413
+          "to_score": 0
         },
         "news_gdelt_index": {
-          "rows": 4691,
-          "to_score": 4691
+          "rows": 8983,
+          "already_scored": 4691,
+          "to_score": 4292
+        },
+        "news_gdelt_fulltext": {
+          "rows": 8946,
+          "excluded_not_ok": 165,
+          "to_score": 8781
+        },
+        "news_nation_archive": {
+          "rows": 8252,
+          "excluded_not_ok": 2,
+          "to_score": 8250
         }
       },
       "limit": null

@@ -14,6 +14,10 @@ Per article (``source_dataset`` + ``article_id``):
   written mostly in capitals (cartoon captions, shouted headlines).
 * ``related_sectors``: the sectors of those tickers, plus sectors named by
   keyword ("cement", "fertiliser", ...).
+* ``title_tickers`` and ``title_sectors``: the same, from the headline only.
+  Daily market reports name many companies in passing, so a ticker in
+  ``related_tickers`` often means "mentioned"; one in ``title_tickers``
+  means the article is about it.
 * ``market_relevant``: names the PSX, the KSE indices, the stock market, or a
   universe company.
 * ``is_primary``: one row per ``article_id`` across datasets, preferring the
@@ -92,6 +96,8 @@ TAG_SCHEMA = pa.schema(
         ("input_kind", pa.string()),  # what the tags were matched on
         ("related_tickers", pa.list_(pa.string())),
         ("related_sectors", pa.list_(pa.string())),
+        ("title_tickers", pa.list_(pa.string())),
+        ("title_sectors", pa.list_(pa.string())),
         ("market_relevant", pa.bool_()),
         ("is_primary", pa.bool_()),
         ("sentiment_label", pa.string()),
@@ -223,6 +229,7 @@ def run(
             title = (r["title"] or "").strip()
             full = f"{title}\n{(r['body'] or '').strip()}"  # whole body, not cut
             tickers, sectors, market = tag(full, rules)
+            t_tickers, t_sectors, _ = tag(title, rules)
             sc = scores.get((dataset, r["article_id"]))
             out.append(
                 {
@@ -234,6 +241,8 @@ def run(
                     "input_kind": built[1],
                     "related_tickers": tickers,
                     "related_sectors": sectors,
+                    "title_tickers": t_tickers,
+                    "title_sectors": t_sectors,
                     "market_relevant": market,
                     "is_primary": False,
                     "sentiment_label": sc["label"] if sc else None,
@@ -248,6 +257,7 @@ def run(
             )
             st["tagged"] += 1
             st["with_tickers"] += bool(tickers)
+            st["with_title_tickers"] += bool(t_tickers)
             st["market_relevant"] += market
             st["scored"] += sc is not None
         stats[dataset] = dict(st)
@@ -265,17 +275,21 @@ def run(
     pq.write_table(
         pa.Table.from_pylist(out, schema=TAG_SCHEMA), t_path, compression="zstd"
     )
-    per_ticker: Counter[tuple[str, str]] = Counter()
+    mentioned: Counter[tuple[str, str]] = Counter()
+    headlined: Counter[tuple[str, str]] = Counter()
     for row in out:
         if row["is_primary"] and row["first_public_at"]:
             year = row["first_public_at"].strftime("%Y")
-            for t in row["related_tickers"]:
-                per_ticker[(t, year)] += 1
+            mentioned.update((t, year) for t in row["related_tickers"])
+            headlined.update((t, year) for t in row["title_tickers"])
     c_path = local_root / "articles_by_ticker_year.csv"
     _write_csv(
         c_path,
-        ["ticker", "sector", "year", "articles"],
-        [[t, rules.ticker_sector[t], y, n] for (t, y), n in sorted(per_ticker.items())],
+        ["ticker", "sector", "year", "articles", "in_headline"],
+        [
+            [t, rules.ticker_sector[t], y, n, headlined[(t, y)]]
+            for (t, y), n in sorted(mentioned.items())
+        ],
     )
     prim = [r for r in out if r["is_primary"]]
     summary = {
@@ -289,6 +303,7 @@ def run(
         "primary_articles": len(prim),
         "primary_market_relevant": sum(r["market_relevant"] for r in prim),
         "primary_with_tickers": sum(bool(r["related_tickers"]) for r in prim),
+        "primary_with_title_tickers": sum(bool(r["title_tickers"]) for r in prim),
         "primary_scored": sum(r["sentiment_label"] is not None for r in prim),
         "articles_per_ticker": dict(
             Counter(t for r in prim for t in r["related_tickers"])
