@@ -7,10 +7,8 @@ modified), scores each with ProsusAI/finbert at a pinned revision, and writes
 * ``scores.parquet``: one row per (source_dataset, article_id): label, the
   three class probabilities, input kind and size, model name + revision.
 * ``label_by_month.csv``: label counts per source and month.
-* ``spotcheck_blind.csv``: a seeded, label-stratified, shuffled sample with
-  title, an excerpt and an empty ``human_label`` column, and no FinBERT
-  output, for the hand spot-check in ``plan.md`` Step 1.
-* ``spotcheck_key.csv``: FinBERT's label for each ``sample_id``.
+The hand spot-check sheet is made by ``jobs.news_tags`` (it samples only
+market articles with text); ``spotcheck_rows`` here builds it.
 
 Input text is the title plus the start of the article body (full text, else
 summary), truncated to ``MAX_TOKENS`` FinBERT tokens. The GDELT index has
@@ -97,7 +95,7 @@ NOTES = (
     f"truncated to {MAX_TOKENS} tokens; GDELT rows are title only (GDELT "
     "titles have tokenised spacing, e.g. 'shares , oil'). FinBERT is "
     "English-only and was not trained on Pakistani text: these labels are an "
-    "UNVALIDATED PROXY until the hand spot-check (spotcheck_blind.csv) is "
+    "UNVALIDATED PROXY until the hand spot-check (news/tags/, spotcheck_blind.csv) is "
     "done. Urdu and other non-English rows are excluded. Source datasets are "
     "read-only; nothing in them is modified. The same article can appear in "
     "more than one source dataset with different inputs; each is scored "
@@ -315,7 +313,6 @@ def run(*, upload: bool, limit: int | None, scorer: Scorer | None = None) -> int
     done = {(s["source_dataset"], s["article_id"]) for s in existing}
 
     todo: list[tuple[str, dict[str, Any], str, str]] = []
-    inputs: dict[tuple[str, str], str] = {}
     source_stats: dict[str, dict[str, int]] = {}
     for dataset in SOURCES:
         rows = load_source(dataset)
@@ -337,7 +334,6 @@ def run(*, upload: bool, limit: int | None, scorer: Scorer | None = None) -> int
             if built is None:
                 st["excluded_empty"] += 1
                 continue
-            inputs[key] = built[0]
             if key in done:
                 st["already_scored"] += 1
                 continue
@@ -408,22 +404,6 @@ def run(*, upload: bool, limit: int | None, scorer: Scorer | None = None) -> int
         ["source_dataset", "month", "label", "articles"],
         [[d, m, lab, n] for (d, m, lab), n in sorted(months.items())],
     )
-    blind, answer_key = spotcheck_rows(scores, inputs)
-    sc_path = LOCAL_ROOT / "spotcheck_blind.csv"
-    _write_csv(
-        sc_path,
-        [
-            "sample_id",
-            "source_dataset",
-            "article_id",
-            "title",
-            "excerpt",
-            "human_label",
-        ],
-        blind,
-    )
-    key_path = LOCAL_ROOT / "spotcheck_key.csv"
-    _write_csv(key_path, ["sample_id", "finbert_label", "finbert_prob"], answer_key)
     labels = Counter(s["label"] for s in scores)
     summary = {
         "run_id": run_id,
@@ -451,7 +431,7 @@ def run(*, upload: bool, limit: int | None, scorer: Scorer | None = None) -> int
     )
 
     revision = None
-    files = [s_path, m_path, sc_path, key_path, runlog]
+    files = [s_path, m_path, runlog]
     if upload:
         with tempfile.TemporaryDirectory(prefix="finbert_upload_") as tmp:
             for f in files:
@@ -465,7 +445,9 @@ def run(*, upload: bool, limit: int | None, scorer: Scorer | None = None) -> int
                 commit_message=f"{HF_PREFIX}: run {run_id} (+{len(new)} scores)",
             )
     dates = [s["first_public_at"] for s in scores if s["first_public_at"]]
-    warnings = ["unvalidated proxy: hand spot-check (spotcheck_blind.csv) not done yet"]
+    warnings = [
+        "unvalidated proxy: hand spot-check (news/tags/, spotcheck_blind.csv) not done"
+    ]
     if limit is not None:
         warnings.append(f"run limited to {limit} rows (test run)")
     write_manifest(

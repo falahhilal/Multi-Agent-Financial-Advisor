@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import csv
 import json
 import sys
 from collections.abc import Sequence
@@ -158,18 +157,7 @@ def test_run_scores_filters_and_is_incremental(setup: Path) -> None:
     assert sources["news_nation_archive"]["excluded_not_ok"] == 1
     assert any("unvalidated proxy" in w for w in m["warnings"])
 
-    with (setup / "sent" / "spotcheck_blind.csv").open() as fh:
-        blind = list(csv.DictReader(fh))
-    with (setup / "sent" / "spotcheck_key.csv").open() as fh:
-        key = {r["sample_id"]: r for r in csv.DictReader(fh)}
-    assert "finbert_label" not in blind[0]  # the person labelling cannot see it
-    assert all(r["human_label"] == "" for r in blind)
-    assert set(key) == {r["sample_id"] for r in blind}
-    assert {r["finbert_label"] for r in key.values()} == {"positive", "negative"}
-    excerpts = {r["article_id"]: r["excerpt"] for r in blind}
-    assert (
-        "The KSE-100 rose." in excerpts.values() or "Stocks rose." in excerpts.values()
-    )
+    assert not (setup / "sent" / "spotcheck_blind.csv").exists()  # news_tags
 
     calls.clear()
     news_finbert.run(upload=False, limit=None, scorer=_fake_scorer(calls))

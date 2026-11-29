@@ -177,6 +177,17 @@ def test_run_tags_dedupes_and_joins_scores(
                 "in_headline": "1",
             }
         ]
+    with (root / "spotcheck_blind.csv").open() as fh:
+        blind = list(csv.DictReader(fh))
+    with (root / "spotcheck_key.csv").open() as fh:
+        key = list(csv.DictReader(fh))
+    # only the market article with body text is a candidate; sport is not
+    assert [r["article_id"] for r in blind] == ["x1"]
+    assert "finbert_label" not in blind[0] and blind[0]["human_label"] == ""
+    assert blind[0]["excerpt"] == "Cement stocks rose."
+    assert key == [
+        {"sample_id": "S01", "finbert_label": "positive", "finbert_prob": "0.8"}
+    ]
     m = json.loads((tmp_path / "manifests" / "news_ticker_tags.json").read_text())
     assert m["row_count"] == 3
     assert m["extra"]["last_run"]["primary_articles"] == 2

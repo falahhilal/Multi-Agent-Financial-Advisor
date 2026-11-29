@@ -26,6 +26,11 @@ Per article (``source_dataset`` + ``article_id``):
   probability, -1 to 1) from the FinBERT scores, when the row was scored.
 * ``first_public_at``: the point-in-time key (CLAUDE.md Rule 6).
 
+Also writes the FinBERT hand spot-check sheet: 20 articles per FinBERT label,
+drawn only from market-relevant primary articles with body text (what the
+Sector Analyst will use), shuffled, with no FinBERT output
+(``spotcheck_blind.csv``); the answers are in ``spotcheck_key.csv``.
+
 Run from ``backend/`` after ``jobs.news_finbert``::
 
     python -m jobs.news_tags            # tag everything, upload
@@ -209,6 +214,7 @@ def run(
     hf_prefix = f"news/tags/{rules.version}"
 
     out: list[dict[str, Any]] = []
+    texts: dict[tuple[str, str], str] = {}  # spot-check candidates' inputs
     stats: dict[str, dict[str, int]] = {}
     for dataset in PRIORITY:
         st: Counter[str] = Counter()
@@ -229,6 +235,8 @@ def run(
             title = (r["title"] or "").strip()
             full = f"{title}\n{(r['body'] or '').strip()}"  # whole body, not cut
             tickers, sectors, market = tag(full, rules)
+            if market and built[1] == "title+body":
+                texts[(dataset, r["article_id"])] = built[0]
             t_tickers, t_sectors, _ = tag(title, rules)
             sc = scores.get((dataset, r["article_id"]))
             out.append(
@@ -292,6 +300,27 @@ def run(
         ],
     )
     prim = [r for r in out if r["is_primary"]]
+    pool = [
+        {**scores[k], "source_dataset": k[0], "article_id": k[1]}
+        for r in prim
+        if (k := (r["source_dataset"], r["article_id"])) in texts and k in scores
+    ]
+    blind, answer_key = news_finbert.spotcheck_rows(pool, texts)
+    b_path = local_root / "spotcheck_blind.csv"
+    _write_csv(
+        b_path,
+        [
+            "sample_id",
+            "source_dataset",
+            "article_id",
+            "title",
+            "excerpt",
+            "human_label",
+        ],
+        blind,
+    )
+    k_path = local_root / "spotcheck_key.csv"
+    _write_csv(k_path, ["sample_id", "finbert_label", "finbert_prob"], answer_key)
     summary = {
         "run_id": run_id,
         "started_at": started.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -318,7 +347,7 @@ def run(
     runlog.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     log.info("run %s: %s", run_id, {k: summary[k] for k in list(summary)[5:10]})
 
-    files = [t_path, c_path, runlog]
+    files = [t_path, c_path, b_path, k_path, runlog]
     revision = None
     if upload:
         with tempfile.TemporaryDirectory(prefix="tags_upload_") as tmp:
