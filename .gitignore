@@ -46,3 +46,6 @@ npm-debug.log*
 # personalisation and survey outputs are committed so every number in the
 # thesis is reproducible from a result file, a git SHA and a universe version.
 # See CLAUDE.md, "Evaluation".
+
+# Pytest temporary output
+.pytest_tmp/
