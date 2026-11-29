@@ -41,6 +41,9 @@ Status: Draft v2 — proposed for team review.
 
 ## Validation rules
 
+- Company price changes must identify their measurement period and observation date before the Sector Agent can use them.
+- The initial Sector Agent supports explicitly dated one-day price changes only.
+- Company fundamentals without verified point-in-time availability must not be used as historical evidence.
 - Confidence scores range from 0 to 1.
 - Percentages range from 0 to 100.
 - MarketView must cover every sector in the active universe version.
