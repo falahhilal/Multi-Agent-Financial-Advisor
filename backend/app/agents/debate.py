@@ -95,7 +95,17 @@ ROUND_INSTRUCTIONS = {
 class DraftArgument(ContractModel):
     """One argument as the model writes it; ids are assigned by code."""
 
-    topic: Topic
+    # One flat list, not SectorName | Literal["overall"]: Groq's structured
+    # output mishandles a union of literal types (found in a real run).
+    topic: Literal[
+        "Commercial Banks",
+        "Oil & Gas Exploration",
+        "Cement",
+        "Fertilizer",
+        "Technology & Communication",
+        "Textile",
+        "overall",
+    ]
     stance: Literal[
         "overweight", "neutral", "underweight", "reduce", "hold", "increase"
     ]
@@ -179,6 +189,9 @@ class DebateAgent:
                 api_key=api_key,
                 base_url="https://api.groq.com/openai/v1",
                 temperature=0,
+                # the debate makes up to 7 calls in a row; Groq's free tier
+                # allows 8,000 tokens a minute, so wait and retry on 429
+                max_retries=8,
             )
         )
 
