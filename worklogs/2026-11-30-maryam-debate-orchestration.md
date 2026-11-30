@@ -226,3 +226,26 @@ All by Maryam, on `maryam/finbert`:
 - Maryam to label `spotcheck_blind.csv`; report agreement with FinBERT.
 - `CLAUDE.md` and `AGENTS.md` (Falah's) still say ADR-0005 is Proposed;
   Falah to update them.
+
+---
+
+# Later on 2026-11-30 — Write-up for the FYP-I submission
+
+**Who:** Maryam Asif
+
+FinBERT merged as falahhilal/Multi-Agent-Financial-Advisor#23.
+
+## Work done
+
+- `docs/maryam-components.md` (Maryam): summary of Maryam's components for
+  the 2026-12-05 submission (news data, FinBERT and tags, Risk Profiler,
+  Debate Agent, orchestration, news evidence, the first end-to-end run and
+  its findings, limitations). Numbers taken from the committed manifests,
+  tests and worklogs; the RSS count (5,303) is the live count read by the
+  FinBERT run on 2026-11-29, because the committed RSS manifest is stale
+  (299 rows, 2026-11-09).
+
+## Problems found
+
+- `backend/data_manifests/news_rss_articles.json` in git is stale: the
+  hourly job updates the data on HF but the manifest is not committed back.
