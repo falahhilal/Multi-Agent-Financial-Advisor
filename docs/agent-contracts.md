@@ -71,3 +71,27 @@ Status: Draft v2 — proposed for team review.
 Current proposed version: 2.0.
 
 Changes to required fields or field meanings require team review.
+
+## Run record and pipeline (proposed, Maryam, 2026-11-30)
+
+`backend/app/orchestration/pipeline.py` runs one recommendation:
+Risk Profiler, then Macro and Sector in parallel, then Debate, then the
+Portfolio Constructor (which applies quant's tie-breaker to unresolved
+sectors). It returns `RunResult` (`backend/app/schemas/run.py`), proposed as
+the shared format of a finished run for the API and the frontend:
+
+- `status`, `failed_step`, `error`; a failed step stops the run and later
+  steps are `skipped`. Steps are never retried.
+- `steps`: one `StepRecord` per step (status, start and finish times), also
+  sent to an optional `on_event` callback for the live trace.
+- `metadata`: `run_id`, times, `git_sha`, `universe_version` and
+  `component_versions` (rules, prompt and model versions; Rule 4).
+- `risk_profile`, `macro`, `sector`, `debate`, `portfolio`: each agent's
+  output, `None` if the step did not run.
+
+Isolation (Rule 1): the Macro and Sector input builders receive
+`MarketAgentView`, which holds the date only. The pipeline never imports
+the questionnaire: onboarding (`orchestration/investor.py`) seals the
+answers into two zero-argument steps, `profile` and `build_context`.
+`PortfolioBuildContext` (capital, holdings) goes only to the constructor
+step for quant.
