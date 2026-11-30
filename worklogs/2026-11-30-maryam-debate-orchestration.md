@@ -78,3 +78,55 @@ All by Maryam, on `maryam/debate-agent` and `maryam/orchestration` (stacked):
 1. Open the PR (Debate + orchestration) and ask Falah and Mahrukh to review.
 2. Agree `RunResult` with Mahrukh (API) and Falah (frontend).
 3. Run the pipeline end to end with the real agents and a Groq key.
+
+---
+
+# Later on 2026-11-30 — News evidence for the Sector Agent
+
+**Who:** Maryam Asif
+
+Debate and orchestration merged as falahhilal/Multi-Agent-Financial-Advisor#20.
+Branch `maryam/news-evidence` (from `main` at `ed3018e`).
+
+## Decisions taken
+
+All by Maryam; open to team review.
+
+1. **Point-in-time cutoff: the start of the as-of day in Pakistan time.** A
+   run dated D sees only news first public before D (Rule 6).
+2. **Articles are chosen by mention, not by headline.** Headline sector tags
+   give 0 to 2 articles a month; mention tags give 26 to 39 per 30-day window
+   in 2018-2024. Most are daily market reports; the headline shows the agent
+   which. At most 15 newest articles per sector, 30-day window.
+3. **Tickers are passed only when their sectors equal the article's
+   sectors**, because the Sector Agent drops items whose ticker and sector
+   tags disagree.
+
+## Work done
+
+All by Maryam:
+
+- `app/data/news.py`: `news_evidence(rows, as_of_date, ...)` returns
+  `NewsSentimentItem`s and `SourceCitation`s for `SectorAgentInput`;
+  `download_news_tags(revision)` reads `news/tags/tags-v1/tags.parquet`
+  from the private HF dataset; `universe_ticker_sectors` reads
+  `psx_v1.yaml`.
+- `tests/data/test_news_evidence.py` (8 tests), including one that runs the
+  output through `SectorAgentInput` and the Sector Agent's evidence step.
+- Real data: 33, 34, 26 and 39 articles for 1 June of 2018, 2020, 2022 and
+  2024; 9 for 1 November 2026.
+- Checks: `pytest tests` 640 passed, 8 failed (the Sector Agent tests that
+  fail on `main` too); ruff, black, mypy `--strict` clean on `app/data`.
+
+## Problems found
+
+- Recent months are thinner (9 articles for October 2026).
+- One RSS article has no publication date; it is skipped.
+- The dataset this reads (`news_ticker_tags`) is built by the jobs on
+  `maryam/finbert`, which is not merged yet.
+
+## Still open
+
+- Falah to call `news_evidence` when building `SectorAgentInput` (with his
+  company data).
+- FinBERT PR after the spot-check.
