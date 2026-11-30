@@ -33,6 +33,14 @@ Status: Draft v2 — proposed for team review.
 - Portfolio Constructor must not receive the raw questionnaire, investment capital or existing holdings.
 - PortfolioBuildContext is a deterministic quant input and must not be sent to an LLM.
 - Debate decides sector-level market views, not individual stock selections.
+- Debate arguments may carry `topic` (a sector or `overall`), `stance` and,
+  in round 3, `confidence_score`. All three are optional; the Debate Agent
+  fills them so each argument shows what was argued and how confident each
+  side ended up (added by Maryam, 2026-11-30).
+- Debate resolves a proposition only when both sides' round-3 stances agree.
+  Unresolved sectors are listed in `unresolved_sectors` with a `neutral`
+  placeholder in the market view for quant's tie-breaker; an unresolved
+  overall view gets `hold` and a warning (the contract has no field for it).
 - Quant selects individual stocks from the versioned PSX universe.
 - Quant calculates all portfolio weights, PKR allocations and risk metrics.
 - Quant applies single-stock, sector, equity and liquidity constraints.
@@ -41,6 +49,9 @@ Status: Draft v2 — proposed for team review.
 
 ## Validation rules
 
+- Company price changes must identify their measurement period and observation date before the Sector Agent can use them.
+- The initial Sector Agent supports explicitly dated one-day price changes only.
+- Company fundamentals without verified point-in-time availability must not be used as historical evidence.
 - Confidence scores range from 0 to 1.
 - Percentages range from 0 to 100.
 - MarketView must cover every sector in the active universe version.
@@ -60,3 +71,27 @@ Status: Draft v2 — proposed for team review.
 Current proposed version: 2.0.
 
 Changes to required fields or field meanings require team review.
+
+## Run record and pipeline (proposed, Maryam, 2026-11-30)
+
+`backend/app/orchestration/pipeline.py` runs one recommendation:
+Risk Profiler, then Macro and Sector in parallel, then Debate, then the
+Portfolio Constructor (which applies quant's tie-breaker to unresolved
+sectors). It returns `RunResult` (`backend/app/schemas/run.py`), proposed as
+the shared format of a finished run for the API and the frontend:
+
+- `status`, `failed_step`, `error`; a failed step stops the run and later
+  steps are `skipped`. Steps are never retried.
+- `steps`: one `StepRecord` per step (status, start and finish times), also
+  sent to an optional `on_event` callback for the live trace.
+- `metadata`: `run_id`, times, `git_sha`, `universe_version` and
+  `component_versions` (rules, prompt and model versions; Rule 4).
+- `risk_profile`, `macro`, `sector`, `debate`, `portfolio`: each agent's
+  output, `None` if the step did not run.
+
+Isolation (Rule 1): the Macro and Sector input builders receive
+`MarketAgentView`, which holds the date only. The pipeline never imports
+the questionnaire: onboarding (`orchestration/investor.py`) seals the
+answers into two zero-argument steps, `profile` and `build_context`.
+`PortfolioBuildContext` (capital, holdings) goes only to the constructor
+step for quant.

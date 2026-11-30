@@ -66,6 +66,21 @@ class DebateArgument(ContractModel):
         default_factory=list
     )
 
+    # The proposition argued, the stance taken and, in round 3, the agent's
+    # updated confidence. Optional so earlier producers stay valid.
+    topic: SectorName | Literal["overall"] | None = None
+
+    stance: Literal[
+        "overweight",
+        "neutral",
+        "underweight",
+        "reduce",
+        "hold",
+        "increase",
+    ] | None = None
+
+    confidence_score: ConfidenceScore | None = None
+
 
 class DebateOutput(ContractModel):
     """Final output from Debate Agent."""

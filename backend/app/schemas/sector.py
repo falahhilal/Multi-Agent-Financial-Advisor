@@ -30,6 +30,10 @@ class CompanySnapshot(ContractModel):
 
     price_change_pct: Decimal | None = None
 
+    price_as_of_date: date | None = None
+
+    price_change_period: Literal["1d"] | None = None
+
     pe_ratio: Decimal | None = Field(
         default=None,
         gt=Decimal("0"),
@@ -103,6 +107,36 @@ class SectorAgentInput(ContractModel):
             if missing:
                 raise ValueError(
                     f"Unknown citations for company {company.ticker}: {missing}"
+                )
+
+            if (
+                company.price_as_of_date is not None
+                and company.price_as_of_date > self.as_of_date
+            ):
+                raise ValueError(
+                    f"Future price date for company {company.ticker}"
+                )
+
+            if company.price_change_pct is not None:
+                if company.price_change_period is None:
+                    raise ValueError(
+                        f"Price change requires a measurement period "
+                        f"for company {company.ticker}"
+                    )
+
+                if company.price_as_of_date is None:
+                    raise ValueError(
+                        f"Price change requires an observation date "
+                        f"for company {company.ticker}"
+                    )
+
+            if (
+                company.price_change_period is not None
+                and company.price_change_pct is None
+            ):
+                raise ValueError(
+                    f"Price change period requires a price change "
+                    f"for company {company.ticker}"
                 )
 
         for item in self.news_sentiment:
