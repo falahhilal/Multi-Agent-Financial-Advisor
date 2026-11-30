@@ -18,6 +18,7 @@ ALLOWED = {
     "schemas/risk_profiler.py",  # defines them
     "schemas/__init__.py",  # re-exports the package
     "agents/risk_profiler.py",  # the only agent that reads them
+    "orchestration/investor.py",  # onboarding: seals answers into the run
     "api/v1/onboarding.py",  # planned onboarding endpoint
 }
 
