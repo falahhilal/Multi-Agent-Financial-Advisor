@@ -33,6 +33,14 @@ Status: Draft v2 — proposed for team review.
 - Portfolio Constructor must not receive the raw questionnaire, investment capital or existing holdings.
 - PortfolioBuildContext is a deterministic quant input and must not be sent to an LLM.
 - Debate decides sector-level market views, not individual stock selections.
+- Debate arguments may carry `topic` (a sector or `overall`), `stance` and,
+  in round 3, `confidence_score`. All three are optional; the Debate Agent
+  fills them so each argument shows what was argued and how confident each
+  side ended up (added by Maryam, 2026-11-30).
+- Debate resolves a proposition only when both sides' round-3 stances agree.
+  Unresolved sectors are listed in `unresolved_sectors` with a `neutral`
+  placeholder in the market view for quant's tie-breaker; an unresolved
+  overall view gets `hold` and a warning (the contract has no field for it).
 - Quant selects individual stocks from the versioned PSX universe.
 - Quant calculates all portfolio weights, PKR allocations and risk metrics.
 - Quant applies single-stock, sector, equity and liquidity constraints.
