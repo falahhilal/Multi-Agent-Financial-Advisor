@@ -130,3 +130,65 @@ All by Maryam:
 - Falah to call `news_evidence` when building `SectorAgentInput` (with his
   company data).
 - FinBERT PR after the spot-check.
+
+---
+
+# Later on 2026-11-30 — First real end-to-end run
+
+**Who:** Maryam Asif
+
+News evidence merged as falahhilal/Multi-Agent-Financial-Advisor#21.
+Branch `maryam/e2e-demo` (from `main` at `fa427ae`).
+
+## Decisions taken
+
+All by Maryam.
+
+1. **The demo uses clearly labelled placeholders for the two agents not yet
+   on `main`**: a neutral Macro view and an all-cash Portfolio Constructor
+   (valid for any constraints; no allocation logic invented). Company input
+   has no prices yet. Every placeholder is named in `component_versions`.
+2. **Model: `openai/gpt-oss-120b` on Groq**, the model in `.env.example`.
+3. **3 news articles per sector in the demo**, because Groq's free tier
+   allows 8,000 tokens a minute and the Sector Agent repeats each article in
+   every sector it is tagged with.
+
+## Work done
+
+All by Maryam:
+
+- `backend/scripts/run_pipeline_demo.py`: runs the pipeline for an as-of
+  date and saves the `RunResult` JSON.
+- Debate Agent fixes found by the real run: the draft topic is one flat list
+  (Groq's structured output rejected a union of literal types); up to 8
+  retries on Groq rate limits. Test added for the flat list.
+- **Run for 2024-06-03 succeeded, all five steps.** Real Risk Profiler
+  (synthetic moderate investor), real Sector Agent on 8 real news articles,
+  real Debate Agent (24 arguments over 3 rounds, no protocol violations),
+  placeholders for Macro and Constructor. Sector Agent: Oil & Gas and
+  Fertilizer underweight, Cement and Textile overweight, Banks and Tech
+  neutral. The placeholder Macro view is neutral, so 4 sectors were debated;
+  neither side changed its stance, so all 4 went to the tie-breaker. The
+  debate took 2.5 minutes, mostly waiting on rate limits.
+- Checks: `pytest tests` 641 passed, 8 failed (the Sector Agent tests that
+  fail on `main` too); ruff, black, mypy `--strict` clean on changed files.
+
+## Problems found
+
+- **Unsupported reasons in the debate.** The placeholder Macro side, with no
+  real evidence, argued "macro data indicate balanced demand and supply".
+  The Sector side's "infrastructure spending is accelerating" also needs
+  checking against its cited article. This is what the claim checker
+  (Rule 2) must catch and RQ1 measures.
+- **Runs are not repeatable.** The Sector Agent gave different stances for
+  the same data in different runs at temperature 0 (e.g. Fertilizer neutral
+  in one run, underweight in another). The evaluation needs repeated runs.
+- The first attempts failed (and were recorded as failed) on Groq's
+  8,000-tokens-a-minute limit (Sector request 14,465 tokens with 15 articles
+  per sector) and on the structured-output issue above.
+
+## Still open
+
+- Replace the placeholders with Mahrukh's Macro Agent and Portfolio
+  Constructor, and add company prices to the Sector input (Falah).
+- The claim checker (Rule 2) is not built.

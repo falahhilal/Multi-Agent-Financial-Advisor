@@ -306,3 +306,10 @@ def test_prompt_file_fills_every_placeholder() -> None:
     text = dbt.PROMPT_FILE.read_text(encoding="utf-8")
     filled = text.format(side="macro", round_number=1, round_instructions="x")
     assert "{" not in filled and dbt.PROMPT_VERSION in dbt.PROMPT_FILE.stem
+
+
+def test_draft_topic_is_one_flat_enum() -> None:
+    """Groq rejects a union of literal types in structured output."""
+    topic = dbt.DraftArgument.model_json_schema()["properties"]["topic"]
+    assert "anyOf" not in topic
+    assert topic["enum"] == [*dbt.SECTORS, "overall"]
