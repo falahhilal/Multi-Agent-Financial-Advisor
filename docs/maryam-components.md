@@ -1,0 +1,191 @@
+# Maryam Asif: components and results (FYP-I, December 2026)
+
+This document summarises the parts of the system built by Maryam Asif, for
+the FYP-I submission. Every number comes from a committed manifest, test or
+worklog. Details: `docs/data-sources.md` (datasets), `docs/risk-profiler.md`
+(Risk Profiler), `docs/agent-contracts.md` (contracts and pipeline), and
+Maryam's worklogs in `worklogs/`.
+
+## Summary
+
+| Component | Code | Tests | Merged |
+|---|---|---|---|
+| News and text data collection | `backend/jobs/news_*.py`, `backend/jobs/common.py` | 107 (news jobs and shared helpers) | PRs #10, #11, #14 and earlier |
+| FinBERT sentiment and company/sector tags | `backend/jobs/news_finbert.py`, `backend/jobs/news_tags.py` | 24 | #23 |
+| Risk Profiler Agent | `backend/app/agents/risk_profiler.py` | 10, plus 2 isolation | #18 |
+| Debate Agent | `backend/app/agents/debate.py` | 10 | #20, #22 |
+| Central orchestration | `backend/app/orchestration/` | 8 | #20 |
+| News evidence for the Sector Agent | `backend/app/data/news.py` | 8 | #21 |
+| End-to-end demo run | `backend/scripts/run_pipeline_demo.py` | (run, below) | #22 |
+
+PR numbers refer to `falahhilal/Multi-Agent-Financial-Advisor`.
+
+## 1. News and text data
+
+All data is stored in the team's private Hugging Face dataset under `news/`;
+code, manifests and worklogs are in git. Every scraper respects robots.txt,
+waits between requests and identifies itself as an academic project.
+
+| Dataset | What it holds | Size |
+|---|---|---|
+| `news_rss_articles` | Hourly archive of 9 business feeds (Dawn, The Express Tribune, Business Recorder, The Nation, and others), started November 2026 | 5,303 articles by 2026-11-29 |
+| `news_gdelt_index` | Historical PSX/KSE-100 articles found through GDELT, 2017 onward | 8,946 links |
+| `news_gdelt_fulltext` | Text of those articles, from the publishers' sites | 8,781 with text |
+| `news_nation_archive` | The Nation's market articles from its daily sitemaps, 2017-01-01 to 2026-11-19 | 8,250 with text (543,422 links indexed) |
+| `news_aaj_psx_archive` | Aaj News PSX archive | 418 articles |
+
+Point in time: every article has a `first_public_at` date (the earliest date
+it is known to have been public), so a back-test never sees news before it
+was published.
+
+Not collected, by decision:
+
+- **PSX announcements and KSE-100 levels**: the written PSX permission the
+  team reports covers prices, corporate actions and company fundamentals,
+  not announcements, filings or index levels (`docs/data-sources.md`).
+- **NewsAPI and GNews**: checked in November 2026 and not adopted. NewsAPI's
+  terms do not allow its results to be published, so the comparison stays
+  in the team worklog (`worklogs/2026-11-17-maryam-news-api-coverage.md`).
+
+## 2. FinBERT sentiment and company/sector tags
+
+- **FinBERT** (`ProsusAI/finbert`, pinned revision) scores 31,730 articles:
+  12,440 negative, 11,037 positive, 8,253 neutral.
+- **Tags**: each article is tagged with the universe companies and sectors
+  it mentions, by rules in `backend/jobs/config/news_tags.yaml`, checked
+  against `backend/universe/psx_v1.yaml`. Of 22,946 distinct articles,
+  12,349 are about the market and 6,402 name a universe company.
+- **Finding**: company-specific news is thin. Only 342 articles in ten years
+  name a universe company in the headline; most company mentions come from
+  daily market reports, whose sentiment is the market's mood, not the
+  company's.
+- **Validation**: FinBERT is not trained on Pakistani news. A blind
+  60-article hand check (20 per label, FinBERT's answers hidden) is prepared;
+  its labels are still to be done. Until then FinBERT is treated as an
+  unvalidated proxy, and the Sector Agent's prompt says so.
+- ADR-0005 (drop FinBERT) was proposed and then withdrawn on 2026-11-30,
+  because the team kept FinBERT.
+
+## 3. Risk Profiler Agent
+
+The only agent that reads the investor's answers (CLAUDE.md Rule 1). It turns
+them into hard limits, using a fixed rule table, not a language model
+(Rule 3), so the same answers always give the same limits.
+
+1. **Willingness** to take risk (risk tolerance, reaction to a 20% loss,
+   goal) and **capacity** (time horizon, liquidity need, maximum acceptable
+   loss) are each scored 0 to 6.
+2. Each score maps to a level; the investor gets the **lower** of the two.
+   Beginners are held at moderate.
+3. The level sets the limits:
+
+| Level | Max in shares | Min in cash | Max per company | Max per sector |
+|---|---|---|---|---|
+| conservative | 30% | 70% | 5% | 15% |
+| moderate | 60% | 40% | 10% | 25% |
+| aggressive | 85% | 15% | 15% | 35% |
+
+Seven behavioural flags (for example `panic_selling_risk`,
+`appetite_exceeds_capacity`) and a plain-English explanation built from the
+computed numbers.
+
+Tested on all 3,888 answer combinations: every one gives valid limits, and
+making any single answer safer never gives more shares or less cash (the
+monotonicity check behind RQ3). Over all combinations, 55% of answers come
+out conservative, 43% moderate and 2% aggressive.
+
+## 4. Debate Agent
+
+Compares the Macro and Sector agents' market views and debates only where
+they disagree: each of the six sectors (overweight, neutral or underweight)
+and the overall market (reduce, hold or increase). The protocol is run by
+code; the language model only writes each side's arguments.
+
+- **Round 1**: each side argues for its own view.
+- **Round 2**: each side must reply to the other side's arguments. A reply
+  that answers nothing, or restates the side's own round-1 claim, gets one
+  re-prompt; if it is still wrong it is dropped and recorded.
+- **Round 3**: each side gives a final view and a new confidence score.
+- **Hard cap of three rounds.**
+- **Resolution, in code**: a sector is decided only if both final views
+  agree. Otherwise it is passed to the deterministic tie-breaker in quant
+  (ADR-0006).
+
+Each side may cite only its own agent's sources, and the Debate never
+receives investor data. It uses Groq (`openai/gpt-oss-120b`), the same set-up
+as the Sector Agent; its prompt is a versioned file
+(`backend/app/agents/prompts/debate_side_v1.md`).
+
+## 5. Central orchestration
+
+`run_pipeline` runs one recommendation:
+
+1. Risk Profiler (first, so the limits exist before any market opinion);
+2. Macro and Sector agents in parallel;
+3. Debate;
+4. Portfolio Constructor (with quant's tie-breaker).
+
+Every step is recorded (status, start and end time) and can be streamed for
+the live trace. A failed step stops the run and is recorded; nothing is
+retried. Each run records the git version, universe version and component
+versions (Rule 4). The finished run (`RunResult`, `backend/app/schemas/run.py`)
+is the format the API and frontend use.
+
+**Isolation (Rule 1)**: the Macro and Sector inputs are built from a view
+that holds the date only. The pipeline code never imports the
+questionnaire: onboarding seals the answers into two steps, and the capital
+and holdings go only to quant. Tests check that no agent's input contains
+investor data.
+
+## 6. News evidence for the Sector Agent
+
+For a given date, `news_evidence` gives the Sector Agent the news it may
+see, in its input format:
+
+- only articles first public before that date (Pakistan time), from the
+  previous 30 days;
+- market articles with a FinBERT score and at least one sector tag, the
+  newest per sector;
+- each with a source citation (publisher, link, date).
+
+On real data a 30-day window gives 26 to 39 articles for dates in 2018-2024,
+covering all six sectors.
+
+## 7. First end-to-end run (2024-06-03)
+
+The full pipeline ran on real news with real model calls: the Risk Profiler
+(synthetic moderate investor), the Sector Agent (Falah) on 8 real articles,
+and the Debate Agent. The Macro Agent and Portfolio Constructor were labelled
+placeholders, because they were not yet merged.
+
+All five steps succeeded. The Sector Agent rated Cement and Textile
+overweight, Oil & Gas and Fertilizer underweight, Banks and Technology
+neutral. The placeholder Macro view was neutral, so four sectors were
+debated; 24 arguments over three rounds, no protocol violations; neither
+side changed its view, so all four went to the tie-breaker.
+
+**Findings**
+
+1. **The model gives unsupported reasons when its evidence is thin.** The
+   placeholder Macro side, which had no real evidence, argued "macro data
+   indicate balanced demand and supply". This is what the claim checker
+   (Rule 2) must catch and what RQ1 measures.
+2. **Runs are not repeatable.** The Sector Agent gave different views for
+   the same data in different runs at temperature 0. The evaluation needs
+   repeated runs per configuration.
+
+The real run also found two problems, now fixed: Groq rejected part of the
+Debate's answer format, and Groq's free tier allows 8,000 tokens a minute,
+so the Debate now waits and retries.
+
+## 8. Limitations and open items
+
+- The FinBERT hand check is not done yet.
+- The Macro Agent and Portfolio Constructor (Mahrukh) are not yet in the
+  pipeline; the demo uses placeholders for them.
+- Company prices are not yet in the Sector Agent's input.
+- The claim checker (Rule 2) is not built.
+- News coverage is thinner in recent months (9 articles for October 2026),
+  and the archive cannot be re-fetched later, so it must be backed up.
+- ADR-0006 (shared market view, tie-breaker in quant) and the `RunResult`
+  format still need the team's approval.
