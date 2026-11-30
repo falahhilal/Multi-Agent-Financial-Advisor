@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import csv
 import json
 import sys
 from collections.abc import Sequence
@@ -18,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # backend/
 from jobs import common, news_finbert  # noqa: E402  (needs the sys.path line above)
 
 T = datetime(2026, 11, 1, tzinfo=timezone.utc)
+T2 = datetime(2026, 11, 3, tzinfo=timezone.utc)
 FAKE_SOURCES: dict[str, list[dict[str, Any]]] = {
     "news_rss_articles": [
         {
@@ -67,6 +67,37 @@ FAKE_SOURCES: dict[str, list[dict[str, Any]]] = {
             "published_at": T,
         },
     ],
+    "news_gdelt_fulltext": [
+        {
+            "article_id": "a1",
+            "title": "PSX gains",
+            "body": "The KSE-100 rose.",
+            "language": "en",
+            "status": "ok",
+            "published_at": T2,
+            "first_public_at": T,
+        },
+        {
+            "article_id": "g2",
+            "title": "Gone story",
+            "body": None,
+            "language": "en",
+            "status": "gone",
+            "published_at": T,
+            "first_public_at": T,
+        },
+    ],
+    "news_nation_archive": [
+        {
+            "article_id": "n1",
+            "title": "Cement sales fall",
+            "body": "Despatches dropped.",
+            "language": "en-us",
+            "status": "redirected",
+            "published_at": T,
+            "first_public_at": T,
+        },
+    ],
 }
 
 
@@ -100,8 +131,10 @@ def test_run_scores_filters_and_is_incremental(setup: Path) -> None:
     rows = pq.read_table(setup / "sent" / "scores.parquet").to_pylist()
     keys = [(r["source_dataset"], r["article_id"]) for r in rows]
     # Urdu (a2), empty (b2) and the duplicate a1 are skipped; a1 scored per dataset
+    # g2 (gone) and n1 (redirected) are not ok: skipped
     assert keys == [
         ("news_aaj_psx_archive", "b1"),
+        ("news_gdelt_fulltext", "a1"),
         ("news_gdelt_index", "a1"),
         ("news_rss_articles", "a1"),
     ]
@@ -111,16 +144,20 @@ def test_run_scores_filters_and_is_incremental(setup: Path) -> None:
     assert by[("news_gdelt_index", "a1")]["input_kind"] == "title"
     assert by[("news_rss_articles", "a1")]["truncated"] is True  # 200 > 128 tokens
     assert all(r["model_revision"] == news_finbert.MODEL_REVISION for r in rows)
+    full = by[("news_gdelt_fulltext", "a1")]
+    assert full["input_kind"] == "title+body"
+    assert (full["published_at"], full["first_public_at"]) == (T2, T)
+    assert by[("news_rss_articles", "a1")]["first_public_at"] == T  # = published_at
 
     m = json.loads((setup / "manifests" / "news_finbert_sentiment.json").read_text())
     src = m["extra"]["last_run"]["sources"]["news_rss_articles"]
     assert src["excluded_non_english"] == 1 and src["duplicate_rows"] == 1
+    sources = m["extra"]["last_run"]["sources"]
+    assert sources["news_gdelt_fulltext"]["excluded_not_ok"] == 1
+    assert sources["news_nation_archive"]["excluded_not_ok"] == 1
     assert any("unvalidated proxy" in w for w in m["warnings"])
 
-    with (setup / "sent" / "spotcheck_sample.csv").open() as fh:
-        sample = list(csv.DictReader(fh))
-    assert {r["finbert_label"] for r in sample} == {"positive", "negative"}
-    assert all(r["human_label"] == "" for r in sample)
+    assert not (setup / "sent" / "spotcheck_blind.csv").exists()  # news_tags
 
     calls.clear()
     news_finbert.run(upload=False, limit=None, scorer=_fake_scorer(calls))

@@ -192,3 +192,37 @@ All by Maryam:
 - Replace the placeholders with Mahrukh's Macro Agent and Portfolio
   Constructor, and add company prices to the Sector input (Falah).
 - The claim checker (Rule 2) is not built.
+
+---
+
+# Later on 2026-11-30 — FinBERT PR; ADR-0005 withdrawn
+
+**Who:** Maryam Asif
+
+End-to-end demo merged as falahhilal/Multi-Agent-Financial-Advisor#22.
+
+## Decisions taken
+
+1. **ADR-0005 (drop FinBERT) withdrawn** (Maryam). The team's work division
+   keeps FinBERT sentiment as Maryam's task, so proposal FR-05 stands.
+   Reasoning recorded in the ADR.
+2. **The FinBERT branch goes to a PR now, before the hand check** (Maryam):
+   `main` already reads the `news_ticker_tags` dataset (news evidence and
+   the demo), but the jobs that build it were only on `maryam/finbert`.
+   The 60-article check follows in a separate PR.
+
+## Work done
+
+All by Maryam, on `maryam/finbert`:
+
+- Merged `main` (`79a4f2b`) into the branch; no conflicts.
+- `docs/adr/0005-drop-finbert-sentiment.md`: status Withdrawn, with a
+  withdrawal section. `docs/data-sources.md` FinBERT entry updated.
+- Checks: `pytest tests` 663 passed, 8 failed (the Sector Agent tests that
+  fail on `main` too).
+
+## Still open
+
+- Maryam to label `spotcheck_blind.csv`; report agreement with FinBERT.
+- `CLAUDE.md` and `AGENTS.md` (Falah's) still say ADR-0005 is Proposed;
+  Falah to update them.
