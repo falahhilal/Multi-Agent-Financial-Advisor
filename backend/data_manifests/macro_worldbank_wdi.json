@@ -1,0 +1,553 @@
+{
+  "schema_version": 1,
+  "id": "macro_worldbank_wdi",
+  "stream": "macro",
+  "dataset": "worldbank_wdi",
+  "source": "World Bank Indicators API <https://api.worldbank.org/v2>, World Development Indicators (source 2), Pakistan",
+  "fetch_mode": "append_only_snapshot",
+  "fetched_at": "2026-11-30T00:11:53Z",
+  "script": "backend/jobs/macro_worldbank_wdi.py",
+  "git_commit": "09e94a6353503673e7a684d8c6f24da312c04168",
+  "git_dirty": false,
+  "row_count": 626,
+  "file_count": 26,
+  "date_range": {
+    "min": "1960-01-01",
+    "max": "2025-12-31"
+  },
+  "files": [
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_wdi_source_2.json",
+      "bytes": 236,
+      "sha256": "7196c4bf58e63a75c4576fef063b0fd96cba99c118f9c112dadc4afbbd2a0476"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_NY.GDP.MKTP.KD.ZG_meta.json",
+      "bytes": 909,
+      "sha256": "ed7703d841d4dde2d1cb858f0dd53229fe3e841f72abb17dbc8c950ad20c88ce"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_NY.GDP.MKTP.KD.ZG_data.json",
+      "bytes": 14268,
+      "sha256": "f72be26700d97bd7ac132154e33874c13f008f285bfe581b91309249e4c39916"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_FP.CPI.TOTL.ZG_meta.json",
+      "bytes": 632,
+      "sha256": "df9371a3b6c01e55a3f28991e62e1b1ebbe0cd2a7da94456be9938c7a2962233"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_FP.CPI.TOTL.ZG_data.json",
+      "bytes": 15141,
+      "sha256": "ac3e7931305700e38c8714e54ee60f321e4b2dd31c4642e340b6af743e74ded0"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_BN.CAB.XOKA.GD.ZS_meta.json",
+      "bytes": 1168,
+      "sha256": "0c9f6a6e82c0fb828a7d41a14766f8810a57109b219db5d768d5bd53fdfedfb5"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_BN.CAB.XOKA.GD.ZS_data.json",
+      "bytes": 15005,
+      "sha256": "1f0836eaf7158ec415107e19276f9374bed9ea1b4e95af96fc158e2f99261416"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_FI.RES.TOTL.MO_meta.json",
+      "bytes": 984,
+      "sha256": "06f5e6fc3ff50bbd405eff0728ed126c6d401ae3f674f6213bff23f58c21fbce"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_FI.RES.TOTL.MO_data.json",
+      "bytes": 14813,
+      "sha256": "78f91614980c2b712384e24279b377fb3b1f9369cddf6a19f23afffe4ec89abd"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_NE.EXP.GNFS.ZS_meta.json",
+      "bytes": 943,
+      "sha256": "2324e64be12297b7dd655312acf3581dff838c732d6c989cdfc75653956bd542"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_NE.EXP.GNFS.ZS_data.json",
+      "bytes": 15331,
+      "sha256": "207094cc21fb61572c59622adcd95025764b871e230ede2a1ef94aca4e6dd754"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_NE.IMP.GNFS.ZS_meta.json",
+      "bytes": 971,
+      "sha256": "7b4d9cbb46f5e6baca7dd719e96f2dc355bd8cd6959dccd11fa48e64ea1f15f3"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_NE.IMP.GNFS.ZS_data.json",
+      "bytes": 15335,
+      "sha256": "26800c875559b6925ed734987028867f18894f04f8ecbe56e316632e5f7ffdc5"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_BX.TRF.PWKR.DT.GD.ZS_meta.json",
+      "bytes": 1248,
+      "sha256": "6acbc3feaaf54a04593cfbeda6412fa789099bdfa10f7397d66f4457ef8fb94c"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_BX.TRF.PWKR.DT.GD.ZS_data.json",
+      "bytes": 15604,
+      "sha256": "10eef98502c6aa0fd45652d8d44a46c233a76816f1e3b15776b8f0869ac73697"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_BX.KLT.DINV.WD.GD.ZS_meta.json",
+      "bytes": 1165,
+      "sha256": "fd15df0dd9de59dd6537c0c76dbcf5656ff19af8445370700ad6b7931f192819"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_BX.KLT.DINV.WD.GD.ZS_data.json",
+      "bytes": 16256,
+      "sha256": "ff7cb76bf9845e0888562e3b842a14e54af017cf9cc34334d171ab44848b6185"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_SL.UEM.TOTL.NE.ZS_meta.json",
+      "bytes": 701,
+      "sha256": "5ab7c7bcda09099ea269d2fc24bd1db4dfe22bfabe05684758c54a99ca3005dd"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_SL.UEM.TOTL.NE.ZS_data.json",
+      "bytes": 16363,
+      "sha256": "f5922678b56bfaa11bf2379be6bf7b4392fe94546667ae761a3c9dda54e78a9e"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_DT.DOD.DECT.GN.ZS_meta.json",
+      "bytes": 1020,
+      "sha256": "6d0ad0f5cf8c5110f1099664da815ff2e9ab786e80ac3b5f2de2cd216bfe41e9"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_DT.DOD.DECT.GN.ZS_data.json",
+      "bytes": 14819,
+      "sha256": "66d7dd6ad78d029bd1dad51da7163ccfb4f8e0fd6279a3930820f7969916614f"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_DT.TDS.DECT.EX.ZS_meta.json",
+      "bytes": 685,
+      "sha256": "01c5c98ba6fdbd7b9b2f70b7027985cf79f086874ec13b7dfc504afb38f2ad56"
+    },
+    {
+      "path": "macro/worldbank_wdi/raw/fetch_date=2026-11-30/20261130T001038Z_DT.TDS.DECT.EX.ZS_data.json",
+      "bytes": 17381,
+      "sha256": "fde7f0f953e89dc1f30caa5d345796f229b8880d50c3d2d958fe9dae24dca1a5"
+    },
+    {
+      "path": "macro/worldbank_wdi/interim/fetch_date=2026-11-30/observations-20261130T001038Z.parquet",
+      "bytes": 11964,
+      "sha256": "16e890e1e5610dd988bdbf944a097aae95245781c3ae57f834563fd52932e8b5"
+    },
+    {
+      "path": "macro/worldbank_wdi/processed/worldbank_wdi.parquet",
+      "bytes": 16192,
+      "sha256": "46e9ae685ed73f15df6911af52a85b7d3fc1421a44077c908d9da7c7bd947d74"
+    },
+    {
+      "path": "macro/worldbank_wdi/runs/fetch_date=2026-11-30/run-20261130T001038Z.json",
+      "bytes": 12368,
+      "sha256": "5cec36f918d005d8fe313bbc9276e2dc975d3a1c236827977492b5cc90128c6e"
+    }
+  ],
+  "hf_repo": "fyp-psx-advisor/fyp-data",
+  "hf_repo_type": "dataset",
+  "hf_path": "macro/worldbank_wdi/",
+  "hf_revision": "c65aed3760d9767bed4e11d4bd9e082484f484f1",
+  "notes": "World Bank Indicators API v2, World Development Indicators (source 2), Pakistan, 11 annual series (fixed table SERIES in the loader). Long format, one row per series per year with a value; years the API returns with a null value are kept in interim only and counted in the run log. Licence CC BY 4.0 (every series' metadata says CC BY-4.0). Not fetched with wbgapi. WDI returns the latest vintage only and revises history at each release; each run's raw responses are kept (append_only_snapshot), revisions against the previous run are listed in the run log and summarised per indicator in the warnings. published_at = later of the rule date (31 Dec of Y+1, basis wdi_dec31_next_year; 30 Jun of Y+2 for DT.DOD.DECT.GN.ZS, DT.TDS.DECT.EX.ZS and SL.UEM.TOTL.NE.ZS, basis wdi_jun30_year_plus_2) and, for years first seen after the dataset's first run, the fetch date (basis wdi_first_seen_fetch_date); 23:59:59 Asia/Karachi in UTC. is_fiscal_year true for the national-accounts series (Pakistan FY ends 30 June), null otherwise. manifest date_range uses year labels (1 Jan of the first year, 31 Dec of the last).",
+  "warnings": [],
+  "extra": {
+    "rows_per_series": {
+      "NY.GDP.MKTP.KD.ZG": 65,
+      "FP.CPI.TOTL.ZG": 66,
+      "BN.CAB.XOKA.GD.ZS": 50,
+      "FI.RES.TOTL.MO": 50,
+      "NE.EXP.GNFS.ZS": 66,
+      "NE.IMP.GNFS.ZS": 66,
+      "BX.TRF.PWKR.DT.GD.ZS": 50,
+      "BX.KLT.DINV.WD.GD.ZS": 56,
+      "SL.UEM.TOTL.NE.ZS": 51,
+      "DT.DOD.DECT.GN.ZS": 56,
+      "DT.TDS.DECT.EX.ZS": 50
+    },
+    "coverage": {
+      "NY.GDP.MKTP.KD.ZG": {
+        "first_year": 1961,
+        "last_year": 2025,
+        "years_with_value": 65,
+        "years_null": 1,
+        "missing_years_inside_span": [],
+        "known_gaps": []
+      },
+      "FP.CPI.TOTL.ZG": {
+        "first_year": 1960,
+        "last_year": 2025,
+        "years_with_value": 66,
+        "years_null": 0,
+        "missing_years_inside_span": [],
+        "known_gaps": []
+      },
+      "BN.CAB.XOKA.GD.ZS": {
+        "first_year": 1976,
+        "last_year": 2025,
+        "years_with_value": 50,
+        "years_null": 16,
+        "missing_years_inside_span": [],
+        "known_gaps": []
+      },
+      "FI.RES.TOTL.MO": {
+        "first_year": 1976,
+        "last_year": 2025,
+        "years_with_value": 50,
+        "years_null": 16,
+        "missing_years_inside_span": [],
+        "known_gaps": []
+      },
+      "NE.EXP.GNFS.ZS": {
+        "first_year": 1960,
+        "last_year": 2025,
+        "years_with_value": 66,
+        "years_null": 0,
+        "missing_years_inside_span": [],
+        "known_gaps": []
+      },
+      "NE.IMP.GNFS.ZS": {
+        "first_year": 1960,
+        "last_year": 2025,
+        "years_with_value": 66,
+        "years_null": 0,
+        "missing_years_inside_span": [],
+        "known_gaps": []
+      },
+      "BX.TRF.PWKR.DT.GD.ZS": {
+        "first_year": 1976,
+        "last_year": 2025,
+        "years_with_value": 50,
+        "years_null": 16,
+        "missing_years_inside_span": [],
+        "known_gaps": []
+      },
+      "BX.KLT.DINV.WD.GD.ZS": {
+        "first_year": 1970,
+        "last_year": 2025,
+        "years_with_value": 56,
+        "years_null": 10,
+        "missing_years_inside_span": [],
+        "known_gaps": []
+      },
+      "SL.UEM.TOTL.NE.ZS": {
+        "first_year": 1971,
+        "last_year": 2025,
+        "years_with_value": 51,
+        "years_null": 15,
+        "missing_years_inside_span": [
+          2017,
+          2022,
+          2023,
+          2024
+        ],
+        "known_gaps": [
+          2017,
+          2022,
+          2023,
+          2024
+        ]
+      },
+      "DT.DOD.DECT.GN.ZS": {
+        "first_year": 1970,
+        "last_year": 2025,
+        "years_with_value": 56,
+        "years_null": 10,
+        "missing_years_inside_span": [],
+        "known_gaps": []
+      },
+      "DT.TDS.DECT.EX.ZS": {
+        "first_year": 1976,
+        "last_year": 2025,
+        "years_with_value": 50,
+        "years_null": 16,
+        "missing_years_inside_span": [],
+        "known_gaps": []
+      }
+    },
+    "series": [
+      {
+        "code": "NY.GDP.MKTP.KD.ZG",
+        "name": "GDP growth (annual %)",
+        "source_organization": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+        "published_at_rule": "wdi_dec31_next_year",
+        "is_fiscal_year": true
+      },
+      {
+        "code": "FP.CPI.TOTL.ZG",
+        "name": "Inflation, consumer prices (annual %)",
+        "source_organization": "International Financial Statistics database, International Monetary Fund (IMF)",
+        "published_at_rule": "wdi_dec31_next_year",
+        "is_fiscal_year": null
+      },
+      {
+        "code": "BN.CAB.XOKA.GD.ZS",
+        "name": "Current account balance (% of GDP)",
+        "source_organization": "Balance of Payments Statistics Yearbook and data files, International Monetary Fund (IMF);\nWorld Development Indicators Database, World Bank (WB);\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD)",
+        "published_at_rule": "wdi_dec31_next_year",
+        "is_fiscal_year": null
+      },
+      {
+        "code": "FI.RES.TOTL.MO",
+        "name": "Total reserves in months of imports",
+        "source_organization": "International Financial Statistics database, International Monetary Fund (IMF)",
+        "published_at_rule": "wdi_dec31_next_year",
+        "is_fiscal_year": null
+      },
+      {
+        "code": "NE.EXP.GNFS.ZS",
+        "name": "Exports of goods and services (% of GDP)",
+        "source_organization": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+        "published_at_rule": "wdi_dec31_next_year",
+        "is_fiscal_year": true
+      },
+      {
+        "code": "NE.IMP.GNFS.ZS",
+        "name": "Imports of goods and services (% of GDP)",
+        "source_organization": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+        "published_at_rule": "wdi_dec31_next_year",
+        "is_fiscal_year": true
+      },
+      {
+        "code": "BX.TRF.PWKR.DT.GD.ZS",
+        "name": "Personal remittances, received (% of GDP)",
+        "source_organization": "Staff estimates, World Bank (WB);\nIMF balance of payments data, International Monetary Fund (IMF);\nWorld Bank GDP estimates, World Bank (WB);\nOECD GDP estimates, Organisation for Economic Co-operation and Development (OECD)",
+        "published_at_rule": "wdi_dec31_next_year",
+        "is_fiscal_year": null
+      },
+      {
+        "code": "BX.KLT.DINV.WD.GD.ZS",
+        "name": "Foreign direct investment, net inflows (% of GDP)",
+        "source_organization": "International Financial Statistics and Balance of Payments databases, International Monetary Fund (IMF);\nInternational Debt Statistics, World Bank (WB);\nWorld Bank GDP estimates, World Bank (WB);\nOECD GDP estimates, Organisation for Economic Co-operation and Development (OECD)",
+        "published_at_rule": "wdi_dec31_next_year",
+        "is_fiscal_year": null
+      },
+      {
+        "code": "SL.UEM.TOTL.NE.ZS",
+        "name": "Unemployment, total (% of total labor force) (national estimate)",
+        "source_organization": "Labour Force Statistics database (LFS), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: September 28, 2026",
+        "published_at_rule": "wdi_jun30_year_plus_2",
+        "is_fiscal_year": null
+      },
+      {
+        "code": "DT.DOD.DECT.GN.ZS",
+        "name": "External debt stocks (% of GNI)",
+        "source_organization": "International Debt Statistics, World Bank (WB)",
+        "published_at_rule": "wdi_jun30_year_plus_2",
+        "is_fiscal_year": null
+      },
+      {
+        "code": "DT.TDS.DECT.EX.ZS",
+        "name": "Total debt service (% of exports of goods, services and primary income)",
+        "source_organization": "International Debt Statistics, World Bank (WB)",
+        "published_at_rule": "wdi_jun30_year_plus_2",
+        "is_fiscal_year": null
+      }
+    ],
+    "source_last_updated": "2026-11-11",
+    "published_at_basis": [
+      "wdi_dec31_next_year",
+      "wdi_jun30_year_plus_2",
+      "wdi_first_seen_fetch_date"
+    ],
+    "citation": "World Bank, World Development Indicators (WDI), Pakistan, 11 annual series, 1960 to 2025; WDI last updated 2026-11-11; retrieved 30-Nov-2026 from the World Bank Indicators API (api.worldbank.org/v2). External debt series (DT.DOD.DECT.GN.ZS, DT.TDS.DECT.EX.ZS) are produced by World Bank International Debt Statistics. Licence: CC BY 4.0.",
+    "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0), https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "last_run": {
+      "run_id": "20261130T001038Z",
+      "fetched_at": "2026-11-30T00:10:38Z",
+      "end_date": "2026-11-30",
+      "git": {
+        "commit": "09e94a6353503673e7a684d8c6f24da312c04168",
+        "dirty": false
+      },
+      "source_last_updated": "2026-11-11",
+      "requests": {
+        "probe": {
+          "url": "https://api.worldbank.org/v2/sources/2",
+          "params": {
+            "format": "json"
+          },
+          "http_status": 200,
+          "bytes": 236
+        },
+        "indicators": {
+          "NY.GDP.MKTP.KD.ZG": {
+            "http_status": 200
+          },
+          "FP.CPI.TOTL.ZG": {
+            "http_status": 200
+          },
+          "BN.CAB.XOKA.GD.ZS": {
+            "http_status": 200
+          },
+          "FI.RES.TOTL.MO": {
+            "http_status": 200
+          },
+          "NE.EXP.GNFS.ZS": {
+            "http_status": 200
+          },
+          "NE.IMP.GNFS.ZS": {
+            "http_status": 200
+          },
+          "BX.TRF.PWKR.DT.GD.ZS": {
+            "http_status": 200
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "http_status": 200
+          },
+          "SL.UEM.TOTL.NE.ZS": {
+            "http_status": 200
+          },
+          "DT.DOD.DECT.GN.ZS": {
+            "http_status": 200
+          },
+          "DT.TDS.DECT.EX.ZS": {
+            "http_status": 200
+          }
+        },
+        "data": {
+          "NY.GDP.MKTP.KD.ZG": {
+            "url": "https://api.worldbank.org/v2/country/PAK/indicator/NY.GDP.MKTP.KD.ZG",
+            "params": {
+              "source": "2",
+              "format": "json",
+              "per_page": "1000"
+            },
+            "http_status": 200,
+            "bytes": 14268
+          },
+          "FP.CPI.TOTL.ZG": {
+            "url": "https://api.worldbank.org/v2/country/PAK/indicator/FP.CPI.TOTL.ZG",
+            "params": {
+              "source": "2",
+              "format": "json",
+              "per_page": "1000"
+            },
+            "http_status": 200,
+            "bytes": 15141
+          },
+          "BN.CAB.XOKA.GD.ZS": {
+            "url": "https://api.worldbank.org/v2/country/PAK/indicator/BN.CAB.XOKA.GD.ZS",
+            "params": {
+              "source": "2",
+              "format": "json",
+              "per_page": "1000"
+            },
+            "http_status": 200,
+            "bytes": 15005
+          },
+          "FI.RES.TOTL.MO": {
+            "url": "https://api.worldbank.org/v2/country/PAK/indicator/FI.RES.TOTL.MO",
+            "params": {
+              "source": "2",
+              "format": "json",
+              "per_page": "1000"
+            },
+            "http_status": 200,
+            "bytes": 14813
+          },
+          "NE.EXP.GNFS.ZS": {
+            "url": "https://api.worldbank.org/v2/country/PAK/indicator/NE.EXP.GNFS.ZS",
+            "params": {
+              "source": "2",
+              "format": "json",
+              "per_page": "1000"
+            },
+            "http_status": 200,
+            "bytes": 15331
+          },
+          "NE.IMP.GNFS.ZS": {
+            "url": "https://api.worldbank.org/v2/country/PAK/indicator/NE.IMP.GNFS.ZS",
+            "params": {
+              "source": "2",
+              "format": "json",
+              "per_page": "1000"
+            },
+            "http_status": 200,
+            "bytes": 15335
+          },
+          "BX.TRF.PWKR.DT.GD.ZS": {
+            "url": "https://api.worldbank.org/v2/country/PAK/indicator/BX.TRF.PWKR.DT.GD.ZS",
+            "params": {
+              "source": "2",
+              "format": "json",
+              "per_page": "1000"
+            },
+            "http_status": 200,
+            "bytes": 15604
+          },
+          "BX.KLT.DINV.WD.GD.ZS": {
+            "url": "https://api.worldbank.org/v2/country/PAK/indicator/BX.KLT.DINV.WD.GD.ZS",
+            "params": {
+              "source": "2",
+              "format": "json",
+              "per_page": "1000"
+            },
+            "http_status": 200,
+            "bytes": 16256
+          },
+          "SL.UEM.TOTL.NE.ZS": {
+            "url": "https://api.worldbank.org/v2/country/PAK/indicator/SL.UEM.TOTL.NE.ZS",
+            "params": {
+              "source": "2",
+              "format": "json",
+              "per_page": "1000"
+            },
+            "http_status": 200,
+            "bytes": 16363
+          },
+          "DT.DOD.DECT.GN.ZS": {
+            "url": "https://api.worldbank.org/v2/country/PAK/indicator/DT.DOD.DECT.GN.ZS",
+            "params": {
+              "source": "2",
+              "format": "json",
+              "per_page": "1000"
+            },
+            "http_status": 200,
+            "bytes": 14819
+          },
+          "DT.TDS.DECT.EX.ZS": {
+            "url": "https://api.worldbank.org/v2/country/PAK/indicator/DT.TDS.DECT.EX.ZS",
+            "params": {
+              "source": "2",
+              "format": "json",
+              "per_page": "1000"
+            },
+            "http_status": 200,
+            "bytes": 17381
+          }
+        }
+      },
+      "rows": 626,
+      "rows_per_series": {
+        "NY.GDP.MKTP.KD.ZG": 65,
+        "FP.CPI.TOTL.ZG": 66,
+        "BN.CAB.XOKA.GD.ZS": 50,
+        "FI.RES.TOTL.MO": 50,
+        "NE.EXP.GNFS.ZS": 66,
+        "NE.IMP.GNFS.ZS": 66,
+        "BX.TRF.PWKR.DT.GD.ZS": 50,
+        "BX.KLT.DINV.WD.GD.ZS": 56,
+        "SL.UEM.TOTL.NE.ZS": 51,
+        "DT.DOD.DECT.GN.ZS": 56,
+        "DT.TDS.DECT.EX.ZS": 50
+      },
+      "published_at_basis_counts": {
+        "wdi_dec31_next_year": 469,
+        "wdi_jun30_year_plus_2": 157
+      },
+      "revisions": {
+        "previous": null
+      },
+      "published_at_basis": [
+        "wdi_dec31_next_year",
+        "wdi_jun30_year_plus_2",
+        "wdi_first_seen_fetch_date"
+      ],
+      "citation": "World Bank, World Development Indicators (WDI), Pakistan, 11 annual series, 1960 to 2025; WDI last updated 2026-11-11; retrieved 30-Nov-2026 from the World Bank Indicators API (api.worldbank.org/v2). External debt series (DT.DOD.DECT.GN.ZS, DT.TDS.DECT.EX.ZS) are produced by World Bank International Debt Statistics. Licence: CC BY 4.0.",
+      "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0), https://datacatalog.worldbank.org/public-licenses#cc-by"
+    }
+  }
+}
