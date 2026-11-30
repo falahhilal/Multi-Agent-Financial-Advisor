@@ -1,6 +1,8 @@
 # ADR-0005: Drop FinBERT headline sentiment
 
-- **Status:** Proposed (needs agreement from Falah and Mahrukh)
+- **Status:** Withdrawn (2026-11-30, by Maryam). The team's work division
+  keeps FinBERT sentiment as a Maryam task, so proposal FR-05 stands. See
+  "Withdrawal" at the end.
 - **Date:** 2026-11-14
 - **Proposed by:** Maryam Asif (news stream owner)
 - **Overrides:** proposal FR-05 ("…and FinBERT-classified news"), §6 component
@@ -94,3 +96,19 @@ Until this ADR is accepted, none of the above is changed.
   unvalidated signal in the agent inputs is worse than none.
 - **Fine-tune or swap in a model trained on Pakistani financial text.** Out
   of scope: no labelled Pakistani dataset exists in the project.
+
+## Withdrawal (2026-11-30)
+
+Withdrawn by Maryam. The team's agent work division (late November 2026)
+lists "FinBERT sentiment analysis" as Maryam's task, so the team keeps
+FinBERT and proposal FR-05 is unchanged. The concerns above still apply and
+are handled instead of by dropping FinBERT:
+
+- FinBERT now scores the full-text archives as well (31,730 articles), and
+  every article is tagged with universe companies and sectors
+  (`news_ticker_tags`), so non-market stories can be filtered out.
+- The Sector Analyst prompt treats FinBERT as an unvalidated proxy.
+- The 60-article hand check is a blind sheet
+  (`news/tags/tags-v1/spotcheck_blind.csv`) and is still to be labelled;
+  its agreement with FinBERT will be reported.
+

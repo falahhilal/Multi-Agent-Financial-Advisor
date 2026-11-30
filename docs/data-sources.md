@@ -319,11 +319,11 @@ RSS section above). robots.txt allows the sitemaps and article paths for
 our User-Agent. The same full-text decision applies: private,
 non-commercial academic research, never redistributed.
 
-### news_finbert_sentiment (FinBERT kept on Maryam's task list; ADR-0005 still Proposed)
+### news_finbert_sentiment (FinBERT kept; ADR-0005 withdrawn)
 
 | | |
 |---|---|
-| Purpose | Article sentiment labels for the Sector Analyst, as in proposal FR-05. Read through `news_ticker_tags`, which joins them to company and sector tags. ADR-0005 (Proposed) would drop FinBERT, but the team's task list keeps it; its status is to be updated. |
+| Purpose | Article sentiment labels for the Sector Analyst, as in proposal FR-05. Read through `news_ticker_tags`, which joins them to company and sector tags. ADR-0005, which proposed dropping FinBERT, was withdrawn on 2026-11-30. |
 | Loader | `backend/jobs/news_finbert.py` (run on demand: 2026-11-09, 2026-11-29; re-runs score only new rows) |
 | Fetch mode | `reproducible`: derived from the news datasets with a pinned model |
 | Location | HF `news/sentiment/finbert_0bc2ac10_t128/`: `scores.parquet`, `label_by_month.csv`, `runs/`. The `spotcheck_*.csv` files there are superseded by the sheet in `news_ticker_tags`. |
