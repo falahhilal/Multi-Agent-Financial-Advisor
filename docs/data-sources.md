@@ -1008,3 +1008,221 @@ Known gaps and limits:
   versions start earlier but ended in 2019 and are not collected).
 - The `published_at` rule assumes the weekly Monday release; it was not
   checked against historical release dates.
+
+### World Bank (WDI and Pink Sheet)
+
+Both come from the World Bank. WDI is collected (`macro_worldbank_wdi`);
+Brent comes from the Pink Sheet monthly workbook (`macro_brent`, below;
+decision by Mahrukh, 2026-11-30). Neither is fetched with `wbgapi`: the
+loaders use plain HTTP through `common.http_get` so the raw responses are
+stored unmodified, with the project's robots.txt check, User-Agent and
+spacing (Mahrukh, 2026-11-28).
+
+**Terms and access** (read 2026-11-28):
+
+- WDI catalog entry
+  (`datacatalog.worldbank.org/search/dataset/0037712/World-Development-Indicators`):
+  "This dataset is licensed under Creative Commons Attribution 4.0".
+- Public licences page (`datacatalog.worldbank.org/public-licenses`): CC-BY
+  4.0 "allows users to copy, modify and distribute data in any format for
+  any purpose, including commercial use"; "Users are only obligated to give
+  appropriate credit (attribution)". The page adds mandatory terms for CC-BY
+  datasets (non-binding mediation, then UNCITRAL arbitration).
+- Every one of the 11 series' WDI metadata
+  (`/v2/sources/2/series/<code>/metadata`) gives License_Type `CC BY-4.0`,
+  including the IMF-sourced (CPI, reserves) and ILO-sourced (unemployment)
+  series, so no third-party carve-out applies to them.
+- World Bank Terms of Use, API section
+  (`worldbank.org/en/about/legal/terms-of-use-for-datasets`): "You may not
+  use the APIs in a manner that exceeds reasonable request volume", and
+  "You agree not to facilitate access to Materials by using our APIs
+  without entering into binding agreements with users". No numeric rate
+  limit is published. Our HF dataset is private and team-only, so we do not
+  give others access through the API.
+- ML or research use is not mentioned; CC BY 4.0 covers "any purpose".
+  No official WDI citation format was found; the loader's citation names
+  the World Bank, WDI, the retrieval date and CC BY 4.0.
+- Pink Sheet (Brent): the commodity markets page
+  (`worldbank.org/en/research/commodity-markets`) links to the CC BY
+  section of the public licences page; that is the licence basis recorded
+  for `macro_brent`. The workbook itself has no licence text (the workbook
+  updated 2026-11-03 was searched: no licence, terms or copyright wording
+  in any sheet or document property). For Brent it credits Bloomberg Finance L.P., Energy
+  Intelligence Group (EIG), OPEC and the World Bank (`Description!T8`); the
+  loader's citation names all four. Decision to collect on this basis:
+  Mahrukh, 2026-11-30 (ADR-0007 note).
+- robots.txt on 2026-11-28: `api.worldbank.org/robots.txt` and
+  `thedocs.worldbank.org/robots.txt` return 404 (no restrictions; also how
+  `common._robots_for` treats a 404); `www.worldbank.org/robots.txt` has
+  `Allow: /` and disallows only search, apps, print and similar paths
+  (`/en/research/` is allowed); `datacatalog.worldbank.org/robots.txt`
+  lists only a sitemap.
+
+Handling: private dataset, academic use, never redistributed; attribution
+in the run log and manifest citation.
+
+### macro_worldbank_wdi
+
+| | |
+|---|---|
+| Purpose | Annual Pakistan macro indicators (growth, inflation history before 2016, external accounts, reserves cover, debt, unemployment) for the Macro Agent's structural context and the backtest. |
+| Loader | `backend/jobs/macro_worldbank_wdi.py`. Run manually after a WDI release (see the WDI release notes; 2026 had releases in January, February, April, July, October and November) and before each experiment freeze. One run makes 23 requests, 2 s apart. No API key. |
+| Source | World Bank Indicators API v2, World Development Indicators (source 2). Probe `https://api.worldbank.org/v2/sources/2?format=json` (WDI `lastupdated`); metadata `/v2/indicator/<code>?format=json`; data `/v2/country/PAK/indicator/<code>?source=2&format=json&per_page=1000` (no `date` parameter: every year the API has, 1960 on). |
+| Series | 11, fixed table `SERIES` in the loader (table below). Names are checked exactly against `/v2/indicator/<code>` on every run; a mismatch aborts before any data request. |
+| Fetch mode | `append_only_snapshot`. WDI can be queried again but returns only the latest vintage and revises history at each release, so each run's raw responses are the only vintages kept. |
+| Location | HF `macro/worldbank_wdi/`: `raw/fetch_date=D/<run>_wdi_source_2.json`, `<run>_<code>_meta.json`, `<run>_<code>_data.json` (unmodified responses), `interim/fetch_date=D/observations-<run>.parquet` (all rows as returned, including years with a null value; values as JSON text), `processed/worldbank_wdi.parquet` (validated), `runs/fetch_date=D/run-<run>.json`, `manifest.json` |
+| Format | Parquet, long format, one row per series per year with a value: `series_key` (WDI code), `series_name`, `country_iso3`, `observation_year`, `value`, `unit` (empty → null), `observation_status` (`obs_status`, empty → null), `decimal`, `is_fiscal_year`, `source_last_updated` (WDI `lastupdated`), `published_at`, `published_at_basis`, `published_at_rule`, `first_seen_at`, `first_seen_run_id`, `first_seen_after_initial_run`, `source_endpoint`, `fetched_at` (UTC), `raw_file`, `run_id` |
+| Point-in-time key | `published_at` = the later of the rule date and, for (series, year) rows first seen after the dataset's first run, that run's fetch date (PKT); 23:59:59 Asia/Karachi, stored in UTC. Rule date for year Y: 31 Dec of Y+1 (basis `wdi_dec31_next_year`); 30 Jun of Y+2 for DT.DOD.DECT.GN.ZS, DT.TDS.DECT.EX.ZS and SL.UEM.TOTL.NE.ZS (basis `wdi_jun30_year_plus_2`); first-seen date when later (basis `wdi_first_seen_fetch_date`). `first_seen_*` are carried over from the previous processed file, so a failure to read that file stops the run. Decision (Mahrukh, 2026-11-28). Evidence: on 2026-11-28 (WDI lastupdated 2026-11-11) every series already had 2025 values, so both rules are later than the observed availability for 2025. |
+| Coverage | Manual download 2026-11-28 (WDI lastupdated 2026-11-11), table below. 626 rows with a value; 100 null years before series start dates or in gaps. |
+| Citation | World Bank, World Development Indicators (WDI), Pakistan, 11 annual series, <first> to <last>; WDI last updated <lastupdated>; retrieved <date> from the World Bank Indicators API (api.worldbank.org/v2). External debt series (DT.DOD.DECT.GN.ZS, DT.TDS.DECT.EX.ZS) are produced by World Bank International Debt Statistics. Licence: CC BY 4.0. (Written by the loader to the run log and manifest.) |
+
+| Code | Name (as returned by the API) | Source organisation (metadata, short) | Years with data (2026-11-28) | Rule | `is_fiscal_year` |
+|---|---|---|---|---|---|
+| NY.GDP.MKTP.KD.ZG | GDP growth (annual %) | national statistics, OECD, WB staff | 1961-2025 | Dec 31 Y+1 | true |
+| FP.CPI.TOTL.ZG | Inflation, consumer prices (annual %) | IMF International Financial Statistics | 1960-2025 | Dec 31 Y+1 | null |
+| BN.CAB.XOKA.GD.ZS | Current account balance (% of GDP) | IMF Balance of Payments, WB, OECD | 1976-2025 | Dec 31 Y+1 | null |
+| FI.RES.TOTL.MO | Total reserves in months of imports | IMF International Financial Statistics | 1976-2025 | Dec 31 Y+1 | null |
+| NE.EXP.GNFS.ZS | Exports of goods and services (% of GDP) | national statistics, WB | 1960-2025 | Dec 31 Y+1 | true |
+| NE.IMP.GNFS.ZS | Imports of goods and services (% of GDP) | national statistics, WB | 1960-2025 | Dec 31 Y+1 | true |
+| BX.TRF.PWKR.DT.GD.ZS | Personal remittances, received (% of GDP) | WB staff, IMF Balance of Payments, OECD | 1976-2025 | Dec 31 Y+1 | null |
+| BX.KLT.DINV.WD.GD.ZS | Foreign direct investment, net inflows (% of GDP) | IMF, WB International Debt Statistics, OECD | 1970-2025 | Dec 31 Y+1 | null |
+| SL.UEM.TOTL.NE.ZS | Unemployment, total (% of total labor force) (national estimate) | ILO (Labour Force Surveys) | 1971-2025, none for 2017, 2022-2024 | Jun 30 Y+2 | null |
+| DT.DOD.DECT.GN.ZS | External debt stocks (% of GNI) | WB International Debt Statistics | 1970-2025 | Jun 30 Y+2 | null |
+| DT.TDS.DECT.EX.ZS | Total debt service (% of exports of goods, services and primary income) | WB International Debt Statistics | 1976-2025 | Jun 30 Y+2 | null |
+
+Checks: the run **fails** on a probe that is not one source with id 2,
+code WDI, name "World Development Indicators" and a `lastupdated` date; an
+indicator whose id, name or source id differs (before any data request); a
+response that is not the API's `[header, rows]` shape (API error messages
+are quoted); more than one page; `total` different from the rows returned;
+a header source id other than 2; a row for another indicator or country; a
+year that is not four digits or is after the current year (PKT); a
+duplicate year; a non-numeric value; fewer than two years with a value. It
+**warns** on: unknown field names, a data page `lastupdated` different from
+the probe's, a first year different from the fixed table, missing years
+inside a series' span other than the reviewed gaps, the latest year more
+than 2 years old, values outside each series' plausible range (fixed
+table), a non-empty `unit` or `obs_status`, a non-integer `decimal`,
+revisions since the previous run (one line per indicator: counts of
+revised, removed, back-filled and status-changed years and the largest
+change; the full list is in the run log; new years after the previous
+latest year are listed in the run log only), values that moved while WDI
+`lastupdated` did not change, and `lastupdated` going back.
+
+Known gaps and limits:
+
+- **Latest vintage only.** WDI revises history at each release; the
+  `published_at` rule bounds when a year's value first appeared, not when
+  its current, revised value appeared. History before our first run is
+  the 2026-11-11 vintage. A thesis limitation.
+- **Fiscal years.** WDI's country note for Pakistan: national accounts are
+  fiscal-year based, fiscal year ending 30 June (year 2024 = FY2023/24).
+  `is_fiscal_year` is true for GDP growth, exports and imports % of GDP.
+  It is null, not false, for the other series because WDI does not state
+  their period basis (the "% of GDP" ratios may divide calendar-year
+  balance-of-payments flows by fiscal-year GDP).
+- **CPI overlaps `macro_inflation`** from 2016 (annual average from IMF
+  IFS, not PBS/SBP monthly). Its value here is the history before 2016,
+  which `macro_inflation` does not have. `FI.RES.TOTL.MO` is a ratio
+  including gold; `macro_reserves` has levels, so they do not duplicate.
+- **Unemployment is sparse:** the national estimate exists only for Labour
+  Force Survey years (no 2017, 2022-2024). The modelled ILO series
+  (SL.UEM.TOTL.ZS) is deliberately not used: its recent years are
+  projections and the whole series is re-estimated each year.
+- External debt series come from International Debt Statistics (IDS
+  `lastupdated` 2026-11-05), served under WDI source 2.
+- `--no-upload` runs read the previous processed file from local disk only;
+  a local run after an uploaded run without the local file is treated as a
+  first run (no first-seen bound).
+
+### macro_brent
+
+Brent comes from the World Bank Pink Sheet instead of EIA (ADR-0007),
+because EIA republishes Refinitiv data. Brent only: the other oil columns
+in the same sheet are not parsed. Decision to collect (Mahrukh,
+2026-11-30): CC BY 4.0 per the commodity markets page, vendors credited in
+the citation (see Terms and access above).
+
+| | |
+|---|---|
+| Purpose | Monthly Brent crude oil price, an external driver for the Macro Agent (Pakistan is an oil importer) and the backtest. |
+| Loader | `backend/jobs/macro_brent.py`. Run manually after each monthly Pink Sheet release (early in the month) and before each experiment freeze. Fetched mode makes 2 requests (page, workbook) plus robots.txt for each host, 2 s apart per host. No API key. Fallback: `python -m jobs.macro_brent --xlsx-file PATH --source-url URL --downloaded-at ISO8601 [--no-upload]` (no request; see TLS below). |
+| Source | World Bank Commodity Price Data (The Pink Sheet), `CMO-Historical-Data-Monthly.xlsx`. URL discovery: the loader fetches `https://www.worldbank.org/en/research/commodity-markets`, collects every `<a href>`, and requires exactly one distinct URL whose path ends in `/CMO-Historical-Data-Monthly.xlsx`, https, host `thedocs.worldbank.org` (link text other than "Monthly prices" warns). The URL contains a hash that changes between releases, so it is never hard-coded. Manual mode checks `--source-url` the same way (https, host exactly `thedocs.worldbank.org`, no port, user or query, path ending in the workbook name). |
+| Series | One: `pinksheet_crude_brent`, sheet `Monthly Prices` column C (C5 "Crude oil, Brent", C6 "($/bbl)", checked exactly on every run), periods in column A as `YYYYMmm` from row 7. `Description` row for Brent (found by its column B text "Crude oil, UK Brent…"; B8/T8 in the 2026-11-03 workbook) gives the series description and source credit. |
+| Fetch mode | `append_only_snapshot`. The workbook is replaced at each release and holds the latest vintage only, so each run's raw workbook is the only vintage kept. |
+| Location | HF `macro/brent/`: `raw/fetch_date=D/<run>_commodity-markets.html` (fetched mode: the page the link was taken from), `raw/fetch_date=D/<run>_CMO-Historical-Data-Monthly.xlsx` (the **whole workbook** exactly as received, every sheet and commodity, not only Brent), `interim/fetch_date=D/observations-<run>.parquet` (every data row as read: row, period text, cell, cell type, value text, formula flag), `processed/brent.parquet`, `runs/fetch_date=D/run-<run>.json`, `manifest.json` |
+| Format | Parquet, one row per month with a value: `series_key`, `series_name` (C5), `unit` (`$/bbl`), `period` (`2026M10`), `observation_month` (first day), `value`, `published_at`, `published_at_basis`, `published_at_rule`, `first_seen_at`, `first_seen_run_id`, `first_seen_after_initial_run`, `first_seen_source_updated_on`, `source_updated_on` (A4 date), `source_url`, `source_sha256`, `source_cell`, `acquisition_method` (`fetched` or `manual_download`), `retrieved_at` (fetch time, or `--downloaded-at`; UTC), `raw_file`, `run_id`. Values are stored as read; float noise in the file (e.g. `106.40000000000001`) is not rounded. |
+| Point-in-time key | `published_at` for month M = the 10th of M+1 at 23:59:59 Asia/Karachi, stored in UTC (basis `pinksheet_m_plus_1_day10`). For months first seen in a run after the dataset's first run: the later of that and the run's A4 "Updated on" date + 1 day at 23:59:59 PKT (basis `pinksheet_updated_on_plus_1d`); `first_seen_*` are carried over from the previous processed file, so a failure to read it stops the run. Evidence: the release dates seen (2025-03-04, 2025-12-02, 2026-05-04, 2026-11-03) are the second US business day of the month, never later than the 5th; each release's latest month is the month before. An inferred pattern from five dates, not a published calendar; an A4 date after the 10th warns. Decision (Mahrukh, 2026-11-30). |
+| Coverage | Workbook updated 2026-11-03 (manual sample in `data/macro/manual/`, not uploaded): 802 months, 1960M01 to 2026M10, no blanks or not-available markers in column C; range 1.2 (1970M01) to 133.9 (2008M07). |
+| Citation | The World Bank: World Bank Commodity Price Data (The Pink Sheet), monthly prices, "Crude oil, Brent" ($/bbl), <first> to <last>: Bloomberg Finance L.P.; Energy Intelligence Group (EIG); Organization of Petroleum Exporting Countries (OPEC); World Bank. Updated on <A4 date>; retrieved <date> from <xlsx URL> (linked as "Monthly prices" from https://www.worldbank.org/en/research/commodity-markets) — or "downloaded manually <date> from <xlsx URL>". Licence: CC BY 4.0. The repeated "Finance L.P." in T8 is cleaned in the citation; T8 is kept verbatim in the manifest as `extra.source_credit_verbatim` (B8 as `extra.series_description_verbatim`). |
+
+Checks: the run **fails** (fetched mode, before anything is written) on a
+page without exactly one workbook link, or a link that is not https on
+`thedocs.worldbank.org`; on a TLS certificate verification failure (see
+below); on a workbook over 25 MB. After the raw files are saved it
+**fails** on: a file that is not a zip; a sheet or shared-strings target
+with `..`, a leading `/` or a backslash; a missing part or sheet; a part
+over 50 MB decompressed; any XML part with a DTD or entity declaration;
+C5 other than "Crude oil, Brent" (if it moved, the message names the new
+column; the loader never follows it) or C6 other than "($/bbl)"; an A4
+that is not "Updated on <Month> <D>, <YYYY>" or is later than the
+retrieval date + 1 day; a period that is not `YYYYMmm`; a duplicate or
+missing month; a latest month at or after the A4 month; a blank, error or
+text value in C other than the not-available markers `..` and `…`; a value
+<= 0; fewer than 600 data rows; not exactly one `Description` row for
+Brent. It **warns** on: not-available months (left out of processed and
+listed); a first month other than 1960M01; a latest month earlier than the
+month before A4; an A4 date more than 45 days before retrieval or after the
+10th of the month after the latest month; values outside 1 to 200;
+month-on-month log moves above 0.5 except the reviewed 1974M01 (+1.15) and
+2020M03 (−0.51); changed `Monthly Prices` A1/A2 wording; `Monthly
+Indices!A4` or the `Description` "Updated as of" date disagreeing with A4;
+`Description` B/T text for Brent different from the reviewed text (the
+attribution needs a re-check; a warning, not a failure); a formula in C
+(the cached value is used); a Content-Type other than the xlsx type or a
+final URL off `thedocs.worldbank.org` (fetched mode); revisions since the
+previous run above 1e-6 (one line: revised, removed, became not available,
+back-filled, with the largest change; the full list and new months are in
+the run log); values that moved while the A4 date did not change; a
+different workbook (SHA-256) with the same A4 date; and the A4 date going
+back. An identical workbook is logged, and its snapshot still kept.
+
+**TLS (verification stays on).** On 2026-11-28 Python failed with
+"unable to get local issuer certificate" for `thedocs.worldbank.org`, while
+curl with the Windows certificate store succeeded. A later check found
+Python's default context verifying the same host successfully. The server
+is behind Cloudflare; its leaf certificate is issued by "Cloudflare TLS
+Issuing ECC CA 3", which is issued by "SSL.com TLS Transit ECC CA R2". The
+failure is likely intermittent (for example the server not always sending
+its intermediate certificates), but that is not confirmed. Pinning the one
+intermediate named in the leaf (Cloudflare TLS Issuing ECC CA 3) was tested
+and does not work: with partial-chain trust off, verification still fails
+because the Transit CA above it is missing. The loader therefore uses the
+normal `common.http_get` path with default verification, never turns
+verification off (a test scans `backend/jobs/` for `CERT_NONE`,
+`_create_unverified_context` and `check_hostname = False`), and on a
+verification error stops with a message naming the host and the fallback.
+**Fallback:** download the workbook in a browser from the "Monthly prices"
+link and run the loader with `--xlsx-file`, `--source-url` and
+`--downloaded-at`. No page is fetched; `acquisition_method` is
+`manual_download`, and the file's SHA-256 and size are recorded.
+
+Known gaps and limits:
+
+- **Latest vintage only.** The workbook is replaced at each release; the
+  `published_at` rule bounds when a month first appeared, not when its
+  current, revised value appeared. History before our first run is the
+  vintage of that run. A thesis limitation.
+- **Inferred release rule.** The 10th-of-M+1 rule rests on five observed
+  release dates, not a published calendar. A release later than the 10th
+  before our first run would go undetected.
+- **Third-party vendors.** The Pink Sheet credits Bloomberg, EIG and OPEC
+  for Brent; the licence basis is the commodity page's CC BY link, not a
+  licence statement in the workbook.
+- **Manual downloads** have weaker provenance (no response headers or final
+  URL; the download time is as given). They are marked
+  `acquisition_method = manual_download`.
+- The 2026-11-03 sample in `data/macro/manual/` was used to design the
+  checks and is not uploaded.
+- `--no-upload` runs read the previous processed file from local disk only,
+  as for WDI.
