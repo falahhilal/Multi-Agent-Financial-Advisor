@@ -7,11 +7,16 @@ modified), scores each with ProsusAI/finbert at a pinned revision, and writes
 * ``scores.parquet``: one row per (source_dataset, article_id): label, the
   three class probabilities, input kind and size, model name + revision.
 * ``label_by_month.csv``: label counts per source and month.
-* ``spotcheck_sample.csv``: a seeded, label-stratified sample with an empty
-  ``human_label`` column, for the hand spot-check in ``plan.md`` Step 1.
+The hand spot-check sheet is made by ``jobs.news_tags`` (it samples only
+market articles with text); ``spotcheck_rows`` here builds it.
 
 Input text is the title plus the start of the article body (full text, else
-summary), truncated to ``MAX_TOKENS`` FinBERT tokens. GDELT has titles only.
+summary), truncated to ``MAX_TOKENS`` FinBERT tokens. The GDELT index has
+titles only; ``news_gdelt_fulltext`` has the same articles with their text.
+Rows whose ``status`` is not ``ok`` (gone, redirected, no text) are skipped.
+``first_public_at`` is each source's point-in-time key (CLAUDE.md Rule 6):
+the source's own ``first_public_at`` where it has one, else ``published_at``
+(GDELT index: the date GDELT saw the article).
 Non-English rows (Urdu by declared language or mostly Arabic script) are
 excluded and counted. Re-runs score only rows not already scored with the
 same model revision and token limit, so they never duplicate.
@@ -80,6 +85,8 @@ SOURCES: dict[str, tuple[str, str]] = {
     "news_rss_articles": ("news/rss/articles", "folder"),
     "news_aaj_psx_archive": ("news/backfill/aaj_psx/articles.parquet", "file"),
     "news_gdelt_index": ("news/backfill/gdelt/articles.parquet", "file"),
+    "news_gdelt_fulltext": ("news/backfill/gdelt_text/articles.parquet", "file"),
+    "news_nation_archive": ("news/backfill/nation/articles.parquet", "file"),
 }
 
 NOTES = (
@@ -88,7 +95,7 @@ NOTES = (
     f"truncated to {MAX_TOKENS} tokens; GDELT rows are title only (GDELT "
     "titles have tokenised spacing, e.g. 'shares , oil'). FinBERT is "
     "English-only and was not trained on Pakistani text: these labels are an "
-    "UNVALIDATED PROXY until the hand spot-check (spotcheck_sample.csv) is "
+    "UNVALIDATED PROXY until the hand spot-check (news/tags/, spotcheck_blind.csv) is "
     "done. Urdu and other non-English rows are excluded. Source datasets are "
     "read-only; nothing in them is modified. The same article can appear in "
     "more than one source dataset with different inputs; each is scored "
@@ -104,6 +111,7 @@ SCORE_SCHEMA = pa.schema(
         ("source_dataset", pa.string()),
         ("article_id", pa.string()),
         ("published_at", _TS),  # publish time, or GDELT seendate
+        ("first_public_at", _TS),  # point-in-time key (Rule 6)
         ("input_kind", pa.string()),  # "title+body" | "title"
         ("input_sha256", pa.string()),
         ("n_input_tokens", pa.int32()),  # before truncation, incl. special tokens
@@ -153,14 +161,18 @@ def build_input(title: str | None, body: str | None) -> tuple[str, str] | None:
 
 def _rows_from_table(t: pa.Table) -> list[dict[str, Any]]:
     out = []
-    for r in t.to_pylist():  # GDELT has no body columns: body is None
+    for r in t.to_pylist():  # GDELT index has no body columns: body is None
+        published = r.get("published_at") or r.get("seendate")
         out.append(
             {
                 "article_id": r["article_id"],
+                "url": r.get("url"),
                 "title": r.get("title"),
                 "body": r.get("full_text") or r.get("summary"),
                 "language": r.get("language"),
-                "published_at": r.get("published_at") or r.get("seendate"),
+                "status": r.get("status", "ok"),
+                "published_at": published,
+                "first_public_at": r.get("first_public_at") or published,
             }
         )
     return out
@@ -237,30 +249,44 @@ def _write_csv(
     path.write_text(buf.getvalue(), encoding="utf-8")
 
 
+SPOTCHECK_EXCERPT_CHARS = 500
+
+
 def spotcheck_rows(
     scores: list[dict[str, Any]], inputs: dict[tuple[str, str], str]
-) -> list[list[Any]]:
-    """Seeded sample of SPOTCHECK_PER_LABEL rows per label, stratified."""
+) -> tuple[list[list[Any]], list[list[Any]]]:
+    """Seeded sample of SPOTCHECK_PER_LABEL rows per label, shuffled.
+
+    Returns (blind, key). ``blind`` has no FinBERT output, so the person
+    labelling cannot see the model's answer; ``key`` maps each sample_id to
+    the FinBERT label for scoring agreement afterwards.
+    """
     rng = random.Random(SEED)
-    out = []
+    picked: list[dict[str, Any]] = []
     for label in LABELS:
         pool = sorted(
             (s for s in scores if s["label"] == label),
             key=lambda s: (s["source_dataset"], s["article_id"]),
         )
-        for s in rng.sample(pool, min(SPOTCHECK_PER_LABEL, len(pool))):
-            text = inputs.get((s["source_dataset"], s["article_id"]), "")
-            out.append(
-                [
-                    s["source_dataset"],
-                    s["article_id"],
-                    text.split("\n", 1)[0][:300],
-                    s["label"],
-                    round(s[f"score_{label}"], 3),
-                    "",
-                ]
-            )
-    return out
+        picked.extend(rng.sample(pool, min(SPOTCHECK_PER_LABEL, len(pool))))
+    rng.shuffle(picked)
+    blind, key = [], []
+    for i, s in enumerate(picked, 1):
+        sid = f"S{i:02d}"
+        text = inputs.get((s["source_dataset"], s["article_id"]), "")
+        title, _, body = text.partition("\n")
+        blind.append(
+            [
+                sid,
+                s["source_dataset"],
+                s["article_id"],
+                title[:300],
+                " ".join(body.split())[:SPOTCHECK_EXCERPT_CHARS],
+                "",
+            ]
+        )
+        key.append([sid, s["label"], round(s[f"score_{s['label']}"], 3)])
+    return blind, key
 
 
 # --------------------------------------------------------------------------
@@ -281,10 +307,12 @@ def run(*, upload: bool, limit: int | None, scorer: Scorer | None = None) -> int
     scored_at = datetime.now(timezone.utc).replace(microsecond=0)
     run_id = scored_at.strftime("%Y%m%dT%H%M%SZ")
     existing = _load_existing(upload)
+    for s in existing:  # rows scored before first_public_at existed
+        if s["first_public_at"] is None:
+            s["first_public_at"] = s["published_at"]
     done = {(s["source_dataset"], s["article_id"]) for s in existing}
 
     todo: list[tuple[str, dict[str, Any], str, str]] = []
-    inputs: dict[tuple[str, str], str] = {}
     source_stats: dict[str, dict[str, int]] = {}
     for dataset in SOURCES:
         rows = load_source(dataset)
@@ -296,6 +324,9 @@ def run(*, upload: bool, limit: int | None, scorer: Scorer | None = None) -> int
                 st["duplicate_rows"] += 1
                 continue
             seen.add(r["article_id"])
+            if r.get("status", "ok") != "ok":
+                st["excluded_not_ok"] += 1
+                continue
             if not _is_english(r["language"], r["title"] or ""):
                 st["excluded_non_english"] += 1
                 continue
@@ -303,7 +334,6 @@ def run(*, upload: bool, limit: int | None, scorer: Scorer | None = None) -> int
             if built is None:
                 st["excluded_empty"] += 1
                 continue
-            inputs[key] = built[0]
             if key in done:
                 st["already_scored"] += 1
                 continue
@@ -328,6 +358,8 @@ def run(*, upload: bool, limit: int | None, scorer: Scorer | None = None) -> int
                         "source_dataset": dataset,
                         "article_id": r["article_id"],
                         "published_at": r["published_at"],
+                        "first_public_at": r.get("first_public_at")
+                        or r["published_at"],
                         "input_kind": kind,
                         "input_sha256": hashlib.sha256(text.encode()).hexdigest(),
                         "n_input_tokens": n_tok,
@@ -357,7 +389,11 @@ def run(*, upload: bool, limit: int | None, scorer: Scorer | None = None) -> int
     months = Counter(
         (
             s["source_dataset"],
-            s["published_at"].strftime("%Y-%m") if s["published_at"] else "unknown",
+            (
+                s["first_public_at"].strftime("%Y-%m")
+                if s["first_public_at"]
+                else "unknown"
+            ),
             s["label"],
         )
         for s in scores
@@ -367,19 +403,6 @@ def run(*, upload: bool, limit: int | None, scorer: Scorer | None = None) -> int
         m_path,
         ["source_dataset", "month", "label", "articles"],
         [[d, m, lab, n] for (d, m, lab), n in sorted(months.items())],
-    )
-    sc_path = LOCAL_ROOT / "spotcheck_sample.csv"
-    _write_csv(
-        sc_path,
-        [
-            "source_dataset",
-            "article_id",
-            "title",
-            "finbert_label",
-            "finbert_prob",
-            "human_label",
-        ],
-        spotcheck_rows(scores, inputs),
     )
     labels = Counter(s["label"] for s in scores)
     summary = {
@@ -408,7 +431,7 @@ def run(*, upload: bool, limit: int | None, scorer: Scorer | None = None) -> int
     )
 
     revision = None
-    files = [s_path, m_path, sc_path, runlog]
+    files = [s_path, m_path, runlog]
     if upload:
         with tempfile.TemporaryDirectory(prefix="finbert_upload_") as tmp:
             for f in files:
@@ -421,9 +444,9 @@ def run(*, upload: bool, limit: int | None, scorer: Scorer | None = None) -> int
                 stream=STREAM,
                 commit_message=f"{HF_PREFIX}: run {run_id} (+{len(new)} scores)",
             )
-    dates = [s["published_at"] for s in scores if s["published_at"]]
+    dates = [s["first_public_at"] for s in scores if s["first_public_at"]]
     warnings = [
-        "unvalidated proxy: hand spot-check (spotcheck_sample.csv) not done yet"
+        "unvalidated proxy: hand spot-check (news/tags/, spotcheck_blind.csv) not done"
     ]
     if limit is not None:
         warnings.append(f"run limited to {limit} rows (test run)")

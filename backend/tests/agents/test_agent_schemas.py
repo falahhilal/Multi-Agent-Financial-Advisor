@@ -24,6 +24,8 @@ from app.schemas import (
     SectorAgentOutput,
     SectorMarketView,
     SourceCitation,
+    CompanySnapshot,
+    SectorAgentInput,
 )
 
 
@@ -348,6 +350,27 @@ def test_market_view_rejects_duplicate_sector():
 # Macro Agent tests
 # ---------------------------------------------------------------------
 
+def test_macro_finding_accepts_passage_ids():
+    finding = MacroFinding(
+        finding="Inflation trend is moderating",
+        impact="positive",
+        explanation="Recent retrieved evidence supports this trend",
+        source_citation_ids=["src-1"],
+        passage_ids=["passage-1", "passage-2"],
+    )
+
+    assert finding.passage_ids == ["passage-1", "passage-2"]
+
+
+def test_macro_finding_allows_no_passage_ids():
+    finding = MacroFinding(
+        finding="Policy rate remains unchanged",
+        impact="neutral",
+        explanation="The numerical indicator shows no change",
+        source_citation_ids=["src-1"],
+    )
+
+    assert finding.passage_ids == []
 
 def test_macro_input_accepts_timezone_aware_timestamps():
     macro_input = MacroAgentInput(
@@ -421,6 +444,74 @@ def test_macro_output_rejects_invalid_status():
 # ---------------------------------------------------------------------
 # Sector Agent tests
 # ---------------------------------------------------------------------
+
+
+def test_company_snapshot_accepts_dated_one_day_change():
+    company = CompanySnapshot(
+        ticker="HBL",
+        company_name="Habib Bank Limited",
+        sector="Commercial Banks",
+        closing_price=Decimal("250.00"),
+        price_change_pct=Decimal("1.25"),
+        price_as_of_date=AS_OF_DATE,
+        price_change_period="1d",
+        source_citation_ids=["src-1"],
+    )
+
+    assert company.price_change_period == "1d"
+    assert company.price_as_of_date == AS_OF_DATE
+
+
+def test_sector_input_rejects_period_without_price_change():
+    with pytest.raises(ValidationError):
+        SectorAgentInput(
+            as_of_date=AS_OF_DATE,
+            companies=[
+                CompanySnapshot(
+                    ticker="HBL",
+                    company_name="Habib Bank Limited",
+                    sector="Commercial Banks",
+                    price_as_of_date=AS_OF_DATE,
+                    price_change_period="1d",
+                    source_citation_ids=["src-1"],
+                )
+            ],
+            source_citations=[make_citation()],
+        )
+
+def test_sector_input_rejects_price_change_without_period():
+    with pytest.raises(ValidationError):
+        SectorAgentInput(
+            as_of_date=AS_OF_DATE,
+            companies=[
+                CompanySnapshot(
+                    ticker="HBL",
+                    company_name="Habib Bank Limited",
+                    sector="Commercial Banks",
+                    closing_price=Decimal("250.00"),
+                    price_change_pct=Decimal("1.25"),
+                    price_as_of_date=AS_OF_DATE,
+                    source_citation_ids=["src-1"],
+                )
+            ],
+            source_citations=[make_citation()],
+        )
+def test_sector_input_rejects_future_company_price_date():
+    with pytest.raises(ValidationError):
+        SectorAgentInput(
+            as_of_date=AS_OF_DATE,
+            companies=[
+                CompanySnapshot(
+                    ticker="HBL",
+                    company_name="Habib Bank Limited",
+                    sector="Commercial Banks",
+                    closing_price=Decimal("250.00"),
+                    price_as_of_date=date(2026, 11, 27),
+                    source_citation_ids=["src-1"],
+                )
+            ],
+            source_citations=[make_citation()],
+        )
 
 
 def test_sector_output_accepts_valid_market_view():

@@ -1,0 +1,83 @@
+# Company and sector tagging rules for jobs/news_tags.py (dataset news_ticker_tags).
+# Change `version` whenever a pattern changes: tags made under different
+# versions are not comparable.
+#
+# companies: one entry per ticker in backend/universe/psx_v1.yaml (companies
+#   and historical_companies). `symbol` matches the ticker as a whole word in
+#   capitals only; `names` are regular expressions matched case-insensitively
+#   as whole words. A match tags the company and its universe sector.
+# sectors: keyword patterns (case-insensitive, whole words) that tag a sector
+#   without naming a company. Sector names must be the universe's.
+# market: patterns for "this article is about the stock market".
+
+version: tags-v1
+universe: psx_v1
+
+companies:
+  HBL:
+    symbol: true
+    names: ['Habib Bank (?:Limited|Ltd)', 'Habib Bank(?! AG)(?! Zurich)']
+  UBL:
+    symbol: true
+    names: ['United Bank (?:Limited|Ltd)', 'United Bank(?! of)']
+  MEBL:
+    symbol: true
+    names: ['Meezan Bank']
+  OGDC:
+    symbol: true
+    names: ['OGDCL', 'Oil (?:and|&) Gas Development Company']
+  PPL:
+    symbol: true
+    names: ['Pakistan Petroleum (?:Limited|Ltd)']
+  MARI:
+    symbol: true
+    names: ['Mari Petroleum', 'Mari Energies', 'Mari Gas']
+  LUCK:
+    symbol: true
+    names: ['Lucky Cement']
+  DGKC:
+    symbol: true
+    names: ['D\.? ?G\.? Khan Cement']
+  MLCF:
+    symbol: true
+    names: ['Maple Leaf Cement']
+  FFC:
+    symbol: true
+    names: ['Fauji Fertili[sz]er Company', 'Fauji Fertili[sz]er(?! Bin Qasim)(?! Company)']
+  EFERT:
+    symbol: true
+    names: ['Engro Fertili[sz]ers?']
+  FATIMA:
+    symbol: true
+    names: ['Fatima Fertili[sz]er']
+  SYS:
+    symbol: true
+    names: ['Systems (?:Limited|Ltd)']
+  TRG:
+    symbol: true
+    names: ['TRG Pakistan']
+  NETSOL:
+    symbol: true
+    names: ['NetSol']
+  NCL:
+    symbol: true
+    names: ['Nishat Chunian']
+  NML:
+    symbol: true
+    names: ['Nishat Mills']
+  GATM:
+    symbol: true
+    names: ['Gul Ahmed']
+  ENGRO:
+    symbol: true
+    names: ['Engro Corporation', 'Engro Corp']
+
+sectors:
+  Commercial Banks: ['bank(?:s|ing) sector', 'commercial banks', 'banking stocks', 'bank stocks']
+  Oil & Gas Exploration: ['exploration (?:and|&) production', 'E&P (?:sector|companies|stocks)', 'oil (?:and|&) gas exploration']
+  Cement: ['cement']
+  Fertilizer: ['fertili[sz]ers?', 'urea']
+  Technology & Communication: ['technology (?:and|&) communication', 'tech(?:nology)? (?:sector|stocks)', '(?-i:IT) (?:sector|exports|companies)']
+  Textile: ['textiles?']
+
+market: ['PSX', 'KSE[- ]?(?:100|30|All)', 'KSE', 'Pakistan Stock Exchange', 'Karachi Stock Exchange', 'stock exchange', 'stock market', 'bourse']

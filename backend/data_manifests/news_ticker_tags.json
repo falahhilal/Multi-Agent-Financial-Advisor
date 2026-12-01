@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "id": "news_ticker_tags",
+  "stream": "news",
+  "dataset": "ticker_tags",
+  "source": "jobs/config/news_tags.yaml (tags-v1) over news_nation_archive, news_gdelt_fulltext, news_rss_articles, news_aaj_psx_archive, news_gdelt_index",
+  "fetch_mode": "reproducible",
+  "fetched_at": "2026-11-29T12:44:14Z",
+  "script": "backend/jobs/news_tags.py",
+  "git_commit": "2d7687f77c8176e3dfc742e544e445014079afcd",
+  "git_dirty": false,
+  "row_count": 31735,
+  "file_count": 5,
+  "date_range": {
+    "min": "2016-01-11T02:25:30+00:00",
+    "max": "2026-11-29T11:42:07+00:00"
+  },
+  "files": [
+    {
+      "path": "news/tags/tags-v1/tags.parquet",
+      "bytes": 2110070,
+      "sha256": "3ffcbf93a8ddc65356e654df4653f8ba4ac2a2b182e4d2fe386a74baa4f22b47"
+    },
+    {
+      "path": "news/tags/tags-v1/articles_by_ticker_year.csv",
+      "bytes": 5778,
+      "sha256": "dce71220b4e28e27babee1e44b2e8ab98cf6353bbb82daa0ccf27a335b8278f2"
+    },
+    {
+      "path": "news/tags/tags-v1/spotcheck_blind.csv",
+      "bytes": 35869,
+      "sha256": "e35b30bc7520031cd7a7015c1e11cc5b549018b7b19a05015c14a04f276455ea"
+    },
+    {
+      "path": "news/tags/tags-v1/spotcheck_key.csv",
+      "bytes": 1151,
+      "sha256": "05267f4afa0c4fd49d8fae12eb7a0491adb90192ecefb3bc7d43c4acecf4a5dc"
+    },
+    {
+      "path": "news/tags/tags-v1/runs/run-20261129T124226Z.json",
+      "bytes": 2015,
+      "sha256": "e2238eaf2fff1e690f04095aeea3c26ff7cd2ad0fef88cde98a9d42133458b78"
+    }
+  ],
+  "hf_repo": "fyp-psx-advisor/fyp-data",
+  "hf_repo_type": "dataset",
+  "hf_path": "news/tags/tags-v1/",
+  "hf_revision": "69aae965ae0d197d4f5201b976405c66d426af00",
+  "notes": "Universe companies and sectors mentioned in each news article, matched by rules in jobs/config/news_tags.yaml (tag_rules column), with the FinBERT score joined (sentiment_score = P(positive) - P(negative)). Tags are keyword matches, not entity linking: a company named only in passing is tagged too. is_primary keeps one row per article across datasets. Use first_public_at as the point-in-time key. FinBERT labels are an unvalidated proxy until the hand spot-check is done.",
+  "warnings": [
+    "FinBERT labels are an unvalidated proxy until the hand spot-check is done"
+  ],
+  "extra": {
+    "last_run": {
+      "run_id": "20261129T124226Z",
+      "started_at": "2026-11-29T12:42:26Z",
+      "git": {
+        "commit": "2d7687f77c8176e3dfc742e544e445014079afcd",
+        "dirty": false
+      },
+      "tag_rules": "tags-v1",
+      "universe": "psx_v1",
+      "finbert_run": "finbert_0bc2ac10_t128",
+      "rows": 31735,
+      "primary_articles": 22946,
+      "primary_market_relevant": 12349,
+      "primary_with_tickers": 6402,
+      "primary_with_title_tickers": 342,
+      "primary_scored": 22941,
+      "articles_per_ticker": {
+        "MARI": 1170,
+        "MEBL": 890,
+        "OGDC": 2570,
+        "PPL": 1515,
+        "UBL": 2436,
+        "ENGRO": 1310,
+        "FFC": 1433,
+        "MLCF": 983,
+        "TRG": 1974,
+        "EFERT": 781,
+        "LUCK": 2232,
+        "SYS": 661,
+        "HBL": 2622,
+        "NML": 232,
+        "DGKC": 1076,
+        "NCL": 179,
+        "NETSOL": 136,
+        "GATM": 71,
+        "FATIMA": 160
+      },
+      "articles_per_sector": {
+        "Cement": 5087,
+        "Fertilizer": 4029,
+        "Oil & Gas Exploration": 4639,
+        "Commercial Banks": 4772,
+        "Textile": 2256,
+        "Technology & Communication": 2967
+      },
+      "sources": {
+        "news_nation_archive": {
+          "rows": 8252,
+          "tagged": 8250,
+          "with_tickers": 985,
+          "with_title_tickers": 30,
+          "market_relevant": 2793,
+          "scored": 8250,
+          "excluded_not_ok": 2
+        },
+        "news_gdelt_fulltext": {
+          "rows": 8946,
+          "tagged": 8781,
+          "with_tickers": 5098,
+          "with_title_tickers": 281,
+          "market_relevant": 8738,
+          "scored": 8781,
+          "excluded_not_ok": 165
+        },
+        "news_rss_articles": {
+          "rows": 5303,
+          "tagged": 5303,
+          "with_tickers": 185,
+          "with_title_tickers": 25,
+          "market_relevant": 380,
+          "scored": 5303
+        },
+        "news_aaj_psx_archive": {
+          "rows": 418,
+          "tagged": 418,
+          "with_tickers": 132,
+          "with_title_tickers": 4,
+          "market_relevant": 404,
+          "scored": 413
+        },
+        "news_gdelt_index": {
+          "rows": 8983,
+          "tagged": 8983,
+          "with_tickers": 278,
+          "with_title_tickers": 278,
+          "market_relevant": 3749,
+          "scored": 8983
+        }
+      }
+    }
+  }
+}
