@@ -390,8 +390,8 @@ Known gaps and limits:
   date (SBP decisions usually take effect the day after announcement). Until
   the MPC announcement/effective-date calendar (follow-up dataset) exists, no
   backtest may read this series as point-in-time without a documented rule.
-  See the date finding below: dates are mostly "with effect from", with two
-  2020 exceptions.
+  See the date finding below: dates are mostly "with effect from", with three
+  exceptions (2020-04-16, 2020-05-16, 2026-10-26).
 - As-Needed frequency: a row exists only when a rate changes. Forward-fill to
   build a daily series; never back-fill before a series' first observation.
 - No Target Rate before 2015-05-25, and no designated policy rate before
@@ -417,9 +417,15 @@ Known gaps and limits:
   kept as returned.
 - The PDF labels its dates "with effect from", and EasyData's dates equal the
   PDF's except for the two extra 2020 dates, so `observation_date` is mostly
-  the effective date but not consistently (the 2020 extras may be announcement
-  dates). Do not treat `observation_date` as purely the effective or the
-  announcement date until checked against MPC statements.
+  the effective date but not consistently. There are three known exceptions:
+  2020-04-16 and 2020-05-16 (the extra 2020 dates, which may be announcement
+  dates), and 2026-10-26, where the Oct 2026 Monetary Policy Statement says
+  "with effect from October 27, 2026" but EasyData dates the change
+  (11.5 → 12) 2026-10-26. Checked against the 25 statements in
+  `sbp_documents` (run 2026-11-30): 10 of the 11 rate changes they announce
+  match the stated effective date; the Oct 2026 one does not. The cause of
+  the Oct 2026 difference is unconfirmed. Do not treat `observation_date` as
+  purely the effective or the announcement date.
 
 ### macro_tbill_auctions
 
@@ -1226,3 +1232,82 @@ Known gaps and limits:
   checks and is not uploaded.
 - `--no-upload` runs read the previous processed file from local disk only,
   as for WDI.
+
+### sbp_documents
+
+Manifest `backend/data_manifests/macro_sbp_documents.json`. FYP-I scope:
+Monetary Policy Statements and MPC minutes only, prepared for retrieval with
+page-level provenance and an audit of the policy-rate decisions.
+
+| | |
+|---|---|
+| Purpose | Text corpus for the Macro Agent's retrieval (monetary-policy reasoning and citations), and a table of policy-rate decisions with announcement and effective dates, cross-checked against `macro_policy_rate`. |
+| Loader | `backend/jobs/macro_sbp_documents.py`. Run manually after new PDFs are added and before each experiment freeze: `python -m jobs.macro_sbp_documents [--no-upload] [--source-url-statements URL] [--source-url-minutes URL] [--max-chunk-chars N]`. No network request for the PDFs. |
+| Source | State Bank of Pakistan Monetary Policy Statements (including the identical `Pr-` press-release copies) and MPC minutes, PDFs **downloaded manually in a browser** from sbp.org.pk, because sbp.org.pk blocks automated requests, into `data/macro/manual/sbp_mps/statements_press/` and `.../minutes/`. `acquisition_method = manual_download`. The optional source URLs are recorded verbatim in the manifest (null when not given). `_download_log.csv` (columns `doc_type`, `decision_or_period_date`, `file_name`, `source_url`, `downloaded_on`, `notes`; matched on `file_name`) is read and copied to raw. Source: the SBP website (sbp.org.pk), downloaded manually by Mahrukh on 2026-11-30; the specific listing page for each file was not recorded. |
+| Scope | In: `statements_press` (doc_type `mps`, subtype `decision_statement`) and `minutes` (`mpc_minutes`). Out of scope for this run, counted and logged, not read: `compendium`, `fsr`, `inflation_monitor`, `reports_mpr`, `slides`. Deferred: `MPS-Jan-2015-Eng.pdf` (33-page report with contents, sections and tables; needs a long-report path). |
+| Fetch mode | `append_only_snapshot`. Raw PDFs are copied unmodified the first time their SHA-256 is seen. Re-runs skip a hash already processed with the same `extractor_version` and chunk-config hash; a file whose bytes change is a new document and the old version's rows are kept. |
+| Location | HF `macro/sbp_documents/`: `raw/fetch_date=D/<run>_<file>.pdf` and `<run>__download_log.csv`, `interim/fetch_date=D/pages-<run>.parquet` (one row per page: pdfplumber raw text, cleaned lines, removed lines, cleaning counts), `processed/chunks.parquet`, `processed/decisions.parquet`, `runs/fetch_date=D/run-<run>.json`, `manifest.json` |
+| Format: chunks | One row per chunk: `chunk_id` (SHA-256 prefix, page, position), `doc_id` (`mps:2026-10-26`), `doc_type`, `doc_subtype`, `event_date`, `effective_date`, `published_at`, `published_at_basis`, `source_file`, `source_file_aliases`, `file_sha256`, `pdf_page`, `pdf_page_end`, `position`, `section_heading`, `text`, `extractor_version`, `pdfplumber_version`, `chunk_config_hash`, `raw_file`, `run_id`. |
+| Format: decisions | One row per statement: `doc_id`, `file_sha256`, `source_file`, `event_date`, `effective_date`, `decision_body` (`mpc`/`central_board`), `decision` (`unchanged`/`increase`/`decrease`), `rate_after`, `change_bps` (signed), `rate_before_stated`, `decision_text` (verbatim match), `parse_status`, `parse_flags`, `run_id`. Parsed with the regexes documented in the loader (`DECIDED_RE`, `UNCHANGED_RE`, `CHANGE_RE`); a field the text does not state is null and flagged, never computed. |
+| Point-in-time key | Statements: `published_at` = `event_date` 23:59:59 Asia/Karachi, stored in UTC, basis `same_day_announcement_inferred` (inferred from PDF creation timestamps on the announcement day, e.g. 16:06 PKT on 2026-01-26; **unverified**). Minutes: `published_at` null, basis `unknown` (minutes appear weeks after the meeting). |
+| Coverage | Run 2026-11-30: 49 in-scope files, 45 documents (4 `Pr-` files byte-identical to their `MPS-` file), 688 chunks (`mps` 199 from 25 statements, `mpc_minutes` 489 from 20 minutes), 25 decision rows. Statements: 2015-03-21, 2019-11-22, then 2024-01-29 to 2026-10-26. Minutes: 2024-06-10 to 2026-10-26. |
+
+Cleaning and chunking: `dedupe_chars()`; characters whose text matrix shows
+rotation are dropped; U+2010 becomes `-`; U+F0B7 bullets are removed; curly
+quotes are kept. Lines on at least two pages and on more than 30% of pages
+are removed (running headers and footers), as are page labels (`Page 2`,
+`Page 4 of 5`, or a short line ending in one). Lines are grouped with a
+1.5 pt vertical tolerance (pdfplumber default 3), because
+`MPC-Meeting-held-on-July-30-2025.pdf` draws headings about 2 pt from a body
+line and at 3 pt the two interleave character by character. Dates come from
+the text, never the file name (the file named `…January_2___2024…` is dated
+January 29, 2024): statements "Monetary Policy Statement <Month D, YYYY>";
+minutes "HELD [AT KARACHI] ON <WEEKDAY>, <MONTH D[,] YYYY>" (2024 minutes
+omit "AT KARACHI"; `MPC-May-5-2025.pdf` omits the comma). A document with no
+parseable date stops the run before anything is written. `effective_date`
+comes from "with effect from", "effective from" or "w.e.f." (all three occur;
+"with effect from" alone would miss 9 of the 11 rate changes). Chunks: one
+per numbered paragraph for statements (paragraphs separated by blank-line
+gaps when unnumbered, as in Mar 2015); one per paragraph under its heading
+for minutes (bulleted decision lines are separate chunks); a paragraph longer
+than `max_chars` (2500) is split at sentence ends. No chunk crosses a
+document; a chunk may cross a page (`pdf_page` to `pdf_page_end`).
+
+Comparison with `macro_policy_rate` (read-only, run 2026-11-30): 25 of 25
+decisions compared. One mismatch: `mps:2026-10-26` states "with effect from
+October 27, 2026", but the series dates the change (11.5 → 12) 2026-10-26.
+All other rates, bps changes and effective dates agree, including the
+reverse-repo era (Mar 2015: 8.5 → 8.0 effective 2015-03-24). One decision is
+flagged: `mps:2025-12-15` says "decrease the policy rate by 50 bps w.e.f.
+December 16, 2025" without stating the new rate, so `rate_after` is null (the
+series shows 10.5 on 2025-12-16).
+
+**Terms and access** (what was read; none of this is permission):
+
+- The sbp.org.pk Disclaimer says the content is general information with no
+  warranty, and may be changed or removed without notice. It says nothing
+  about copying, storage or automated access.
+- The site footer says "Copyright (c) 2026 All Rights Reserved".
+- The privacy page and robots.txt were **not** read.
+- sbp.org.pk blocks automated requests; every file was downloaded by hand in
+  a browser and no job requests sbp.org.pk.
+
+Handling: private HF dataset, non-commercial academic use, never
+redistributed.
+
+Known gaps and limits:
+
+- **Statements:** nothing between Nov 2019 and Jan 2024; before that only
+  Mar 2015 and Nov 2019 (plus the deferred Jan 2015 report).
+- **Minutes:** only from Jun 2024.
+- **Publication dates unverified.** Statements use an inferred same-day rule;
+  minutes have none. Source is the SBP website (sbp.org.pk), downloaded
+  manually by Mahrukh on 2026-11-30; the specific listing page for each file
+  was not recorded.
+- **Policy-rate dates:** 10 of the 11 rate changes match `macro_policy_rate`;
+  Oct 2026 is stated effective 2026-10-27 but dated 2026-10-26 in EasyData
+  (cause unconfirmed).
+- The decision regexes cover the phrasings in this corpus; a new phrasing is
+  flagged with null fields, not guessed.
+- Text extraction quality was reviewed by sampling; tables and charts are not
+  in scope for these two folders.
