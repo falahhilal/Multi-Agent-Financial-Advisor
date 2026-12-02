@@ -48,8 +48,6 @@ textstat>=0.7
 # ---- Data sources ----
 psxdata
 yfinance>=0.2.40
-wbgapi>=1.0
-fredapi>=0.5
 newsapi-python>=0.2.7
 feedparser>=6.0
 beautifulsoup4>=4.12

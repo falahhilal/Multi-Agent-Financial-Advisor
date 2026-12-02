@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "id": "macro_sbp_documents",
+  "stream": "macro",
+  "dataset": "sbp_documents",
+  "source": "State Bank of Pakistan Monetary Policy Statements and MPC minutes (PDF), downloaded manually from sbp.org.pk",
+  "fetch_mode": "append_only_snapshot",
+  "fetched_at": "2026-12-02T16:12:15Z",
+  "script": "backend/jobs/macro_sbp_documents.py",
+  "git_commit": "15dd26c46ec332b71a41363f91385d3300b7c93f",
+  "git_dirty": false,
+  "row_count": 688,
+  "file_count": 50,
+  "date_range": {
+    "min": "2015-03-21",
+    "max": "2026-10-26"
+  },
+  "files": [
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPC-04-Nov-2024.pdf",
+      "bytes": 415917,
+      "sha256": "91a34c38a299365062e31d289a4e61668217b7c8fc713d6e975b3e73864ca46a"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPC-10-Jun-2024.pdf",
+      "bytes": 415294,
+      "sha256": "e6dd795aded067557dd5529addd8effa901b6a17a358988625f6721fcd6906f4"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPC-10-Mar-2025.pdf",
+      "bytes": 603271,
+      "sha256": "7aee6346c9698b96a2587f790db634ebc81d302531c0bffa7642025375bba87c"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPC-12-Sep-2024.pdf",
+      "bytes": 414702,
+      "sha256": "46a524b0f5d7583d3288a45dfa60310e90572cb7b6dd2e08c4daf8a24a765c05"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPC-27-Jan-2025.pdf",
+      "bytes": 420694,
+      "sha256": "b62e7d40aefdf05bd4ed514b11c893bf6aa8431dc10de51b8a27c7078031d6b7"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPC-29-Jul-2024.pdf",
+      "bytes": 417331,
+      "sha256": "52ee13b4ba4aeaf23ce3e1db068b6e34165279e64bd579356b216ac09dfee110"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPC-December-16-2024.pdf",
+      "bytes": 415648,
+      "sha256": "e3f6683b4379bf9bd49472a5b2d952acd9708a98bde62491a7bd8618df92a9df"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPC-Jun-16-2025.pdf",
+      "bytes": 607922,
+      "sha256": "43828e1950eaf1b5006787b893308c1b454d660ae60608af3e0fdf1418b827fc"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPC-May-5-2025.pdf",
+      "bytes": 609538,
+      "sha256": "45e56959f5e40d85cbf39ca2922ba229e837f05488bccf4ca7dff748f0996eb6"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPC-Meeting-Dec-15-2025.pdf",
+      "bytes": 1020291,
+      "sha256": "c46fd484954255d7cb5a0d98bd56e7d0c15776519dc94a5c0242cb7bd8f74fe0"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPC-Meeting-Oct-27-2025.pdf",
+      "bytes": 613768,
+      "sha256": "19a756eae4e8110667a7562a2555a007b22c7fad9748deda6a33c1d478eed00b"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPC-Meeting-held-on-July-30-2025.pdf",
+      "bytes": 188283,
+      "sha256": "56956bd463ab9898330d956c510baf3f750c3edd39b8809be84a80cd51b58e71"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPC-Meeting-sep-15-2025.pdf",
+      "bytes": 609906,
+      "sha256": "89fbd8d5bfc559f5cb469f6a8cf455588878b39d62259bd9a470c6c9017ff083"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPS-Apr-2026-Eng.pdf",
+      "bytes": 152624,
+      "sha256": "86696cedde89b7e2e95ce66ecabc891826204ec97008b3c7863fc34435f54ddc"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPS-Dec-2024-Eng.pdf",
+      "bytes": 370458,
+      "sha256": "bff239a6c0c9de5715ca30a03ce72e762e255e5e1879d4f66a584c1eb7845044"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPS-Jan-2025-Eng.pdf",
+      "bytes": 369301,
+      "sha256": "e72870ed98115190fab91addc9f0074871a485a1fb50c75600246d640e62cab6"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPS-Jan-2026-Eng.pdf",
+      "bytes": 369048,
+      "sha256": "93944ae735290a2941efdce93ad112afc3f6b4aef14d4863f4068d0bb728c611"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPS-July-2025-Eng.pdf",
+      "bytes": 368757,
+      "sha256": "5b3bd7ccda2136adc25fcf8e6c3851910dcdc31cb0d921c38a06105df083e8a6"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPS-July-2026-Eng.pdf",
+      "bytes": 122831,
+      "sha256": "7e4b06c2ec3040a44268dbeb77bbbd8dcbedd0134ae6f6e9cc42394bc7bef2d2"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPS-Jun-2025-Eng.pdf",
+      "bytes": 367388,
+      "sha256": "75d3316200a5ade96e855598bdb3aa3d4bfee57d4a145646966717016c6405a7"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPS-Jun-2026-Eng.pdf",
+      "bytes": 165262,
+      "sha256": "1085ddf1eb3f24d43c37f475bc06932450a873ff1ae068c13277bc39cf008918"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPS-Mar-2015-Eng.pdf",
+      "bytes": 207446,
+      "sha256": "776506daf545209265a726bc80237e15ebd1aba546d64e3adfe20bb799e2e585"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPS-Mar-2025-Eng.pdf",
+      "bytes": 368699,
+      "sha256": "b6645c8bf2fe81cfdabddcfb6b1ccbf6b5ae80a5942be9dcc8303527dd88774c"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPS-Mar-2026-Eng.pdf",
+      "bytes": 160203,
+      "sha256": "9dd2589159c789b15b5fbdf5c460fee5391ff803789d0b70c0c073bb6902233c"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPS-May-2025-Eng.pdf",
+      "bytes": 369962,
+      "sha256": "a13f6aa35f1eb21c81d020cee4c0300c6134f21e7bb45ecd6c068064a4bf18a7"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPS-Nov-2019-Eng.pdf",
+      "bytes": 412373,
+      "sha256": "71c001f5296252e8bf9a4453b4f84a1ccd7b7d50cf6c0f2015aabb95926ccf6d"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPS-Oct-2026-Eng.pdf",
+      "bytes": 146936,
+      "sha256": "754b9f16411ae72dfab788475fef0284987c81d202ee365052704b5fb802bc5b"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPS-Sep-2025-Eng.pdf",
+      "bytes": 370526,
+      "sha256": "4bbd76020677bf596a1c1efeb40c3aef81a7121f292b8341740aa976de46eb7f"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_MPS-Sep-2026-Eng.pdf",
+      "bytes": 132873,
+      "sha256": "d08e9fbd48dd7fd19a88b7ff89aaa39448197ea9579eac92b22bf72f166a77f0"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_Monetary_Policy_Statement___April_2___2024__English_48_monetary-policy-statement.pdf",
+      "bytes": 364429,
+      "sha256": "2f2d17df77cfbd50fed09cb068d474b456f0f54ac3dc43e24b9fb39415e61ff2"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_Monetary_Policy_Statement___Dec_15__2025__English_9_monetary-policy-statement.pdf",
+      "bytes": 368990,
+      "sha256": "beff8aa64b0f796e1c5c1c6435f2f27c4fb3363f4275e299e15afdd12fd63a44"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_Monetary_Policy_Statement___January_2___2024__English_54_monetary-policy-statement.pdf",
+      "bytes": 201456,
+      "sha256": "0bb6e05c5f4ff11c8a65b92c02b1b0bfab0ea27a702f9633224a1c61b0531edd"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_Monetary_Policy_Statement___July_2___2024__English_42_monetary-policy-statement.pdf",
+      "bytes": 366119,
+      "sha256": "4d6167d7364df969f2926e634762b351f6039ed37ff53fab48d84ea8a98f7be1"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_Monetary_Policy_Statement___June_10__2024__English_45_monetary-policy-statement.pdf",
+      "bytes": 368795,
+      "sha256": "c247c98e06a1fd94944af52f7cb3b3212058a1fdab4910df1613d50301cab43a"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_Monetary_Policy_Statement___March_1___2024__English_51_monetary-policy-statement.pdf",
+      "bytes": 366747,
+      "sha256": "dcab29bdb59a2af44704faadcc46f891cf12c982beb0800d06414ce6b8004ce3"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_Monetary_Policy_Statement___Nov_4__2024__English_36_monetary-policy-statement.pdf",
+      "bytes": 366541,
+      "sha256": "8f45934eee7462fbbf3a34313e3ce76be4c1e42b03cddfa4eac84df305d9710d"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_Monetary_Policy_Statement___Oct_27__2025__English_12_monetary-policy-statement.pdf",
+      "bytes": 370185,
+      "sha256": "68dbd1f0b0b772c12501e95728019c6026b36c5eec32dc142f0500cff9645096"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_Monetary_Policy_Statement___Sep_12__2024__English_39_monetary-policy-statement.pdf",
+      "bytes": 366532,
+      "sha256": "1761710f0ad287c80bfc4f4050f1d55e9656cc0b71ec35a8ff5e50ddbf740c75"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_Webversion-MPC-Minutes---26-Jan-2026.pdf",
+      "bytes": 784365,
+      "sha256": "390ccc4daa0a2cd531651d2b1bb5e2656ec01f9b89fcbb40e6e64bb943bfe269"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_Webversion-MPC-Minutes---9-Mar-2026.pdf",
+      "bytes": 760195,
+      "sha256": "9f469ad7e43992abe3a271023252f5f2288fa0cb754702202864865ccf330434"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_Webversion-Minutes-of-the-MPC-Meeting-held-on-April-27-2026.pdf",
+      "bytes": 788451,
+      "sha256": "03cab488610a731c7a03495768e99a529961bbdcd777ba0880d3399f64871c15"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_monetary-policy-committee-mpc-minutes-july-27-2026.pdf",
+      "bytes": 763496,
+      "sha256": "ad5598b5891286b29fa6e1c54020b6a1eb1d83e4ed93cf1b6f1e593c7a234e6b"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_monetary-policy-committee-mpc-minutes-jun-15-2026.pdf",
+      "bytes": 595137,
+      "sha256": "ebf5ae5aeb1f8da72dde2379f654528e5792806e9eabfed2851e2ef6d62e4e16"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_monetary-policy-committee-mpc-minutes-oct-26-2026.pdf",
+      "bytes": 935682,
+      "sha256": "4dddf1b2f8d13e91128e7b835e7cd7879cedb8cd40159aa70fe0b70d0eeac3c5"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z_monetary-policy-committee-mpc-minutes-september-14-2026.pdf",
+      "bytes": 336925,
+      "sha256": "2f8725f650d9e20dd36984a99c19bfca9ffe6bf785dcff19ea3aa780348a261b"
+    },
+    {
+      "path": "macro/sbp_documents/raw/fetch_date=2026-12-02/20261202T160847Z__download_log.csv",
+      "bytes": 7061,
+      "sha256": "1a54a0b9f6b7baa5aa3f752779e1fb4ad1a1d1114bd5e2b9355dea924919af54"
+    },
+    {
+      "path": "macro/sbp_documents/interim/fetch_date=2026-12-02/pages-20261202T160847Z.parquet",
+      "bytes": 272763,
+      "sha256": "8064842ab06d7d171cebf625e6cdf9fcf34239b5cf8f56c3f88ad7da15ee8d20"
+    },
+    {
+      "path": "macro/sbp_documents/processed/chunks.parquet",
+      "bytes": 125630,
+      "sha256": "d6a5af6f02a979835525bfb51d355bacd46d0a77e15959eabd09646eaecdd4ec"
+    },
+    {
+      "path": "macro/sbp_documents/processed/decisions.parquet",
+      "bytes": 7000,
+      "sha256": "6e0ccc43f7105d751fbd09677b2c595eea1129e4c16deda2cc48721c15c7324d"
+    },
+    {
+      "path": "macro/sbp_documents/runs/fetch_date=2026-12-02/run-20261202T160847Z.json",
+      "bytes": 91412,
+      "sha256": "78a9a62977fd79f42395c90353fada10f6aada0728b28327746c3c66281438c9"
+    }
+  ],
+  "hf_repo": "fyp-psx-advisor/fyp-data",
+  "hf_repo_type": "dataset",
+  "hf_path": "macro/sbp_documents/",
+  "hf_revision": "4204a9db023e0cb60ccafdce0f511c0c35d88cfe",
+  "notes": "SBP Monetary Policy Statements (doc_type mps) and MPC minutes (mpc_minutes), PDFs downloaded manually in a browser (sbp.org.pk blocks automated requests). FYP-I scope: statements_press and minutes only; other folders counted, not read; MPS-Jan-2015-Eng.pdf deferred. One document per SHA-256 (other file names as source_file_aliases, MPS- name preferred). Chunks: one per numbered paragraph (blank-line paragraphs when unnumbered); minutes one per paragraph under its heading; long paragraphs split at sentence ends (max_chars in chunk_config). Dates from the document text, never the file name. published_at: statements event_date 23:59:59 PKT in UTC (basis same_day_announcement_inferred, unverified); minutes null (basis unknown). decisions.parquet: one row per statement, parsed with documented regexes; unparsed fields flagged, never guessed; compared read-only with macro_policy_rate. Re-runs skip a hash already processed with the same extractor version and chunk config; a changed file keeps the old version's rows. Private HF dataset, non-commercial academic use, never redistributed.",
+  "warnings": [
+    "statement decision(s) flagged (fields left null, not guessed): 1: mps:2025-12-15 ['rate_after_not_stated']",
+    "policy-rate date mismatch mps:2026-10-26: no series change on the stated effective date: statement 2026-10-27, series ['2026-10-26 (11.5 -> 12)']"
+  ],
+  "extra": {
+    "acquisition_method": "manual_download",
+    "source_url_statements": null,
+    "source_url_minutes": null,
+    "download_log": {
+      "file": "_download_log.csv",
+      "sha256": "1a54a0b9f6b7baa5aa3f752779e1fb4ad1a1d1114bd5e2b9355dea924919af54",
+      "rows": 49
+    },
+    "files": null,
+    "scope": {
+      "in_scope": {
+        "statements_press": 29,
+        "minutes": 20
+      },
+      "out_of_scope_for_this_run": {
+        "compendium": 8,
+        "fsr": 2,
+        "inflation_monitor": 5,
+        "reports_mpr": 3,
+        "slides": 3
+      },
+      "deferred": [
+        {
+          "file": "statements_press/MPS-Jan-2015-Eng.pdf",
+          "sha256": "3755ef0d85f6f6d1756d2aa56ad34962bd14de4808cd874ea57580e77b5d8837",
+          "reason": "33-page full Monetary Policy Statement report (contents, 7 sections, tables, figures); needs the long-report path; deferred"
+        }
+      ]
+    },
+    "extractor_version": "1",
+    "pdfplumber_version": "0.11.11",
+    "chunk_config": {
+      "max_chars": 2500,
+      "paragraph_gap_ratio": 2.0
+    },
+    "chunk_config_hash": "f9f9f11a549c6987",
+    "published_at_basis": {
+      "mps": "same_day_announcement_inferred",
+      "mpc_minutes": "unknown"
+    },
+    "rows": {
+      "chunks": 688,
+      "chunks_by_doc_type": {
+        "mpc_minutes": 489,
+        "mps": 199
+      },
+      "documents_by_doc_type": {
+        "mpc_minutes": 20,
+        "mps": 25
+      },
+      "decisions": 25
+    },
+    "documents": {
+      "files": 49,
+      "unique": 45,
+      "replaced_older_version": [],
+      "off_disk_kept": [],
+      "new_versions": [],
+      "duplicates": [
+        {
+          "source_file": "MPS-Jan-2026-Eng.pdf",
+          "aliases": [
+            "Pr-26-Jan-2026.pdf"
+          ],
+          "sha256": "93944ae735290a2941efdce93ad112afc3f6b4aef14d4863f4068d0bb728c611"
+        },
+        {
+          "source_file": "MPS-Jun-2026-Eng.pdf",
+          "aliases": [
+            "Pr-15-Jun-2026.pdf"
+          ],
+          "sha256": "1085ddf1eb3f24d43c37f475bc06932450a873ff1ae068c13277bc39cf008918"
+        },
+        {
+          "source_file": "MPS-Oct-2026-Eng.pdf",
+          "aliases": [
+            "PR-26-Oct-2026.pdf"
+          ],
+          "sha256": "754b9f16411ae72dfab788475fef0284987c81d202ee365052704b5fb802bc5b"
+        },
+        {
+          "source_file": "MPS-Sep-2026-Eng.pdf",
+          "aliases": [
+            "PR-14-Sep-2026.pdf"
+          ],
+          "sha256": "d08e9fbd48dd7fd19a88b7ff89aaa39448197ea9579eac92b22bf72f166a77f0"
+        }
+      ]
+    },
+    "policy_rate_comparison": {
+      "status": "done",
+      "series_file": "macro/policy_rate/processed/policy_rate.parquet",
+      "series_sha256": "dfbc05dc12f4cc1226514491648c4889a528ea1fb3267ec13c0729967d70e3d3",
+      "compared": 25,
+      "mismatches": 1,
+      "not_compared": 0,
+      "notes": 0,
+      "unexplained_series_changes": 0,
+      "covered_spans": [
+        [
+          "2024-01-29",
+          "2026-10-26"
+        ]
+      ]
+    },
+    "licence": "No licence. sbp.org.pk Disclaimer: content is general information with no warranty and may be changed or removed without notice; it says nothing about copying, storage or automated access. Site footer: 'Copyright (c) 2026 All Rights Reserved'. The privacy page and robots.txt were not read. Not permission.",
+    "handling": "Private HF dataset, non-commercial academic use, never redistributed."
+  }
+}

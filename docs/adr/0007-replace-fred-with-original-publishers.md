@@ -70,6 +70,24 @@ Brent does not come from the US Energy Information Administration (EIA),
 because EIA republishes Refinitiv data with permission. The Pink Sheet's terms
 are to be checked when the World Bank loader is planned.
 
+> **Note (2026-11-30, decision by Mahrukh):** Brent is collected from the
+> World Bank Pink Sheet monthly workbook (`CMO-Historical-Data-Monthly.xlsx`)
+> by `backend/jobs/macro_brent.py` (dataset `macro_brent`), not by the WDI
+> loader as the table above says; the table is left as proposed. The
+> workbook contains no licence text; the licence basis is CC BY 4.0, linked
+> from the World Bank commodity markets page. For Brent the workbook credits
+> Bloomberg Finance L.P., Energy Intelligence Group (EIG), OPEC and the World
+> Bank, and the loader's citation names all four. TLS verification stays on;
+> if it fails for `thedocs.worldbank.org`, the loader stops and the workbook
+> is downloaded manually and ingested with `--xlsx-file` (see
+> `docs/data-sources.md`, `macro_brent`). Why this differs from EIA: the
+> World Bank commodity markets page links to the CC BY 4.0 section, which
+> permits copying and distribution in any format; no equivalent licence was
+> found for EIA's Brent series. The workbook still credits Bloomberg Finance
+> L.P., EIG and OPEC for the Brent price, so the vendor-data concern is
+> reduced, not removed. It is recorded as a limitation (decision by Mahrukh,
+> not yet reviewed by the team).
+
 All three US loaders follow the existing macro pattern: unmodified raw
 responses, a parsed interim file, a validated processed file, a run log, a
 manifest, `fetch_mode = append_only_snapshot`, and revision warnings against

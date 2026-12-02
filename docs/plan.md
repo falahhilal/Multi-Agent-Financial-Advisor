@@ -175,14 +175,21 @@ Covers everything about the Pakistan economy and monetary policy.
 4. **Inflation (CPI)** from SBP and PBS releases.
 5. **FX (PKR/USD)** daily or monthly series.
 6. **Reserves and money supply** from SBP releases.
-7. **World Bank indicators** for Pakistan through `wbgapi`.
+7. **World Bank indicators** for Pakistan from the World Bank Indicators API
+   (WDI, source 2), fetched with plain HTTP through `common.http_get`, not
+   `wbgapi`, so the raw responses can be stored unmodified (loader
+   `backend/jobs/macro_worldbank_wdi.py`, dataset `macro_worldbank_wdi`).
+   Brent (monthly, $/bbl) from the World Bank Pink Sheet monthly workbook
+   (loader `backend/jobs/macro_brent.py`, dataset `macro_brent`; CC BY 4.0
+   per the commodity markets page, vendors credited in the citation; manual
+   download fallback if TLS verification fails; see `docs/data-sources.md`).
 8. **US external drivers from their original publishers, not FRED** (FRED's
    terms forbid storing or archiving its content; Proposed ADR-0007): the
    effective federal funds rate from the New York Fed Markets Data API, the
    daily Treasury par yield curve (all maturities) from the US Treasury XML
    feed, and the nominal broad, AFE and EME dollar indexes from the Federal
-   Reserve Board H.10 release XML. Brent comes from the World Bank Pink Sheet
-   in the World Bank loader (item 7), not from EIA.
+   Reserve Board H.10 release XML. Brent does not come from EIA; it comes
+   from the World Bank Pink Sheet (item 7).
 9. **PDF parsing test:** run `pdfplumber` over each SBP document type. Note
    which pages are scanned and need an OCR fallback. Keep page numbers and
    section headings, because citations need them.

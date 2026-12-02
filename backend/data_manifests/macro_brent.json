@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "id": "macro_brent",
+  "stream": "macro",
+  "dataset": "brent",
+  "source": "World Bank Commodity Price Data (The Pink Sheet), monthly workbook CMO-Historical-Data-Monthly.xlsx <https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx>, Brent only",
+  "fetch_mode": "append_only_snapshot",
+  "fetched_at": "2026-11-30T00:13:50Z",
+  "script": "backend/jobs/macro_brent.py",
+  "git_commit": "09e94a6353503673e7a684d8c6f24da312c04168",
+  "git_dirty": false,
+  "row_count": 802,
+  "file_count": 5,
+  "date_range": {
+    "min": "1960-01-01",
+    "max": "2026-10-31"
+  },
+  "files": [
+    {
+      "path": "macro/brent/raw/fetch_date=2026-11-30/20261130T001322Z_commodity-markets.html",
+      "bytes": 56230,
+      "sha256": "e11d60a6a1bc14e37a4c48264ccd423887634565b9decaf63ddde9e04ecfba03"
+    },
+    {
+      "path": "macro/brent/raw/fetch_date=2026-11-30/20261130T001322Z_CMO-Historical-Data-Monthly.xlsx",
+      "bytes": 587760,
+      "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2"
+    },
+    {
+      "path": "macro/brent/interim/fetch_date=2026-11-30/observations-20261130T001322Z.parquet",
+      "bytes": 10178,
+      "sha256": "b3f36f8edd17b55ff214dc3499cfb0f9ccd5d2fc9315291895470f9cefe9f5fa"
+    },
+    {
+      "path": "macro/brent/processed/brent.parquet",
+      "bytes": 24478,
+      "sha256": "0535b903f1979208378e2917fe4878abd45ad51866870577c366578a20647b06"
+    },
+    {
+      "path": "macro/brent/runs/fetch_date=2026-11-30/run-20261130T001322Z.json",
+      "bytes": 4017,
+      "sha256": "4a7cef57ba4c16c6716c491418bc937426ef9093b0f4b8c741e18447d70de404"
+    }
+  ],
+  "hf_repo": "fyp-psx-advisor/fyp-data",
+  "hf_repo_type": "dataset",
+  "hf_path": "macro/brent/",
+  "hf_revision": "c3c914e0bcfd82ee570fb80a67453d417005ff30",
+  "notes": "World Bank Pink Sheet monthly workbook (CMO-Historical-Data-Monthly.xlsx), Brent only (Monthly Prices column C, $/bbl). Long format, one row per month with a value; months marked '..' or '…' are kept in interim only and listed in the run log. Licence CC BY 4.0 per the commodity markets page; the workbook has no licence text and credits Bloomberg, EIG and OPEC for Brent. The raw snapshot is the whole workbook. Latest vintage only; each run's raw workbook is kept (append_only_snapshot); revisions above 1e-6 against the previous run are listed in the run log. published_at = 10th of M+1 at 23:59:59 Asia/Karachi in UTC (basis pinksheet_m_plus_1_day10), or for months first seen after the dataset's first run the later of that and the workbook's 'Updated on' date + 1 day (basis pinksheet_updated_on_plus_1d). acquisition_method: fetched (page + workbook over verified TLS) or manual_download (browser download, --xlsx-file).",
+  "warnings": [],
+  "extra": {
+    "acquisition_method": "fetched",
+    "acquisition": {
+      "acquisition_method": "fetched",
+      "source_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "final_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "retrieved_at": "2026-11-30T00:13:22Z",
+      "downloaded_at_given": null,
+      "local_file_name": null,
+      "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2",
+      "bytes": 587760,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "http_status": 200
+    },
+    "page": {
+      "url": "https://www.worldbank.org/en/research/commodity-markets",
+      "http_status": 200,
+      "sha256": "e11d60a6a1bc14e37a4c48264ccd423887634565b9decaf63ddde9e04ecfba03",
+      "bytes": 56230,
+      "matched_anchor": "<a href=\"https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx\">Monthly prices</a>",
+      "link_text": [
+        "Monthly prices"
+      ],
+      "links_to_same_url": 1
+    },
+    "source_updated_on": "2026-11-03",
+    "series_key": "pinksheet_crude_brent",
+    "series_name": "Crude oil, Brent",
+    "unit": "$/bbl",
+    "cells_read": {
+      "values": "Monthly Prices!C7:C808",
+      "periods": "Monthly Prices!A7:A808",
+      "series_header": "Monthly Prices!C5",
+      "unit_header": "Monthly Prices!C6",
+      "updated_on": "Monthly Prices!A4",
+      "description": "Description!B8",
+      "source_credit": "Description!T8"
+    },
+    "coverage": {
+      "first_month": "1960M01",
+      "last_month": "2026M10",
+      "months_with_value": 802,
+      "months_not_available": []
+    },
+    "published_at_basis": [
+      "pinksheet_m_plus_1_day10",
+      "pinksheet_updated_on_plus_1d"
+    ],
+    "published_at_basis_counts": {
+      "pinksheet_m_plus_1_day10": 802
+    },
+    "citation": "The World Bank: World Bank Commodity Price Data (The Pink Sheet), monthly prices, \"Crude oil, Brent\" ($/bbl), 1960M01 to 2026M10: Bloomberg Finance L.P.; Energy Intelligence Group (EIG); Organization of Petroleum Exporting Countries (OPEC); World Bank. Updated on November 3, 2026; retrieved 30-Nov-2026 from https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx (linked as \"Monthly prices\" from https://www.worldbank.org/en/research/commodity-markets). Licence: CC BY 4.0.",
+    "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0), per the World Bank commodity markets page (https://www.worldbank.org/en/research/commodity-markets), which links to https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "licence_note": "The workbook itself contains no licence text. For Brent it credits third-party vendors (Bloomberg Finance L.P.; Energy Intelligence Group (EIG); OPEC) as well as the World Bank; the citation names all four.",
+    "raw_snapshot": "The raw snapshot is the whole CMO-Historical-Data-Monthly.xlsx workbook exactly as received (every sheet and commodity), not only the Brent column. Only Monthly Prices column C (Brent) is parsed into interim and processed.",
+    "source_credit_verbatim": "Bloomberg Finance L.P. Finance L.P.; Energy Intelligence Group (EIG); Organization of Petroleum Exporting Countries (OPEC); World Bank.",
+    "series_description_verbatim": "Crude oil, UK Brent 38` API.",
+    "last_run": {
+      "run_id": "20261130T001322Z",
+      "run_at": "2026-11-30T00:13:22Z",
+      "retrieved_on_pkt": "2026-11-30",
+      "git": {
+        "commit": "09e94a6353503673e7a684d8c6f24da312c04168",
+        "dirty": false
+      },
+      "source_updated_on": "2026-11-03",
+      "sheets": [
+        "Description",
+        "Index Weights",
+        "Mismatch Details",
+        "Monthly Indices",
+        "Monthly Prices"
+      ],
+      "cells_read": {
+        "values": "Monthly Prices!C7:C808",
+        "periods": "Monthly Prices!A7:A808",
+        "series_header": "Monthly Prices!C5",
+        "unit_header": "Monthly Prices!C6",
+        "updated_on": "Monthly Prices!A4",
+        "description": "Description!B8",
+        "source_credit": "Description!T8"
+      },
+      "series_key": "pinksheet_crude_brent",
+      "series_name": "Crude oil, Brent",
+      "unit": "$/bbl",
+      "rows": 802,
+      "published_at_basis_counts": {
+        "pinksheet_m_plus_1_day10": 802
+      },
+      "revisions": {
+        "previous": null
+      },
+      "published_at_basis": [
+        "pinksheet_m_plus_1_day10",
+        "pinksheet_updated_on_plus_1d"
+      ],
+      "citation": "The World Bank: World Bank Commodity Price Data (The Pink Sheet), monthly prices, \"Crude oil, Brent\" ($/bbl), 1960M01 to 2026M10: Bloomberg Finance L.P.; Energy Intelligence Group (EIG); Organization of Petroleum Exporting Countries (OPEC); World Bank. Updated on November 3, 2026; retrieved 30-Nov-2026 from https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx (linked as \"Monthly prices\" from https://www.worldbank.org/en/research/commodity-markets). Licence: CC BY 4.0.",
+      "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0), per the World Bank commodity markets page (https://www.worldbank.org/en/research/commodity-markets), which links to https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "licence_note": "The workbook itself contains no licence text. For Brent it credits third-party vendors (Bloomberg Finance L.P.; Energy Intelligence Group (EIG); OPEC) as well as the World Bank; the citation names all four.",
+      "raw_snapshot": "The raw snapshot is the whole CMO-Historical-Data-Monthly.xlsx workbook exactly as received (every sheet and commodity), not only the Brent column. Only Monthly Prices column C (Brent) is parsed into interim and processed.",
+      "series_description_verbatim": "Crude oil, UK Brent 38` API.",
+      "source_credit_verbatim": "Bloomberg Finance L.P. Finance L.P.; Energy Intelligence Group (EIG); Organization of Petroleum Exporting Countries (OPEC); World Bank."
+    }
+  }
+}
