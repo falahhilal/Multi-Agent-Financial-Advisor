@@ -1340,10 +1340,24 @@ series shows 10.5 on 2025-12-16).
 - The sbp.org.pk Disclaimer says the content is general information with no
   warranty, and may be changed or removed without notice. It says nothing
   about copying, storage or automated access.
-- The site footer says "Copyright (c) 2026 All Rights Reserved".
-- The privacy page and robots.txt were **not** read.
+- The site footer says "Copyright © 2026. All Rights Reserved".
+- The Privacy Statement, Disclaimer and footer were read on 2026-12-02.
+  robots.txt was requested on 2026-12-02 and blocked by SBP's firewall
+  (Access Denied), so its content is unknown.
 - sbp.org.pk blocks automated requests; every file was downloaded by hand in
   a browser and no job requests sbp.org.pk.
+
+SBP terms (read 2026-12-02): The Privacy Statement, Disclaimer and footer were
+read. The Privacy Statement covers visitor data and personal information only.
+The Disclaimer says content is for general information, carries no warranty,
+and may be changed or removed at any time. Neither addresses copying, storage,
+automated access or redistribution. The footer reads 'Copyright © 2026. All
+Rights Reserved'; no separate licence or reuse policy was found. robots.txt
+could not be retrieved (blocked by SBP's firewall on 2026-12-02), so its
+content is unknown. The PDFs were downloaded manually, not by an automated
+fetcher. No restriction was found and no permission was granted. The
+documents are stored in a private Hugging Face dataset with team access only
+and are not redistributed.
 
 Handling: private HF dataset, non-commercial academic use, never
 redistributed.
