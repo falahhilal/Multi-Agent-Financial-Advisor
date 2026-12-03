@@ -82,6 +82,57 @@ class DebateArgument(ContractModel):
     confidence_score: ConfidenceScore | None = None
 
 
+class SidePosition(ContractModel):
+    """One side's final position on a proposition the debate left open."""
+
+    stance: Literal[
+        "overweight",
+        "neutral",
+        "underweight",
+        "reduce",
+        "hold",
+        "increase",
+    ]
+
+    confidence_score: ConfidenceScore
+
+    source_citation_ids: list[NonEmptyString] = Field(
+        min_length=1
+    )
+
+
+class UnresolvedProposition(ContractModel):
+    """A sector or the overall view on which Macro and Sector still disagree
+    after round 3. Quant's tie-breaker decides it (ADR-0006)."""
+
+    topic: SectorName | Literal["overall"]
+
+    macro: SidePosition
+
+    sector: SidePosition
+
+    @model_validator(mode="after")
+    def validate_stances(self):
+        allowed = (
+            {"reduce", "hold", "increase"}
+            if self.topic == "overall"
+            else {"overweight", "neutral", "underweight"}
+        )
+
+        for side in (self.macro, self.sector):
+            if side.stance not in allowed:
+                raise ValueError(
+                    f"Stance {side.stance} does not fit topic {self.topic}"
+                )
+
+        if self.macro.stance == self.sector.stance:
+            raise ValueError(
+                f"{self.topic} is not unresolved: both sides agree"
+            )
+
+        return self
+
+
 class DebateOutput(ContractModel):
     """Final output from Debate Agent."""
 
@@ -111,6 +162,13 @@ class DebateOutput(ContractModel):
     ]
 
     unresolved_sectors: list[SectorName] = Field(
+        default_factory=list
+    )
+
+    # Both sides' final positions on every unresolved proposition, sectors
+    # and overall, for quant's tie-breaker. The market view holds only a
+    # placeholder (neutral / hold) for these.
+    unresolved: list[UnresolvedProposition] = Field(
         default_factory=list
     )
 
@@ -166,12 +224,28 @@ class DebateOutput(ContractModel):
                 "Unresolved sectors must be unique"
             )
 
+        topics = [item.topic for item in self.unresolved]
+
+        if len(topics) != len(set(topics)):
+            raise ValueError(
+                "Unresolved propositions must be unique"
+            )
+
+        if set(topics) - {"overall"} != set(self.unresolved_sectors):
+            raise ValueError(
+                "unresolved and unresolved_sectors list different sectors"
+            )
+
         citation_ids = {
             citation.source_id
             for citation in self.source_citations
         }
 
         referenced_ids = set()
+
+        for item in self.unresolved:
+            referenced_ids.update(item.macro.source_citation_ids)
+            referenced_ids.update(item.sector.source_citation_ids)
 
         for argument in self.arguments:
             referenced_ids.update(argument.evidence_source_ids)

@@ -176,6 +176,13 @@ def test_agreement_needs_no_model_calls() -> None:
     assert "No debate was needed" in out.debate_summary
 
 
+def test_resolved_debate_has_nothing_unresolved() -> None:
+    out = dbt.DebateAgent(FakeModel(cement_script(macro_concedes=True))).run(
+        _input({"Cement": "underweight"}, {"Cement": "overweight"})
+    )
+    assert out.unresolved == [] and out.unresolved_sectors == []
+
+
 def test_dispute_resolved_when_one_side_concedes() -> None:
     model = FakeModel(cement_script(macro_concedes=True))
     out = dbt.DebateAgent(model).run(
@@ -211,6 +218,19 @@ def test_unresolved_sector_goes_to_the_tie_breaker() -> None:
     assert out.winning_agent == "mixed"
     cement = next(v for v in out.market_view.sector_views if v.sector == "Cement")
     assert (cement.stance, cement.confidence_score) == ("neutral", Decimal("0.50"))
+    # quant gets both sides' final positions, not just the placeholder
+    (item,) = out.unresolved
+    assert item.topic == "Cement"
+    assert (item.macro.stance, item.macro.confidence_score) == (
+        "underweight",
+        Decimal("0.50"),
+    )
+    assert (item.sector.stance, item.sector.confidence_score) == (
+        "overweight",
+        Decimal("0.90"),
+    )
+    assert item.macro.source_citation_ids == ["M1"]
+    assert item.sector.source_citation_ids == ["S1"]
 
 
 def test_restating_in_round_2_is_reprompted_once() -> None:
@@ -266,6 +286,12 @@ def test_unresolved_overall_view_is_flagged() -> None:
     )
     assert out.market_view.overall_stock_view.view == "hold"
     assert out.unresolved_sectors == []
+    (item,) = out.unresolved
+    assert (item.topic, item.macro.stance, item.sector.stance) == (
+        "overall",
+        "reduce",
+        "increase",
+    )
     assert any("overall market view was not resolved" in w for w in out.warnings)
 
 
@@ -313,3 +339,37 @@ def test_draft_topic_is_one_flat_enum() -> None:
     topic = dbt.DraftArgument.model_json_schema()["properties"]["topic"]
     assert "anyOf" not in topic
     assert topic["enum"] == [*dbt.SECTORS, "overall"]
+
+
+def test_unresolved_entries_are_checked() -> None:
+    from pydantic import ValidationError
+
+    from app.schemas.debate import UnresolvedProposition
+
+    side = {"confidence_score": Decimal("0.5"), "source_citation_ids": ["M1"]}
+    with pytest.raises(ValidationError, match="does not fit"):
+        UnresolvedProposition(
+            topic="Cement",
+            macro={**side, "stance": "reduce"},
+            sector={**side, "stance": "overweight"},
+        )
+    with pytest.raises(ValidationError, match="both sides agree"):
+        UnresolvedProposition(
+            topic="overall",
+            macro={**side, "stance": "hold"},
+            sector={**side, "stance": "hold"},
+        )
+
+
+def test_unresolved_must_match_unresolved_sectors() -> None:
+    from pydantic import ValidationError
+
+    from app.schemas.debate import DebateOutput
+
+    out = dbt.DebateAgent(FakeModel(cement_script(macro_concedes=False))).run(
+        _input({"Cement": "underweight"}, {"Cement": "overweight"})
+    )
+    data = out.model_dump()
+    data["unresolved_sectors"] = []
+    with pytest.raises(ValidationError, match="list different sectors"):
+        DebateOutput.model_validate(data)
