@@ -38,9 +38,12 @@ Status: Draft v2 — proposed for team review.
   fills them so each argument shows what was argued and how confident each
   side ended up (added by Maryam, 2026-11-30).
 - Debate resolves a proposition only when both sides' round-3 stances agree.
-  Unresolved sectors are listed in `unresolved_sectors` with a `neutral`
-  placeholder in the market view for quant's tie-breaker; an unresolved
-  overall view gets `hold` and a warning (the contract has no field for it).
+  Every unresolved proposition (sector or `overall`) is listed in
+  `unresolved` with Macro's and Sector's final stance, confidence and source
+  IDs, for quant's tie-breaker. The market view holds a placeholder for it
+  (`neutral` for a sector, `hold` for the overall view), and unresolved
+  sectors are also listed in `unresolved_sectors`, which must name the same
+  sectors (added at Mahrukh's request, Maryam, 2026-12-03).
 - Quant selects individual stocks from the versioned PSX universe.
 - Quant calculates all portfolio weights, PKR allocations and risk metrics.
 - Quant applies single-stock, sector, equity and liquidity constraints.

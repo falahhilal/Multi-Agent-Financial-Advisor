@@ -20,10 +20,11 @@ arguments.
 4. **Round 3**: each side gives a final stance and an updated confidence.
    Hard cap: three rounds.
 5. **Resolution** (code, not model): a proposition is resolved when both
-   final stances agree. Otherwise its sector goes to ``unresolved_sectors``
-   with a ``neutral`` placeholder, for the deterministic tie-breaker in
-   quant (ADR-0006). An unresolved overall view gets ``hold`` and a warning,
-   because the contract has no field for it.
+   final stances agree. Otherwise it goes to ``unresolved`` with both sides'
+   final stance, confidence and sources, for the deterministic tie-breaker
+   in quant (ADR-0006); the market view holds a placeholder (``neutral``
+   for a sector, ``hold`` for the overall view) and the sector is also
+   listed in ``unresolved_sectors``.
 
 Every number in the output (confidences, counts) is computed here from the
 sides' stated values; the model never states a final number (Rule 3). Each
@@ -44,7 +45,13 @@ from typing import Literal, Protocol
 from pydantic import BaseModel, Field, ValidationError
 
 from app.schemas.common import ContractModel, NonEmptyString, SourceCitation
-from app.schemas.debate import DebateArgument, DebateInput, DebateOutput
+from app.schemas.debate import (
+    DebateArgument,
+    DebateInput,
+    DebateOutput,
+    SidePosition,
+    UnresolvedProposition,
+)
 from app.schemas.market_view import (
     MarketView,
     OverallStockView,
@@ -473,9 +480,24 @@ class DebateAgent:
         if "overall" in unresolved:
             warnings.append(
                 "The overall market view was not resolved; 'hold' is a "
-                "placeholder. The contract has no field for an unresolved "
-                "overall view."
+                "placeholder, and both positions are in 'unresolved'."
             )
+        open_items = [
+            UnresolvedProposition(
+                topic=t,
+                macro=SidePosition(
+                    stance=finals["macro"][t].stance,
+                    confidence_score=finals["macro"][t].confidence,
+                    source_citation_ids=list(finals["macro"][t].source_ids),
+                ),
+                sector=SidePosition(
+                    stance=finals["sector"][t].stance,
+                    confidence_score=finals["sector"][t].confidence,
+                    source_citation_ids=list(finals["sector"][t].source_ids),
+                ),
+            )
+            for t in unresolved
+        ]
 
         market_view = MarketView(
             sector_views=[
@@ -519,6 +541,7 @@ class DebateAgent:
             market_view=market_view,
             winning_agent=winning,
             unresolved_sectors=[t for t in unresolved if t != "overall"],
+            unresolved=open_items,
             confidence_score=_q(
                 sum((p.confidence for p in decided.values()), Decimal("0"))
                 / len(TOPICS)
