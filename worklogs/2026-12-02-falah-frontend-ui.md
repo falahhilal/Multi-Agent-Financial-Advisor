@@ -62,3 +62,31 @@
 1. Run the frontend locally and verify the main screens and onboarding flow.
 2. Review the existing backend schemas and workflow requirements, then define the concrete FastAPI request/response routes.
 3. Implement the first API endpoints and connect the corresponding frontend requests.
+
+---
+
+## Session 2026-12-03 — Frontend Branch Preparation
+
+**Who:** Falah Hilal
+
+### Work done
+
+- Moved the backend environment template from the repository root to `backend/.env.example`; retained `frontend/.env.example` for Next.js-only public configuration.
+- Removed the temporary frontend README and frontend specification files from the branch for later replacement with consolidated project documentation.
+- Verified that `frontend/package-lock.json` is already committed alongside `frontend/package.json`. The lockfile uses lockfile version 3 and its root package metadata matches the package manifest name and declared dependency sections.
+- Continued preparing `feature/frontend-ui` for integration with `main`.
+
+### Validation and integration status
+
+- The branch currently contains four commits not in `main` and is 26 commits behind `main`.
+- Frontend type checking, linting and production build have not been executed in this session. They remain required before treating the frontend as validated.
+- The frontend workflow remains a demo until the required FastAPI workflow endpoints and integration are implemented.
+- No claim is made that end-to-end API integration is complete.
+
+### Still open
+
+- Integrate the frontend branch with the latest `main` changes and resolve any merge conflicts.
+- Run `npm ci`, `npm run typecheck`, `npm run lint` and `npm run build` in the frontend environment, then address any failures.
+- Create and merge the pull request after checking the resulting diff and validation status.
+- Replace the temporary project-name placeholder after the team finalises the name.
+- Implement and test the FastAPI workflow endpoints and connect the frontend to the real backend responses.
