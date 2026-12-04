@@ -59,10 +59,14 @@ Not collected, by decision:
   name a universe company in the headline; most company mentions come from
   daily market reports, whose sentiment is the market's mood, not the
   company's.
-- **Validation**: FinBERT is not trained on Pakistani news. A blind
-  60-article hand check (20 per label, FinBERT's answers hidden) is prepared;
-  its labels are still to be done. Until then FinBERT is treated as an
-  unvalidated proxy, and the Sector Agent's prompt says so.
+- **Validation**: FinBERT is not trained on Pakistani news, so Maryam
+  hand-labelled 60 market articles blind (20 per FinBERT label, FinBERT's
+  answers hidden). FinBERT agreed on 43 of 60 (71.7%, 95% CI 59% to 82%;
+  Cohen's kappa 0.575, moderate). It is best on positive news (precision
+  0.85) and weakest on neutral (0.60), and it sometimes reverses the
+  direction of daily market reports ("Stock market gains 591.78 points"
+  labelled negative). So FinBERT is useful supporting context but not
+  reliable alone, which is how the Sector Agent's prompt treats it.
 - ADR-0005 (drop FinBERT) was proposed and then withdrawn on 2026-11-30,
   because the team kept FinBERT.
 
@@ -180,7 +184,8 @@ so the Debate now waits and retries.
 
 ## 8. Limitations and open items
 
-- The FinBERT hand check is not done yet.
+- The FinBERT hand check has one annotator; a second would allow an
+  inter-annotator agreement figure.
 - The Macro Agent and Portfolio Constructor (Mahrukh) are not yet in the
   pipeline; the demo uses placeholders for them.
 - Company prices are not yet in the Sector Agent's input.
