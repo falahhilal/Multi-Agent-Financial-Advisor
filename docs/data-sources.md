@@ -342,8 +342,18 @@ full-text, 2 Nation).
 | news_gdelt_fulltext | 4,320 | 1,144 | 3,317 |
 | news_nation_archive | 3,023 | 2,378 | 2,849 |
 
-**Unvalidated:** the 60-article hand spot-check has not been done
-(`news_ticker_tags`, `spotcheck_blind.csv`). Known symptoms: almost no
+**Hand check (2026-12-04, labelled by Maryam):** 60 market articles with
+text, 20 per FinBERT label, labelled blind (`news_ticker_tags`,
+`spotcheck_blind.csv`; labels in `spotcheck_labels.csv`). FinBERT agreed with the hand labels on 43 of 60 articles (71.7%, 95% CI
+59% to 82%); Cohen's kappa 0.575 (moderate agreement beyond chance). By
+label (FinBERT precision / recall against the hand labels): positive
+0.85 / 0.74, negative 0.70 / 0.70, neutral 0.60 / 0.71. Main error: on
+daily market reports FinBERT sometimes gets the direction wrong ("Stock
+market gains 591.78 points" labelled negative; "Stocks lose 518 points"
+labelled positive), and labels flat sessions negative with high confidence.
+The sample has 20 articles per FinBERT label, so these figures describe
+the three labels equally, not the archive's mix. One annotator only.
+Other known symptoms: almost no
 neutral labels for Aaj (2%); non-market stories are labelled too (filter on
 `market_relevant`); the same article scored from its headline only (GDELT
 index) and from its text (GDELT full text) can get different labels. Source
@@ -356,7 +366,7 @@ datasets were read only.
 | Purpose | Which universe companies and sectors each news article mentions, whether it is about the stock market, and its FinBERT sentiment: the news input for the Sector Analyst (`NewsSentimentItem`). |
 | Loader | `backend/jobs/news_tags.py` (run on demand after `news_finbert`); rules in `backend/jobs/config/news_tags.yaml` (`tags-v1`), checked against `backend/universe/psx_v1.yaml` |
 | Fetch mode | `reproducible`: derived from the news datasets and FinBERT scores |
-| Location | HF `news/tags/tags-v1/`: `tags.parquet`, `articles_by_ticker_year.csv`, `spotcheck_blind.csv`, `spotcheck_key.csv`, `runs/` |
+| Location | HF `news/tags/tags-v1/`: `tags.parquet`, `articles_by_ticker_year.csv`, `spotcheck_blind.csv`, `spotcheck_key.csv`, `spotcheck_labels.csv`, `runs/` |
 | Format | Parquet, one row per (`source_dataset`, `article_id`): `url`, `title`, `first_public_at`, `input_kind`, `related_tickers`, `related_sectors`, `title_tickers`, `title_sectors`, `market_relevant`, `is_primary`, `sentiment_label`, `sentiment_score` (P(positive) - P(negative)), `finbert_run`, `tag_rules` |
 | Point-in-time key | `first_public_at` (each source's own key; see the source entries) |
 
@@ -386,7 +396,10 @@ Known issues, to be handled by whoever reads this dataset:
   (`historical_companies`; delisted January 2025).
 - The hand spot-check sheet (`spotcheck_blind.csv`, 60 articles: 20 per
   FinBERT label, market-relevant, with text, shuffled, no FinBERT output)
-  is waiting for labels; `spotcheck_key.csv` holds FinBERT's answers.
+  was labelled by Maryam on 2026-12-04 (`spotcheck_labels.csv`:
+  `sample_id`, `article_id`, `human_label`, `finbert_label`,
+  `finbert_prob`, `agree`, `labelled_by`, `labelled_on`; no article text);
+  results in the `news_finbert_sentiment` entry.
 
 ### PSX Data Portal announcements and filings: not collected
 
