@@ -722,6 +722,53 @@ def test_portfolio_tie_breaker_requires_reason():
         )
 
 
+def test_portfolio_tie_breaker_accepts_overall_only():
+    output = make_portfolio_output(
+        tie_breaker_triggered=True,
+        tie_breaker_reason="Overall stock view was unresolved",
+        unresolved_sectors_resolved=["overall"],
+    )
+
+    assert output.unresolved_sectors_resolved == ["overall"]
+
+
+def test_portfolio_tie_breaker_accepts_sector_and_overall():
+    output = make_portfolio_output(
+        tie_breaker_triggered=True,
+        tie_breaker_reason="Cement and overall stock view were unresolved",
+        unresolved_sectors_resolved=["Cement", "overall"],
+    )
+
+    assert output.unresolved_sectors_resolved == ["Cement", "overall"]
+
+
+def test_portfolio_rejects_overall_without_tie_breaker():
+    with pytest.raises(ValidationError):
+        make_portfolio_output(
+            tie_breaker_triggered=False,
+            tie_breaker_reason=None,
+            unresolved_sectors_resolved=["overall"],
+        )
+
+
+def test_portfolio_tie_breaker_rejects_empty_resolved_list():
+    with pytest.raises(ValidationError):
+        make_portfolio_output(
+            tie_breaker_triggered=True,
+            tie_breaker_reason="Tie-breaker was used",
+            unresolved_sectors_resolved=[],
+        )
+
+
+def test_portfolio_tie_breaker_rejects_unknown_resolved_topic():
+    with pytest.raises(ValidationError):
+        make_portfolio_output(
+            tie_breaker_triggered=True,
+            tie_breaker_reason="Tie-breaker was used",
+            unresolved_sectors_resolved=["Gold"],
+        )
+
+
 def test_portfolio_audit_trail_rejects_unknown_citation():
     audit = [
         AuditTrailEntry(
