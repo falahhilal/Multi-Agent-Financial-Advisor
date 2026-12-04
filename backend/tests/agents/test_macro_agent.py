@@ -588,3 +588,45 @@ def test_digits_in_series_key_or_dataset_do_not_support_a_claim(
     blocked, verdict, cited = _verdict_of(a, "The policy rate is 12 percent.")
     assert (blocked, verdict) == (True, "unmatched")
     assert f"indicator::{series_key}::2026-10-01::0" in cited
+
+
+def digit_metadata_indicator() -> MacroIndicator:
+    return MacroIndicator(
+        indicator_name="Treasury par yield, 10 Yr; FE-25 deposits; M2",
+        value=Decimal("11"),
+        unit="Index:_1997_Jan_100",
+        dataset="synthetic_policy_rate",
+        series_key="SYN.PR",
+        observation_date=date(2026, 10, 1),
+        published_at=datetime(2026, 11, 12, tzinfo=UTC),
+        source_citation_id="src-rate",
+    )
+
+
+def test_indicator_name_and_unit_digits_are_spelled_out() -> None:
+    evidence, = indicator_evidence(indicator_input(indicators=[digit_metadata_indicator()]))
+    assert extract_numbers(evidence.text) == ("11",)
+
+
+@pytest.mark.parametrize("wrong_number", ["10", "12", "25", "2", "100", "1997"])
+def test_digits_in_indicator_name_and_unit_do_not_support_wrong_claims(
+    wrong_number: str,
+) -> None:
+    indicator = digit_metadata_indicator()
+    claim = f"The policy rate is {wrong_number} percent."
+    a, _ = agent(_view_draft([_rate_finding(wrong_number, ["src-rate"]), CLEAN_CPI]))
+    out = a.run(indicator_input(indicators=[indicator]))
+    blocked, verdict, cited = _verdict_of(a, claim)
+    assert (blocked, verdict) == (True, "unmatched")
+    assert SYNTHETIC_ID in cited
+    assert [f.finding for f in out.key_findings] == [CLEAN_CPI["finding"]]
+
+
+def test_correct_value_matches_with_digits_in_indicator_metadata() -> None:
+    indicator = digit_metadata_indicator()
+    a, _ = agent(_view_draft([_rate_finding("11", ["src-rate"])]))
+    out = a.run(indicator_input(indicators=[indicator]))
+    blocked, verdict, cited = _verdict_of(a, "The policy rate is 11 percent.")
+    assert (blocked, verdict) == (False, "matched")
+    assert SYNTHETIC_ID in cited
+    assert out.key_findings[0].finding == "The policy rate is 11 percent."

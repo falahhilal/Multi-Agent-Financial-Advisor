@@ -195,6 +195,17 @@ def build_macro_input(
 
 INDICATOR_PASSAGE_PREFIX = "indicator::"
 
+_DIGIT_WORDS = str.maketrans(
+    {str(index): word for index, word in enumerate(
+        ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+    )}
+)
+
+
+def digitless(text: str) -> str:
+    """Spell every digit individually so metadata cannot supply numeric evidence."""
+    return text.translate(_DIGIT_WORDS)
+
 
 def indicator_line(indicator: MacroIndicator) -> str:
     """Deterministic text from the indicator's name, value and unit only.
@@ -202,7 +213,10 @@ def indicator_line(indicator: MacroIndicator) -> str:
     Dataset, series key and dates are deliberately left out: any digits in
     them would otherwise count as numeric evidence for a citing finding.
     """
-    return f"{indicator.indicator_name}: {format(indicator.value, 'f')} {indicator.unit}."
+    return (
+        f"{digitless(indicator.indicator_name)}: "
+        f"{format(indicator.value, 'f')} {digitless(indicator.unit)}."
+    )
 
 
 def indicator_evidence(macro_input: MacroAgentInput) -> list[RetrievedPassage]:
