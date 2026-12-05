@@ -1,15 +1,21 @@
 """End-to-end pipeline run on real news with the real Groq model.
 
-Real: Risk Profiler (synthetic investor answers, Rule 9), Sector Agent and
-Debate Agent (Groq), point-in-time news evidence (news_ticker_tags on HF).
+All five steps are real: Risk Profiler (synthetic investor answers, Rule 9),
+Macro Agent, Sector Agent and Debate Agent (Groq), and Portfolio Constructor
+(quant weights, Groq explanation text). Inputs: point-in-time news evidence
+(news_ticker_tags on HF), macro indicators from data/macro/, and SBP passages
+from the macro_sbp index.
 
 - Company data in the Sector input carries no prices (Falah's company
   pipeline is not wired in yet): companies cite the universe file only.
+- Portfolio metrics are not attached (prices are unadjusted).
 
-Needs GROQ_API_KEY, GROQ_MODEL and HF_TOKEN (from .env or the environment).
+Needs GROQ_API_KEY, GROQ_MODEL and HF_TOKEN (from .env at the repo root or the
+environment), the macro parquet files under data/macro/ (from HF macro/), and
+the macro_sbp index (``python -m jobs.rag_build --provider sentence``).
 Run from backend/::
 
-    python -m scripts.run_pipeline_demo --as-of 2024-06-03 --out run.json
+    python -m scripts.run_pipeline_demo --as-of 2024-06-03 --per-sector 3 --out run.json
 """
 
 from __future__ import annotations
