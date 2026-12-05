@@ -16,6 +16,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import PipelineFactory, router
+from app.orchestration.composition import build_pipeline
 
 
 def _allowed_origins() -> list[str]:
@@ -47,4 +48,4 @@ def create_app(pipeline_factory: PipelineFactory | None = None) -> FastAPI:
 # The app can start before optional/private market-data dependencies exist.
 # Until a composition factory is registered, /health reports degraded and
 # POST /api/v1/runs returns a structured 503 rather than fabricating results.
-app = create_app()
+app = create_app(pipeline_factory=build_pipeline)
