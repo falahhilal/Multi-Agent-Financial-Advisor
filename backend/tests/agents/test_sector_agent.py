@@ -203,6 +203,21 @@ def test_sector_agent_allows_overall_view_to_use_supplied_news_citation():
 
     assert "src-news" in output_source_ids
 
+def test_sector_agent_rejects_unknown_overall_citation():
+    draft = make_draft()
+
+    draft.market_view.overall_stock_view.source_citation_ids.append(
+        "news-fake-123"
+    )
+
+    agent = SectorAnalysisAgent(FakeModel(draft))
+
+    with pytest.raises(
+        SectorAgentError,
+        match="Overall market view used citations",
+    ):
+        agent.run(make_input())
+
 def test_sector_agent_does_not_receive_investor_profile():
     model = FakeModel(make_draft())
     agent = SectorAnalysisAgent(model)
