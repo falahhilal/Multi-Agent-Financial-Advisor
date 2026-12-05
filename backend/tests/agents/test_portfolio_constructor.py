@@ -270,6 +270,23 @@ def test_clean_prose_accepted_numbers_unchanged() -> None:
     assert f"{n} of {n} fields kept the model's text, 0 kept" in last.explanation
 
 
+def test_valid_rationale_list_converts_by_ticker() -> None:
+    prose = pc.ConstructorProse.model_validate(
+        {
+            "debate_summary": SUMMARY,
+            "rationales": [
+                {"ticker": "AAA", "rationale": "First rationale."},
+                {"ticker": "CASH", "rationale": "Cash rationale."},
+            ],
+        }
+    )
+
+    assert prose.by_ticker() == {
+        "AAA": "First rationale.",
+        "CASH": "Cash rationale.",
+    }
+
+
 def test_trailing_zero_equivalent_accepted() -> None:
     def short_form(payload: dict[str, Any]) -> dict[str, Any]:
         answer = clean(payload)
@@ -345,6 +362,32 @@ def test_wrong_ticker_set_rejects_all_rationales(change: str) -> None:
     [warning] = _prose_warnings(out)
     assert "rationales kept the deterministic text" in warning
     assert ("'CASH'" if change == "drop_cash" else "'ZZZ'") in warning
+
+
+def test_duplicate_rationale_ticker_keeps_deterministic_rationales() -> None:
+    def duplicate(payload: dict[str, Any]) -> dict[str, Any]:
+        answer = clean(payload)
+        ticker = payload["lines"][0]["ticker"]
+        answer["rationales"] = [
+            {"ticker": line["ticker"], "rationale": answer["rationales"][line["ticker"]]}
+            for line in payload["lines"]
+        ]
+        answer["rationales"].append(
+            {"ticker": ticker, "rationale": "Duplicate rationale."}
+        )
+        return answer
+
+    model = FakeModel(duplicate)
+    out = _run(model)
+    base = _base()
+
+    assert model.calls == 1
+    assert [line.rationale for line in out.allocations] == [
+        line.rationale for line in base.allocations
+    ]
+    [warning] = _prose_warnings(out)
+    assert "duplicates" in warning
+    assert f"'{out.allocations[0].ticker}'" in warning
 
 
 def test_mention_of_ticker_outside_portfolio_rejected() -> None:
