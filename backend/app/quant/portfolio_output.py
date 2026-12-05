@@ -19,17 +19,20 @@ from __future__ import annotations
 
 from datetime import datetime
 from decimal import Context, Decimal, localcontext
+from collections.abc import Mapping
 from typing import Literal
 
 from ..schemas.debate import DebateOutput, UnresolvedProposition
 from ..schemas.portfolio import (
     AllocationLine,
     AuditTrailEntry,
+    HoldingAction,
     PortfolioBuildContext,
     PortfolioConstructorOutput,
 )
 from ..schemas.risk_profiler import RiskConstraints
 from .allocation import TOTAL_BP, AllocationResult, TieBreak
+from .constraint_solver import RebalanceResult
 from .universe import CASH_TICKER, Universe
 
 PAISA_PER_PKR = 100
@@ -146,6 +149,173 @@ def build_new_portfolio_output(
         audit_trail=_audit_trail(result, steps, debate, now),
         warnings=[METRICS_WARNING],
     )
+
+
+def build_rebalance_portfolio_output(
+    allocation: AllocationResult,
+    result: RebalanceResult,
+    constraints: RiskConstraints,
+    debate: DebateOutput,
+    context: PortfolioBuildContext,
+    universe: Universe,
+    now: datetime,
+    *,
+    target_prices_paisa: Mapping[str, int] | None = None,
+) -> PortfolioConstructorOutput:
+    """Build rebalance numbers and deterministic actions from solver output."""
+    if context.portfolio_mode != "rebalance":
+        raise PortfolioOutputError("rebalance output requires rebalance mode")
+    if debate.as_of_date != context.as_of_date:
+        raise PortfolioOutputError("debate date does not match portfolio date")
+    if allocation.universe_version != universe.version or result.universe_version != universe.version:
+        raise PortfolioOutputError("rebalance used a different universe version")
+    if result.total_paisa <= 0:
+        raise PortfolioOutputError("rebalance total must be positive")
+
+    sector_of = {equity.ticker: equity.sector for equity in universe.equities}
+    lines: list[AllocationLine] = []
+    for ticker, bp in result.weights_bp.items():
+        if ticker == CASH_TICKER:
+            lines.append(
+                AllocationLine(
+                    ticker=CASH_TICKER,
+                    sector=None,
+                    weight_pct=_bp_to_pct(bp),
+                    amount_pkr=_paisa_to_pkr(result.amounts_paisa[ticker]),
+                    rationale=(
+                        f"CASH is {_pct_text(bp)} of the portfolio after the deterministic "
+                        "rebalance and board-lot rounding."
+                    ),
+                )
+            )
+        else:
+            sector = sector_of.get(ticker)
+            if sector is None:
+                raise PortfolioOutputError(f"unknown allocation ticker {ticker}")
+            action = result.actions.get(ticker, "hold")
+            lines.append(
+                AllocationLine(
+                    ticker=ticker,
+                    sector=sector,
+                    weight_pct=_bp_to_pct(bp),
+                    amount_pkr=_paisa_to_pkr(result.amounts_paisa[ticker]),
+                    rationale=(
+                        f"{ticker} is {_pct_text(bp)} after the deterministic rebalance; "
+                        f"the recommended action is {action}."
+                    ),
+                )
+            )
+
+    audit = _audit_trail(
+        allocation,
+        _classify_notes(allocation, universe),
+        debate,
+        now,
+    )
+    next_sequence = len(audit) + 1
+    price_citations = list(
+        dict.fromkeys(
+            [citation.source_id for citation in context.source_citations]
+            + [holding.price_source_citation_id for holding in context.existing_holdings]
+        )
+    )
+    target_prices_paisa = target_prices_paisa or {}
+    if target_prices_paisa:
+        listed_prices = "; ".join(
+            f"{ticker} PKR {_paisa_to_pkr(price)}"
+            for ticker, price in sorted(target_prices_paisa.items())
+        )
+        audit.append(
+            AuditTrailEntry(
+                sequence=next_sequence,
+                timestamp=now,
+                actor="quant",
+                step="target_prices",
+                explanation=(
+                    "Prices used for target tickers not already held: "
+                    f"{listed_prices}."
+                ),
+                source_citation_ids=price_citations,
+            )
+        )
+        next_sequence += 1
+    solver_notes = [*result.notes, *(conflict.explanation for conflict in result.conflicts)]
+    if not solver_notes:
+        solver_notes.append("No rebalance constraints required additional resolution.")
+    action_notes = [*allocation.audit_notes, *solver_notes]
+    for note in solver_notes:
+        audit.append(
+            AuditTrailEntry(
+                sequence=next_sequence,
+                timestamp=now,
+                actor="quant",
+                step="rebalance",
+                explanation=note,
+                source_citation_ids=price_citations,
+            )
+        )
+        next_sequence += 1
+    audit.append(
+        AuditTrailEntry(
+            sequence=len(audit) + 1,
+            timestamp=now,
+            actor="quant",
+            step="versions",
+            explanation=(
+                f"Rebalance used quant parameters {allocation.params_version} and "
+                f"universe {result.universe_version}; solver used="
+                f"{str(result.solver_used).lower()}."
+            ),
+        )
+    )
+    holding_actions = [
+        HoldingAction(
+            ticker=ticker,
+            action=action,
+            current_quantity=Decimal(result.current_quantities[ticker]),
+            recommended_quantity=Decimal(result.final_quantities[ticker]),
+            rationale=_holding_action_rationale(ticker, action, action_notes),
+        )
+        for ticker, action in result.actions.items()
+    ]
+    triggered = bool(allocation.tie_breaks)
+    citations_by_id = {c.source_id: c for c in debate.source_citations}
+    citations_by_id.update({c.source_id: c for c in context.source_citations})
+    return PortfolioConstructorOutput(
+        status="success",
+        as_of_date=context.as_of_date,
+        portfolio_mode="rebalance",
+        total_portfolio_value_pkr=_paisa_to_pkr(result.total_paisa),
+        allocations=lines,
+        holding_actions=holding_actions,
+        constraints_applied=constraints,
+        metrics=None,
+        debate_summary=debate.debate_summary,
+        winning_agent=_winning_agent(allocation.tie_breaks),
+        tie_breaker_triggered=triggered,
+        tie_breaker_reason=(
+            " ".join(tb.explanation for tb in allocation.tie_breaks) if triggered else None
+        ),
+        unresolved_sectors_resolved=[tb.topic for tb in allocation.tie_breaks],
+        confidence_score=debate.confidence_score,
+        source_citations=list(citations_by_id.values()),
+        audit_trail=audit,
+        warnings=[METRICS_WARNING, *debate.warnings],
+    )
+
+
+def _holding_action_rationale(ticker: str, action: str, notes: list[str]) -> str:
+    related = [note for note in notes if ticker in note]
+    explanation = " ".join(related)
+    if action == "buy":
+        base = f"Increase {ticker} toward its deterministic target allocation."
+    elif action == "hold":
+        base = f"Keep the current {ticker} quantity at its deterministic target."
+    elif action == "reduce":
+        base = f"Reduce {ticker} toward its deterministic target allocation."
+    else:
+        base = f"Sell the {ticker} holding under the deterministic rebalance rules."
+    return f"{base} {explanation}" if explanation else base
 
 
 # ------------------------------------------------------------------ notes

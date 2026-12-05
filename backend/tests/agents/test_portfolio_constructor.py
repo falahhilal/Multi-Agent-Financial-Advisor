@@ -559,17 +559,18 @@ def test_same_fake_model_same_output() -> None:
     assert first.model_dump_json() == second.model_dump_json()
 
 
-def test_rebalance_mode_raises_without_calling_model() -> None:
+def test_rebalance_mode_builds_actions_without_calling_model() -> None:
     context = PortfolioBuildContext(
         as_of_date=AS_OF,
         portfolio_mode="rebalance",
-        investable_capital_pkr=Decimal(0),
+        investable_capital_pkr=Decimal("1000000"),
         existing_holdings=[
             PricedExistingHolding(
                 ticker=UNIVERSE.tickers()[0],
-                quantity=Decimal(100),
-                current_price_pkr=Decimal(50),
+                quantity=Decimal(5000),
+                current_price_pkr=Decimal(20),
                 price_source_citation_id="P1",
+                must_keep=True,
             )
         ],
         source_citations=[
@@ -581,9 +582,21 @@ def test_rebalance_mode_raises_without_calling_model() -> None:
         ],
     )
     model = FakeModel(clean)
-    with pytest.raises(pc.PortfolioConstructorError, match="'new' only"):
-        _constructor(model).run(_input(), context)
+    called: list[tuple[str, date]] = []
+
+    def lookup(ticker: str, as_of: date) -> Decimal:
+        called.append((ticker, as_of))
+        return Decimal("20")
+
+    out = _constructor(model, price_lookup=lookup).run(_input(), context)
     assert model.calls == 0
+    assert out.portfolio_mode == "rebalance"
+    assert out.total_portfolio_value_pkr == Decimal("1100000")
+    action = next(a for a in out.holding_actions if a.ticker == UNIVERSE.tickers()[0])
+    assert action.current_quantity == Decimal(5000)
+    assert action.recommended_quantity >= action.current_quantity
+    assert "must_keep" in " ".join(e.explanation for e in out.audit_trail)
+    assert called
 
 
 def test_tie_break_case() -> None:

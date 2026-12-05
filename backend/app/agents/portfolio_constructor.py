@@ -28,7 +28,7 @@ import os
 import re
 from collections import Counter
 from collections.abc import Callable, Iterable
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -38,7 +38,11 @@ from pydantic import ValidationError, model_validator
 from app.agents.debate import StructuredChatModel
 from app.quant.allocation import AllocationResult, allocate_new_portfolio
 from app.quant.params import AllocationParams, load_allocation_params
-from app.quant.portfolio_output import build_new_portfolio_output
+from app.quant.constraint_solver import Holding, rebalance
+from app.quant.portfolio_output import (
+    build_new_portfolio_output,
+    build_rebalance_portfolio_output,
+)
 from app.quant.universe import Universe, load_universe
 from app.schemas.common import ContractModel
 from app.schemas.portfolio import (
@@ -144,17 +148,22 @@ class PortfolioConstructor:
         model_id: str = "unspecified",
         universe: Universe | None = None,
         params: AllocationParams | None = None,
+        price_lookup: Callable[[str, date], Decimal] | None = None,
     ) -> None:
         self._model = model.with_structured_output(ConstructorProse)
         self._now = now
         self._model_id = model_id
         self._universe = universe if universe is not None else load_universe()
         self._params = params if params is not None else load_allocation_params()
+        self._price_lookup = price_lookup
         self._template = PROMPT_FILE.read_text(encoding="utf-8")
 
     @classmethod
     def from_groq_env(
-        cls, now: Callable[[], datetime] | None = None
+        cls,
+        now: Callable[[], datetime] | None = None,
+        *,
+        price_lookup: Callable[[str, date], Decimal] | None = None,
     ) -> PortfolioConstructor:
         """Groq through its OpenAI-compatible API, as the Debate Agent does.
 
@@ -184,6 +193,7 @@ class PortfolioConstructor:
             ),
             now if now is not None else _utc_now,
             model_id=f"groq:{model_name}",
+            price_lookup=price_lookup,
         )
 
     # ------------------------------------------------------------------ run
@@ -193,11 +203,6 @@ class PortfolioConstructor:
         constructor_input: PortfolioConstructorInput,
         context: PortfolioBuildContext,
     ) -> PortfolioConstructorOutput:
-        if context.portfolio_mode != "new":
-            raise PortfolioConstructorError(
-                f"the Portfolio Constructor handles portfolio_mode 'new' only, "
-                f"got {context.portfolio_mode!r}"
-            )
         constraints = constructor_input.risk_constraints
         debate = constructor_input.debate_output
 
@@ -211,6 +216,52 @@ class PortfolioConstructor:
             self._params,
             within_sector_weights=None,
         )
+        if context.portfolio_mode == "rebalance":
+            holdings = [
+                Holding(
+                    ticker=holding.ticker,
+                    quantity=_whole_quantity(holding.ticker, holding.quantity),
+                    price_paisa=_to_paisa(holding.ticker, holding.current_price_pkr),
+                    must_keep=holding.must_keep,
+                )
+                for holding in context.existing_holdings
+            ]
+            held_tickers = {holding.ticker for holding in holdings}
+            prices_paisa: dict[str, int] = {}
+            for ticker, bp in result.weights_bp.items():
+                if ticker == "CASH" or ticker in held_tickers or bp == 0:
+                    continue
+                if self._price_lookup is None:
+                    raise PortfolioConstructorError(
+                        f"No current-price lookup configured for target ticker {ticker}"
+                    )
+                try:
+                    price = self._price_lookup(ticker, context.as_of_date)
+                except Exception as exc:
+                    raise PortfolioConstructorError(
+                        f"Could not look up current price for {ticker}: {exc}"
+                    ) from exc
+                prices_paisa[ticker] = _to_paisa(ticker, price)
+            target_prices_paisa = dict(prices_paisa)
+            solved = rebalance(
+                constraints,
+                result.weights_bp,
+                holdings,
+                _to_paisa("investable capital", context.investable_capital_pkr),
+                self._universe,
+                context.as_of_date,
+                prices_paisa,
+            )
+            return build_rebalance_portfolio_output(
+                result,
+                solved,
+                constraints,
+                debate,
+                context,
+                self._universe,
+                self._now(),
+                target_prices_paisa=target_prices_paisa,
+            )
         base = build_new_portfolio_output(
             result, constraints, debate, context, self._universe, self._now()
         )
@@ -307,6 +358,19 @@ class PortfolioConstructor:
         )
         data["warnings"] = [*base.warnings, *warnings]
         return PortfolioConstructorOutput.model_validate(data)
+
+
+def _to_paisa(name: str, amount_pkr: Decimal) -> int:
+    paisa = amount_pkr * 100
+    if paisa != paisa.to_integral_value():
+        raise PortfolioConstructorError(f"{name} price has fractions of a paisa")
+    return int(paisa)
+
+
+def _whole_quantity(ticker: str, quantity: Decimal) -> int:
+    if quantity != quantity.to_integral_value():
+        raise PortfolioConstructorError(f"{ticker} quantity must be a whole share")
+    return int(quantity)
 
 
 # ------------------------------------------------------------------ payload
