@@ -32,7 +32,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from pydantic import ValidationError
+from pydantic import ValidationError, model_validator
 
 from app.agents.debate import StructuredChatModel
 from app.quant.allocation import AllocationResult, allocate_new_portfolio
@@ -92,11 +92,38 @@ _TENS = {
 }
 
 
+class TickerRationale(ContractModel):
+    ticker: str
+    rationale: str
+
+
 class ConstructorProse(ContractModel):
-    """The model's whole answer: text only, no numbers of its own."""
+    """The model's whole answer: text only, no numbers of its own.
+
+    ``rationales`` is a list, not a dict: Groq's strict structured output
+    requires ``additionalProperties: false`` on every object, so a dict is
+    rejected and every call failed. A dict-shaped answer is still accepted
+    and converted, so callers and fakes that send a dict keep working.
+    """
 
     debate_summary: str
-    rationales: dict[str, str]
+    rationales: list[TickerRationale]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _accept_dict(cls, data: Any) -> Any:
+        if isinstance(data, dict) and isinstance(data.get("rationales"), dict):
+            data = {
+                **data,
+                "rationales": [
+                    {"ticker": t, "rationale": r}
+                    for t, r in data["rationales"].items()
+                ],
+            }
+        return data
+
+    def by_ticker(self) -> dict[str, str]:
+        return {r.ticker: r.rationale for r in self.rationales}
 
 
 class PortfolioConstructorError(ValueError):
@@ -225,9 +252,10 @@ class PortfolioConstructor:
             else:
                 warnings.append(_fallback(SUMMARY_FIELD, reason))
 
-            if set(prose.rationales) != portfolio:
-                missing = sorted(portfolio - set(prose.rationales))
-                extra = sorted(set(prose.rationales) - portfolio)
+            given = prose.by_ticker()
+            if len(given) != len(prose.rationales) or set(given) != portfolio:
+                missing = sorted(portfolio - set(given))
+                extra = sorted(set(given) - portfolio)
                 warnings.append(
                     _fallback(
                         RATIONALES_FIELD,
@@ -238,10 +266,10 @@ class PortfolioConstructor:
             else:
                 for ticker in rationales:  # portfolio line order
                     reason = check_text(
-                        prose.rationales[ticker], allowed, banned, known
+                        given[ticker], allowed, banned, known
                     )
                     if reason is None:
-                        rationales[ticker] = prose.rationales[ticker]
+                        rationales[ticker] = given[ticker]
                         accepted += 1
                     else:
                         warnings.append(
