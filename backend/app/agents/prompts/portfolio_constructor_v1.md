@@ -19,8 +19,8 @@ You receive:
 Write:
 - `debate_summary`: a short summary of how the market views were settled,
   in one to three sentences.
-- `rationales`: one entry for every ticker in `lines`, CASH included, keyed
-  by exactly that ticker. Each entry explains that holding in one or two
+- `rationales`: a list with one item for every ticker in `lines`, CASH
+  included; each item gives `ticker` (exactly that ticker) and `rationale`. Each entry explains that holding in one or two
   sentences.
 
 Rules:

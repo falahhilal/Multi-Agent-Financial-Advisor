@@ -321,6 +321,7 @@ class MacroAgent:
                 base_url="https://api.groq.com/openai/v1",
                 temperature=0,
                 max_retries=8,
+                reasoning_effort="low",
             ),
             now or _utc_now,
             model_id=f"groq:{model_name}",
