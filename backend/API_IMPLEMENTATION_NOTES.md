@@ -14,27 +14,32 @@
 - `POST /api/v1/runs`
 - FastAPI-generated `/docs` and `/openapi.json`
 
-`POST /api/v1/runs` accepts `as_of_date` and the existing
-`InvestorQuestionnaire` schema. A completed pipeline run returns the existing
-`RunResult` schema, including partial outputs and failed/skipped step records.
+`POST /api/v1/runs` accepts `as_of_date` and the API transport
+`QuestionnaireRequest` schema. This is deliberately separate from the
+internal `InvestorQuestionnaire` model to preserve the profile-isolation
+boundary. A completed pipeline run returns the existing `RunResult` schema,
+including partial outputs and failed/skipped step records.
 
 ## Important integration boundary
 
-The repository currently has no application composition root or market-data
-input builders that assemble `MacroAgentInput` and `SectorAgentInput` from the
-stored datasets. The existing `run_pipeline()` requires a fully configured
-`Pipeline` (investor steps, market steps and constructor). This patch therefore
-uses an injected `PipelineFactory(date, InvestorQuestionnaire) -> Pipeline`.
+The repository currently has no registered application composition root or
+market-data input builders that assemble `MacroAgentInput` and
+`SectorAgentInput` from the stored datasets. The existing `run_pipeline()`
+requires a fully configured `Pipeline` (investor steps, market steps and
+constructor). This patch therefore uses an injected
+`PipelineFactory(date, QuestionnaireRequest) -> Pipeline`.
 
 The default app intentionally has no factory registered: health reports
 `degraded`, and new-portfolio requests return a structured 503. This avoids
 pretending the agents are wired or returning demo data from a live endpoint.
 The next implementation task is the real composition factory and its macro /
-sector data adapters.
+sector data adapters. The `seal_request()` helper provides the transport-to-
+internal investor-model conversion boundary, but is not yet called by a
+production composition factory.
 
-Rebalance requests return a structured 501 for now. The schema accepts both
-modes and the UI can preserve the selection, but the current Constructor,
-pipeline and portfolio output builder still implement `new` mode only.
+Rebalance requests return a structured 501 until the full pipeline and API
+path is wired and verified. Component-level rebalance support in the
+Portfolio Constructor does not by itself make the end-to-end API path ready.
 
 ## Run locally
 
