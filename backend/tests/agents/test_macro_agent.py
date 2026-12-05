@@ -8,6 +8,8 @@ from collections.abc import Sequence
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
+import sys
+from types import ModuleType
 from typing import Any
 
 import pytest
@@ -117,6 +119,26 @@ def agent(response: object, mode: str = "block",
     model = FakeModel(response)
     return MacroAgent(model, lambda: NOW, model_id="fake:macro", enforcement_mode=mode,  # type: ignore[arg-type]
                       registry=registry), model
+
+
+def test_from_groq_env_passes_low_reasoning_effort(monkeypatch: pytest.MonkeyPatch) -> None:
+    captured: dict[str, Any] = {}
+
+    class StubChatOpenAI(FakeModel):
+        def __init__(self, **kwargs: Any) -> None:
+            super().__init__(draft())
+            captured.update(kwargs)
+
+    langchain_openai = ModuleType("langchain_openai")
+    langchain_openai.ChatOpenAI = StubChatOpenAI  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "langchain_openai", langchain_openai)
+    monkeypatch.setenv("GROQ_API_KEY", "test-key")
+    monkeypatch.setenv("GROQ_MODEL", "test-model")
+
+    result = MacroAgent.from_groq_env(now=lambda: NOW)
+
+    assert isinstance(result, MacroAgent)
+    assert captured["reasoning_effort"] == "low"
 
 
 PARTLY_AND_FULLY_BLOCKED = [

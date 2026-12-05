@@ -26,6 +26,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from collections import Counter
 from collections.abc import Callable, Iterable
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -256,11 +257,19 @@ class PortfolioConstructor:
             if len(given) != len(prose.rationales) or set(given) != portfolio:
                 missing = sorted(portfolio - set(given))
                 extra = sorted(set(given) - portfolio)
+                duplicates = sorted(
+                    ticker
+                    for ticker, count in Counter(
+                        rationale.ticker for rationale in prose.rationales
+                    ).items()
+                    if count > 1
+                )
                 warnings.append(
                     _fallback(
                         RATIONALES_FIELD,
                         f"ticker set differs from the portfolio "
-                        f"(missing {missing}, extra {extra})",
+                        f"(missing {missing}, extra {extra}, "
+                        f"duplicates {duplicates})",
                     )
                 )
             else:
