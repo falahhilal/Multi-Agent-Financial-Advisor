@@ -213,7 +213,7 @@ def test_pipeline_uses_real_agent_run_callables_and_prompt_versions(
     pipeline = captured["pipeline"]
     assert pipeline.market.macro == macro.run
     assert pipeline.constructor.run == constructor.run
-    assert pipeline.component_versions["macro"] == "macro_v1"
+    assert pipeline.component_versions["macro"] == "macro_v2"
     assert pipeline.component_versions["portfolio_constructor"] == (
         "portfolio_constructor_v1"
     )

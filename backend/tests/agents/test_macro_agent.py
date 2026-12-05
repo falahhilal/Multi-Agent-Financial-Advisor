@@ -144,7 +144,7 @@ def test_clean_output_is_accepted_and_valid() -> None:
     assert a.last_enforcement.report.mode == "block"
     assert a.last_enforcement.report.model_version == "fake:macro"
     assert model.schemas == [MacroDraft]
-    assert PROMPT_VERSION == "macro_v1" and PROMPT_FILE.name == "macro_v1.md"
+    assert PROMPT_VERSION == "macro_v2" and PROMPT_FILE.name == "macro_v2.md"
 
 
 def test_exactly_one_model_call_even_when_everything_is_blocked() -> None:
@@ -544,6 +544,8 @@ def test_prompt_states_indicator_citation_rule() -> None:
     prompt = PROMPT_FILE.read_text(encoding="utf-8")
     assert "Figures from\n   `indicators` may be quoted exactly as supplied" in prompt
     assert "must also list that indicator's\n   `source_citation_id`" in prompt
+    assert "copy it exactly as it appears in that evidence" in prompt
+    assert "Do not write numerals as part of a name or label" in prompt
     assert "investor" in prompt.lower()  # only the existing "never about any investor" rule
 
 

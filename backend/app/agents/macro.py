@@ -58,8 +58,8 @@ from app.schemas.market_view import SectorName
 if TYPE_CHECKING:
     from app.rag.retrievers import RetrievalResult
 
-PROMPT_FILE = Path(__file__).parent / "prompts" / "macro_v1.md"
-PROMPT_VERSION = "macro_v1"
+PROMPT_FILE = Path(__file__).parent / "prompts" / "macro_v2.md"
+PROMPT_VERSION = "macro_v2"
 
 SECTORS: tuple[SectorName, ...] = (
     "Commercial Banks",
