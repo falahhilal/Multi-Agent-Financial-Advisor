@@ -1,7 +1,6 @@
 import json
 from datetime import date, datetime, timezone
 from decimal import Decimal
-
 import pytest
 
 from app.agents.sector import (
@@ -9,6 +8,9 @@ from app.agents.sector import (
     SectorAgentError,
     SectorAnalysisAgent,
     SectorAnalysisDraft,
+    DraftMarketView,
+    DraftSectorView,
+    DraftOverallStockView,
 )
 from app.schemas.market_view import (
     MarketView,
@@ -118,23 +120,22 @@ def make_draft(
         )
 
         sector_views.append(
-            SectorMarketView(
+            DraftSectorView(
                 sector=sector,
                 stance="neutral",
-                confidence_score=Decimal("0.70"),
+                confidence_score=0.70,
                 source_citation_ids=[source_id],
             )
         )
 
     return SectorAnalysisDraft(
-        market_view=MarketView(
+        market_view=DraftMarketView(
             sector_views=sector_views,
-            overall_stock_view=OverallStockView(
+            overall_stock_view=DraftOverallStockView(
                 view="hold",
-                confidence_score=Decimal("0.70"),
+                confidence_score=0.70,
                 source_citation_ids=[
-                    f"src-{index + 1}"
-                    for index in range(6)
+                    f"src-{index + 1}" for index in range(6)
                 ],
             ),
         ),
@@ -176,6 +177,31 @@ def test_sector_agent_returns_valid_output():
     assert result.sentiment_summary.startswith("Synthetic")
     assert len(result.source_citations) == 6
 
+def test_sector_agent_allows_overall_view_to_use_supplied_news_citation():
+    draft = make_draft()
+
+    draft.market_view.overall_stock_view.source_citation_ids.append(
+        "src-news"
+    )
+
+    agent = SectorAnalysisAgent(FakeModel(draft))
+
+    result = agent.run(make_input())
+
+    assert result.status == "success"
+
+    overall_ids = set(
+        result.market_view.overall_stock_view.source_citation_ids
+    )
+
+    assert "src-news" in overall_ids
+
+    output_source_ids = {
+        citation.source_id
+        for citation in result.source_citations
+    }
+
+    assert "src-news" in output_source_ids
 
 def test_sector_agent_does_not_receive_investor_profile():
     model = FakeModel(make_draft())

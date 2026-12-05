@@ -5,7 +5,7 @@ questionnaire (Rule 1; see tests/isolation).
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 
 from app.agents import risk_profiler
 from app.orchestration.state import InvestorSteps
@@ -17,13 +17,25 @@ def seal(
     risk_input: RiskProfilerInput,
     build_context: Callable[[InvestorQuestionnaire], PortfolioBuildContext],
 ) -> InvestorSteps:
-    """Bind one investor's answers to the profiler and to quant's context.
+    """Bind validated investor answers to the profiler and quant context."""
+    questionnaire = risk_input.questionnaire
 
-    ``build_context`` turns the answers into ``PortfolioBuildContext``
-    (capital, priced holdings); it belongs to quant and is never an LLM.
-    """
-    q = risk_input.questionnaire
     return InvestorSteps(
         profile=lambda: risk_profiler.run(risk_input),
-        build_context=lambda: build_context(q),
+        build_context=lambda: build_context(questionnaire),
     )
+
+
+def seal_request(
+    questionnaire_data: Mapping[str, object],
+    build_context: Callable[[InvestorQuestionnaire], PortfolioBuildContext],
+) -> InvestorSteps:
+    """Validate transport-independent onboarding data and seal investor steps.
+
+    This is the conversion boundary between an external request and the
+    internal Risk Profiler contract.
+    """
+    questionnaire = InvestorQuestionnaire.model_validate(questionnaire_data)
+    risk_input = RiskProfilerInput(questionnaire=questionnaire)
+
+    return seal(risk_input, build_context)

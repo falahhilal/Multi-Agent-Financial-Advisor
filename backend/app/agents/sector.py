@@ -200,10 +200,12 @@ class SectorAnalysisAgent:
             market_view.overall_stock_view.source_citation_ids
         )
 
-        if not overall_ids.issubset(referenced_ids):
-            invalid_ids = overall_ids - referenced_ids
+        allowed_overall_ids = set().union(*allowed_by_sector.values())
+
+        if not overall_ids.issubset(allowed_overall_ids):
+            invalid_ids = overall_ids - allowed_overall_ids
             raise SectorAgentError(
-                "Overall market view used citations not referenced by "
+                "Overall market view used citations not supplied in "
                 f"the sector evidence: {sorted(invalid_ids)}"
             )
 
