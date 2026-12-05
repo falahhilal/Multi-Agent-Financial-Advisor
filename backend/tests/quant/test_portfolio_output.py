@@ -14,11 +14,13 @@ from pydantic import ValidationError
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # backend/
 
 from app.quant.allocation import AllocationResult, allocate_new_portfolio  # noqa: E402
+from app.quant.constraint_solver import Holding, rebalance  # noqa: E402
 from app.quant.params import load_allocation_params  # noqa: E402
 from app.quant.portfolio_output import (  # noqa: E402
     METRICS_WARNING,
     PortfolioOutputError,
     build_new_portfolio_output,
+    build_rebalance_portfolio_output,
 )
 from app.quant.universe import CashEntry, Equity, Universe, load_universe  # noqa: E402
 from app.schemas.common import SourceCitation  # noqa: E402
@@ -378,17 +380,18 @@ def test_within_sector_split_and_stock_cap_steps() -> None:
 # ---------------------------------------------------------------- rejections
 
 
-def test_rebalance_mode_rejected() -> None:
+def test_rebalance_output_keeps_solver_conflicts_notes_and_actions() -> None:
     context = PortfolioBuildContext(
         as_of_date=AS_OF,
         portfolio_mode="rebalance",
-        investable_capital_pkr=Decimal("0"),
+        investable_capital_pkr=Decimal("10000"),
         existing_holdings=[
             PricedExistingHolding(
-                ticker=UNIVERSE.tickers()[0],
-                quantity=Decimal("100"),
+                ticker="LUCK",
+                quantity=Decimal("1000"),
                 current_price_pkr=Decimal("50"),
                 price_source_citation_id="P1",
+                must_keep=True,
             )
         ],
         source_citations=[
@@ -399,8 +402,81 @@ def test_rebalance_mode_rejected() -> None:
             )
         ],
     )
-    with pytest.raises(PortfolioOutputError, match="'new' only"):
-        _build(_allocate(), context=context)
+    target = _allocate()
+    solver = rebalance(
+        _constraints(),
+        target.weights_bp,
+        [Holding("LUCK", 1000, 5000, must_keep=True)],
+        1_000_000,
+        UNIVERSE,
+        AS_OF,
+        {ticker: 5000 for ticker in UNIVERSE.tickers() if ticker != "LUCK"},
+    )
+    out = build_rebalance_portfolio_output(
+        target,
+        solver,
+        _constraints(),
+        _debate(),
+        context,
+        UNIVERSE,
+        NOW,
+        target_prices_paisa={"UBL": 5000},
+    )
+    assert out.portfolio_mode == "rebalance"
+    assert out.holding_actions
+    assert any("must_keep" in entry.explanation for entry in out.audit_trail)
+    assert any("max_single_stock_pct" in entry.explanation for entry in out.audit_trail)
+    assert any("P1" in entry.source_citation_ids for entry in out.audit_trail)
+    target_price_entry = next(e for e in out.audit_trail if e.step == "target_prices")
+    assert "UBL PKR 50.00" in target_price_entry.explanation
+
+
+def test_rebalance_audit_carries_allocation_notes_tie_break_and_warnings() -> None:
+    debate = _debate(
+        unresolved=(
+            ("Cement", "underweight", "0.6", "overweight", "0.9"),
+        )
+    ).model_copy(update={"warnings": ["synthetic debate warning"]})
+    constraints = _constraints()
+    target = _allocate(constraints, debate)
+    context = PortfolioBuildContext(
+        as_of_date=AS_OF,
+        portfolio_mode="rebalance",
+        investable_capital_pkr=Decimal("10000"),
+        existing_holdings=[
+            PricedExistingHolding(
+                ticker="HBL",
+                quantity=Decimal("10"),
+                current_price_pkr=Decimal("50"),
+                price_source_citation_id="P1",
+            )
+        ],
+        source_citations=[*CITATIONS, SourceCitation(
+            source_id="P1",
+            source_name="synthetic price",
+            retrieved_at=NOW,
+        )],
+    )
+    solver = rebalance(
+        constraints,
+        target.weights_bp,
+        [Holding("HBL", 10, 5000)],
+        1_000_000,
+        UNIVERSE,
+        AS_OF,
+        {ticker: 5000 for ticker in UNIVERSE.tickers() if ticker != "HBL"},
+    )
+    out = build_rebalance_portfolio_output(
+        target, solver, constraints, debate, context, UNIVERSE, NOW,
+        target_prices_paisa={ticker: 5000 for ticker in UNIVERSE.tickers() if ticker != "HBL"},
+    )
+
+    audit_text = [entry.explanation for entry in out.audit_trail]
+    assert all(note in audit_text for note in target.audit_notes)
+    tie = next(entry for entry in out.audit_trail if entry.step == "tie_break")
+    assert tie.source_citation_ids == ["M1"]
+    assert METRICS_WARNING in out.warnings
+    assert "synthetic debate warning" in out.warnings
 
 
 def test_ticker_not_in_universe_rejected() -> None:
