@@ -7,6 +7,16 @@ export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T
     ...init,
     headers: { 'Content-Type': 'application/json', ...init?.headers }
   });
-  if (!response.ok) throw new Error(`Backend request failed (${response.status}).`);
+  if (!response.ok) {
+    let message = `Backend request failed (${response.status}).`;
+    try {
+      const body = await response.json() as { detail?: string | { message?: string } };
+      if (typeof body.detail === 'string') message = body.detail;
+      else if (body.detail?.message) message = body.detail.message;
+    } catch {
+      // Keep the HTTP status message when the backend did not return JSON.
+    }
+    throw new Error(message);
+  }
   return response.json() as Promise<T>;
 }
