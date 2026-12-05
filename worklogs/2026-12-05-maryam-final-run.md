@@ -87,6 +87,11 @@ All by Maryam:
   - Portfolio: 18 stocks, 44.88% in shares, 55.12% cash, PKR 1,000,000.
   - Constructor explanation: 19 of 20 fields kept the model's text, so the
     PR #31 fix works on Groq.
+- **Run backed up to HF**: the `RunResult` JSON and log are in the HF
+  dataset as `pipeline_runs/run-20261205-8da846d3.json` and `.log`
+  (commit `a99adae3`). `pipeline_runs/` is a new top-level folder for saved
+  end-to-end runs, separate from `news/`; the files were first uploaded
+  under `news/pipeline_runs/` and moved there.
 - `docs/maryam-components.md` updated with the fourth run and findings 3
   and 4.
 - **News workflow fixed**: the hourly RSS runs on Falah's repo failed at
@@ -101,6 +106,7 @@ All by Maryam:
 | Dataset | Rows | Notes |
 |---|---|---|
 | `news_rss_articles` | 9 new | manual run after the token fix |
+| `pipeline_runs/` (new folder) | 2 files | run 8da846d3 JSON and log |
 
 ## Problems found
 
