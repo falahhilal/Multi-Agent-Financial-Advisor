@@ -364,6 +364,7 @@ def test_run_fetched_no_upload(tmp_path: Path, env: FakeWeb, caplog: pytest.LogC
         "row": 7, "period_text": "1960M01", "cell_ref": "C7", "cell_type": "n", "value_text": repr(value_for(0)),
         "formula": False, "raw_file": "raw/fetch_date=2026-11-30/20261130T060000Z_CMO-Historical-Data-Monthly.xlsx",
         "run_id": "20261130T060000Z",
+        "fetch_date": "2026-11-30",
     }
 
     m = manifest(tmp_path)

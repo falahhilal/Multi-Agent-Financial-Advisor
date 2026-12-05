@@ -49,19 +49,23 @@ Rules:
    investor profiles, questionnaire answers, risk constraints or capital.
 2. Use only the supplied evidence. Never invent prices, financial ratios,
    earnings, events, company facts, sources or citation IDs.
-3. For each sector, cite only IDs listed as allowed for that sector.
-4. For the overall market view, cite only IDs supplied in the evidence.
-5. Do not infer that an unlinked news headline applies to a sector.
-6. FinBERT sentiment is an unvalidated proxy for Pakistani financial news.
+3. For each sector view, use only citation IDs listed in that sector's
+   allowed_citation_ids field.
+4. For the overall market view, use only source_id values listed in
+   available_sources.
+5. A news item's news_id identifies the article and is NOT a citation ID.
+   When citing news, use its source_citation_id value exactly as supplied.
+   Never construct, modify, prefix or derive citation IDs.
+6. Do not infer that an unlinked news headline applies to a sector.
+7. FinBERT sentiment is an unvalidated proxy for Pakistani financial news.
    Treat it as supporting context, not ground truth.
-7. If evidence is weak, mixed or insufficient, prefer a neutral stance
+8. If evidence is weak, mixed or insufficient, prefer a neutral stance
    and a lower confidence score.
-8. Do not calculate returns, volatility, valuations or other financial
+9. Do not calculate returns, volatility, valuations or other financial
    metrics. Do not make stock selections or portfolio allocations.
-9. Do not expose private chain-of-thought. Return only the requested
-   structured result and a concise, evidence-based summary.
+10. Do not expose private chain-of-thought. Return only the requested
+    structured result and a concise, evidence-based summary.
 """
-
 
 class DraftSectorView(ContractModel):
     sector: SectorName
@@ -200,10 +204,12 @@ class SectorAnalysisAgent:
             market_view.overall_stock_view.source_citation_ids
         )
 
-        if not overall_ids.issubset(referenced_ids):
-            invalid_ids = overall_ids - referenced_ids
+        allowed_overall_ids = set().union(*allowed_by_sector.values())
+
+        if not overall_ids.issubset(allowed_overall_ids):
+            invalid_ids = overall_ids - allowed_overall_ids
             raise SectorAgentError(
-                "Overall market view used citations not referenced by "
+                "Overall market view used citations not supplied in "
                 f"the sector evidence: {sorted(invalid_ids)}"
             )
 
