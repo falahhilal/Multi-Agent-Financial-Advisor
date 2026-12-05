@@ -42,3 +42,45 @@ All by Maryam:
 
 - A second annotator (Falah or Mahrukh) on the same 60 would give an
   inter-annotator agreement figure.
+
+---
+
+# Later on 2026-12-04 — Reviews, fork workflows, demo with the real Portfolio Constructor
+
+**Who:** Maryam Asif
+
+## Work done
+
+All by Maryam:
+
+- **Reviewed Mahrukh's `feat/quant-core` and `feat/constructor-rag`** (not
+  merged yet): all tests pass (with `hypothesis` and `chromadb` installed);
+  her tie-break reads the Debate's `unresolved` list correctly in all cases
+  (nothing, a sector, or only overall unresolved); her Portfolio
+  Constructor and Macro Agent match the pipeline's slots.
+- **Fork workflows:** the news workflows on Maryam's fork started on a
+  schedule and failed ("HF_TOKEN is not set"); the real archive runs on
+  Falah's repo and was healthy (all 8 feeds, 0 failures). Both fork
+  workflows disabled.
+- **Demo uses the real Portfolio Constructor** (branch
+  `maryam/demo-real-constructor`, on top of Mahrukh's
+  `feat/constructor-rag`). Run for 2024-06-03 succeeded through all five
+  steps: 18 stocks, 59.94% in shares (limit 60%), 40.06% cash, PKR
+  1,000,000. Macro is still a labelled placeholder.
+
+## Problems found
+
+- **The Portfolio Constructor's model call always fails on Groq**:
+  `ConstructorProse.rationales` is a dict, and Groq's structured output
+  requires `additionalProperties: false` on every object. Its fallback keeps
+  the deterministic text, so runs succeed but the model-written explanation
+  never runs (matters for RQ2). Fix belongs in Mahrukh's code: a list of
+  `{ticker, rationale}` items.
+- The placeholder Macro side conceded in round 3 this time (all 5 debated
+  propositions resolved toward Sector), unlike the 2024-06-03 run on
+  2026-11-30: more evidence that runs are not repeatable.
+
+## Still open
+
+- Mahrukh to merge her branches, fix `rationales`, and share how to build the
+  Macro Agent's input; then the final run with all five agents.
