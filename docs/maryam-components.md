@@ -216,15 +216,68 @@ the live run showed two Groq problems, which Maryam fixed (PR #31):
    and named duplicate tickers in the fallback text (PR #32).
 
 With both fixes, the run with all five real agents succeeded. Its output
-was not saved, so this document reports no figures from it; it must be
-repeated with `--out` before any number from it is used.
+was not saved, so no figures from it are reported; the fourth run below
+repeats it with the output saved.
+
+### Fourth run (2026-12-05): all five real agents, output saved
+
+Run `8da846d3ad124cd9959442331b9778ae`, git `5e2aeb2`, universe `psx_v1`,
+`--per-sector 3`; prompts `macro_v2`, `debate_side_v1`,
+`portfolio_constructor_v1`; embeddings all-MiniLM-L6-v2 (`macro_sbp`
+index: 688 chunks, 199 retrievable). All five steps succeeded in 4 min 40 s
+(Debate 3 min 21 s, because of Groq's free-tier limit). The `RunResult`
+JSON is kept outside git (data rule).
+
+- **Risk Profiler**: moderate; at most 60% in shares, at least 40% cash.
+- **Sector Agent** (8 news articles): Cement overweight; Oil & Gas and
+  Fertilizer underweight; Banks, Technology and Textile neutral; overall
+  hold.
+- **Macro Agent** (12 indicators, 9 citations): hawkish, confidence 0.68;
+  Banks, Oil & Gas and Fertilizer overweight; Textile underweight; Cement
+  and Technology neutral; overall hold. The claim checker (block mode)
+  removed 2 of its 7 findings (finding 3).
+- **Debate**: the two views agreed on 2 of 7 propositions (Technology and
+  overall). The other 5 were debated over three rounds, 30 arguments, no
+  protocol violations; **neither side changed its view on any of them**, so
+  all 5 went to the tie-breaker. The tie-breaker took the side with less in
+  shares each time: Sector's view for Banks, Oil & Gas and Fertilizer,
+  Macro's for Cement and Textile.
+- **Portfolio Constructor**: 18 stocks, **44.88% in shares, 55.12% cash**,
+  for PKR 1,000,000. With an overall view of hold, quant puts 75% of the
+  60% ceiling (45%) into shares; rounding each stock down to 0.01% leaves
+  44.88%. By sector: Banks, Cement and Technology 9.00% each (neutral),
+  Fertilizer 6.30%, Oil & Gas 6.09%, Textile 5.49% (underweight).
+- **The model-written explanation now runs**: 19 of 20 text fields kept
+  the model's text. One (the debate summary) fell back to the fixed text,
+  because the model wrote the number "two" as a word, which the check does
+  not accept.
+
+**More findings**
+
+3. **The claim checker blocks some correct sentences.** It counts digits
+   inside names as numbers: "Broad money (M2) expanded 15.02417663 percent"
+   was blocked because "2" (from M2) is not in the cited data, and "the
+   10year Treasury yield 4.51 percent" because of "10". The actual figures
+   (15.02417663, 5.33, 4.51) were found in the cited data. This is the
+   documented rule in `app/grounding/claim_extractor.py`, so these are
+   false positives of the rule, not hallucinations; they matter for the
+   blocked-claim rate (RQ1) and should be counted separately in the manual
+   check.
+4. **The debate rarely changes minds.** In the first and fourth runs
+   neither side changed any view in rounds 2 and 3, so every disagreement
+   went to the tie-breaker. Only the placeholder Macro side in the second
+   run conceded. With real agents on both sides, the result is decided by
+   the tie-breaker rule more than by argument.
 
 ## 8. Limitations and open items
 
 - The FinBERT hand check has one annotator; a second would allow an
   inter-annotator agreement figure.
-- The run with all five real agents was not saved, and runs are not
-  repeatable (finding 2): the evaluation needs saved, repeated runs.
+- Only one saved run with all five real agents, and runs are not
+  repeatable (finding 2): the evaluation needs several saved runs per
+  configuration.
+- The claim checker blocks sentences with digits inside names such as M2
+  or 10-year (finding 3).
 - The demo gives the Sector Agent no company prices (the agent accepts
   them; the demo passes the company list only).
 - The claim checker (Rule 2, Mahrukh's `app/grounding`) is applied only to

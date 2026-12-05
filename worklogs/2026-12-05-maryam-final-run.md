@@ -59,3 +59,71 @@ Previous worklog: [2026-12-04-maryam-finbert-spotcheck.md](2026-12-04-maryam-fin
    and record the allocation, debate outcome and Macro grounding counts.
 2. Suggest to Falah updating the ADR-0005 lines and asking the team to
    approve ADR-0006.
+
+---
+
+# Later on 2026-12-05 — saved run with all five agents; news workflow token
+
+**Who:** Maryam Asif
+
+Correction to the entry above: the run with all five agents was repeated
+with its output saved, so figures are now reported (fourth run below).
+
+## Work done
+
+All by Maryam:
+
+- **Fourth end-to-end run, output saved** (2024-06-03, `--per-sector 3`):
+  run `8da846d3ad124cd9959442331b9778ae`, git `5e2aeb2`, all five steps
+  succeeded in 4 min 40 s. Set up locally: a Python 3.12 environment from
+  `backend/requirements.txt`; Mahrukh's macro files read from HF (nine
+  indicator parquets and `macro/sbp_documents/processed/chunks.parquet`,
+  read only); `macro_sbp` index built with `python -m jobs.rag_build
+  --provider sentence` (688 chunks, 199 retrievable, as in Mahrukh's
+  worklog). The `RunResult` JSON and log are kept outside git.
+  - Macro hawkish (0.68), Sector and Macro both overall hold; they agreed
+    on 2 of 7 propositions. 5 debated, 30 arguments, no violations, none
+    resolved; the tie-breaker took the side with less in shares for all 5.
+  - Portfolio: 18 stocks, 44.88% in shares, 55.12% cash, PKR 1,000,000.
+  - Constructor explanation: 19 of 20 fields kept the model's text, so the
+    PR #31 fix works on Groq.
+- `docs/maryam-components.md` updated with the fourth run and findings 3
+  and 4.
+- **News workflow fixed**: the hourly RSS runs on Falah's repo failed at
+  14:50 and 15:50 UTC with HF 401 Unauthorized, because the `HF_TOKEN`
+  secret held an old token. Maryam updated the secret at 16:23 UTC; a
+  manual run at 16:24 UTC succeeded (8/8 feeds, 240 items, 9 new) and
+  uploaded to `news/rss/`. The feeds still held the items from the two
+  failed hours, so no articles were lost.
+
+### Datasets touched
+
+| Dataset | Rows | Notes |
+|---|---|---|
+| `news_rss_articles` | 9 new | manual run after the token fix |
+
+## Problems found
+
+- **The claim checker blocks some correct sentences.** Digits inside names
+  count as numbers: "Broad money (M2) expanded 15.02417663 percent" was
+  blocked for "2", and "the 10year Treasury yield 4.51 percent" for "10";
+  the figures themselves were in the cited data. This follows the
+  documented rule in `app/grounding/claim_extractor.py` (Mahrukh's code),
+  so the matcher was not changed (Rule 2); the effect on the blocked-claim
+  rate should be measured in the manual check.
+- **Neither side changes its view in the debate.** As in the first run,
+  no view changed in rounds 2 and 3, so the tie-breaker decided every
+  disagreement.
+- The news tags were read at HF `main`, not a pinned revision.
+
+## Still open
+
+- More saved runs per configuration (runs are not repeatable).
+- Suggest to Mahrukh: count claim-checker false positives from digits in
+  names (M2, 10-year) separately in the RQ1 manual check.
+
+## Next session should
+
+1. Repeat the run a few times with `--out` to measure how much it varies.
+2. Suggest to Falah updating the ADR-0005 lines and asking the team to
+   approve ADR-0006.
