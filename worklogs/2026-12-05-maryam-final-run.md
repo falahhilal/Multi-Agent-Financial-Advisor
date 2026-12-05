@@ -133,3 +133,58 @@ All by Maryam:
 1. Repeat the run a few times with `--out` to measure how much it varies.
 2. Suggest to Falah updating the ADR-0005 lines and asking the team to
    approve ADR-0006.
+
+---
+
+# Continued on 2026-12-06 (same session) — three repeated runs
+
+**Who:** Maryam Asif
+
+## Work done
+
+All by Maryam:
+
+- Checked Falah's Sector Agent update before running (PR #35, commit
+  `8d23736`: clearer citation rules; the overall view's citations are now
+  checked against the supplied evidence). On `main` at `610aed0`, the
+  agent, demo, orchestration, isolation, determinism, API, grounding, RAG
+  and quant tests gave 451 passed.
+- **Three more runs** for 2024-06-03 (`--per-sector 3`, same synthetic
+  investor), git `610aed0`: `c68d5314`, `ceb0ea31`, `5082c57f`. All
+  succeeded (4 min 16 s to 5 min 6 s). Backed up to HF `pipeline_runs/`
+  (commit `57c5ba7a`) with run `8da846d3`.
+- `docs/maryam-components.md`: new "Repeated runs" section with a
+  comparison table and findings 5 to 7.
+
+### Datasets touched
+
+| Dataset | Rows | Notes |
+|---|---|---|
+| `pipeline_runs/` | 6 files | three runs, JSON and log |
+
+## Results
+
+- The Sector view was the same in all four saved runs (before and after
+  the prompt change). The Macro view changed for 2 or 3 sectors between
+  runs, and its stance switched between hawkish and neutral.
+- Shares 44.88% to 44.91%, cash 55.09% to 55.12%, 18 stocks every time;
+  the sector split moved (Cement 9.00% to 12.93%).
+- 18 propositions debated over four runs, 3 resolved, all by Macro moving
+  to the Sector view.
+- 14 Macro claims blocked over four runs: 8 for digits in names, 4 for
+  rounded figures, 1 correct figure with the wrong citation, 1 unsupported
+  attribution to SBP's monetary policy committee.
+
+## Problems found
+
+- Run 8da846d3 used the Sector prompt before PR #35, so it is not the same
+  code version as the three new runs.
+- The claim checker treats a rounded figure (15.0% for 15.02417663%) as a
+  different number; together with digits in names, 12 of the 14 blocks
+  were not hallucinations.
+
+## Still open
+
+- More dates and investor profiles before reporting run-to-run variation.
+- Suggest to Mahrukh: classify blocked claims (digits in names, rounding,
+  wrong citation, unsupported) in the RQ1 manual check.

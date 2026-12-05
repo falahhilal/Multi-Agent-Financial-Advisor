@@ -267,15 +267,56 @@ JSON is kept outside git (data rule).
    neither side changed any view in rounds 2 and 3, so every disagreement
    went to the tie-breaker. Only the placeholder Macro side in the second
    run conceded. With real agents on both sides, the result is decided by
-   the tie-breaker rule more than by argument.
+   the tie-breaker rule more than by argument. (Updated by the repeated
+   runs below: the debate sometimes resolves, always toward Sector.)
+
+### Repeated runs (2026-12-06): three more with all five real agents
+
+Same date, settings and investor as the fourth run, at git `610aed0`,
+which includes Falah's clearer Sector citation rules (PR #35); the fourth
+run used the earlier Sector prompt. Runs `c68d5314`, `ceb0ea31`,
+`5082c57f`; all succeeded, in 4 min 16 s to 5 min 6 s. All four saved runs
+are backed up in the HF dataset under `pipeline_runs/`.
+
+| | Run 4 (`8da846d3`) | Run 5 (`c68d5314`) | Run 6 (`ceb0ea31`) | Run 7 (`5082c57f`) |
+|---|---|---|---|---|
+| Macro stance | hawkish | neutral | neutral | hawkish |
+| Macro views that differ from run 4 | | Banks, Fertilizer, Textile | Banks, Fertilizer, Textile | Banks, Fertilizer |
+| Propositions debated / resolved | 5 / 0 | 4 / 0 | 4 / 1 | 5 / 2 |
+| In shares / cash (%) | 44.88 / 55.12 | 44.88 / 55.12 | 44.88 / 55.12 | 44.91 / 55.09 |
+| Cement / Banks / Textile (%) | 9.00 / 9.00 / 5.49 | 9.42 / 5.43 / 9.42 | 9.24 / 5.76 / 9.24 | 12.93 / 5.67 / 5.67 |
+| Macro claims blocked | 2 | 4 | 4 | 4 |
+| Model-written explanation | 19 of 20 | 19 of 20 | 19 of 20 | 20 of 20 |
+
+5. **What varies is the Macro Agent and the debate, not the Sector
+   Agent.** With the same 8 articles, the Sector view was the same in all
+   four runs (Cement overweight; Oil & Gas and Fertilizer underweight; the
+   rest neutral; overall hold), before and after the prompt change. The
+   Macro view changed for 2 or 3 sectors between runs, and its stance
+   switched between hawkish and neutral; runs 5 and 6 gave identical Macro
+   output. Both agents said "hold" overall every time, so the share of
+   money in stocks stayed at 45% before rounding; only the split between
+   sectors moved (Cement 9.00% to 12.93%).
+6. **The debate resolves sometimes, always toward Sector.** Over the four
+   runs, 18 propositions were debated and 3 resolved (Fertilizer in run 6;
+   Cement and Fertilizer in run 7); in all three the Macro side moved to
+   the Sector view. The other 15 went to the tie-breaker.
+7. **Most blocked claims are not hallucinations.** Of the 14 Macro claims
+   blocked across the four runs: 8 were blocked only because of digits in
+   names (M2, 3-month, 10-year; finding 3); 4 gave a correct figure rounded
+   (15.0% for 15.02417663%, US$9,244.22 for 9,244.222526 million), which
+   the checker treats as a different number; 1 gave the correct USD/PKR
+   rate but cited the dollar index instead; 1 attributed a statement to
+   "SBP's monetary policy committee" that the cited passage did not
+   support. Only the last two are the kind of error Rule 2 is meant to
+   catch, which matters when the blocked-claim rate is reported for RQ1.
 
 ## 8. Limitations and open items
 
 - The FinBERT hand check has one annotator; a second would allow an
   inter-annotator agreement figure.
-- Only one saved run with all five real agents, and runs are not
-  repeatable (finding 2): the evaluation needs several saved runs per
-  configuration.
+- Four saved runs for one date and one investor; more dates and the other
+  investor profiles are needed before any variation figure is reported.
 - The claim checker blocks sentences with digits inside names such as M2
   or 10-year (finding 3).
 - The demo gives the Sector Agent no company prices (the agent accepts
