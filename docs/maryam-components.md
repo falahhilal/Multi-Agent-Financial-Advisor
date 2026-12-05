@@ -17,6 +17,7 @@ Maryam's worklogs in `worklogs/`.
 | Central orchestration | `backend/app/orchestration/` | 8 | #20 |
 | News evidence for the Sector Agent | `backend/app/data/news.py` | 8 | #21 |
 | End-to-end demo run | `backend/scripts/run_pipeline_demo.py` | (run, below) | #22 |
+| Groq fixes for the Macro Agent and Portfolio Constructor (found in the live run) | `backend/app/agents/macro.py`, `backend/app/agents/portfolio_constructor.py` | tests added by Mahrukh in #32 | #31 |
 
 PR numbers refer to `falahhilal/Multi-Agent-Financial-Advisor`.
 
@@ -155,7 +156,12 @@ see, in its input format:
 On real data a 30-day window gives 26 to 39 articles for dates in 2018-2024,
 covering all six sectors.
 
-## 7. First end-to-end run (2024-06-03)
+## 7. End-to-end runs (2024-06-03)
+
+All runs use the date 2024-06-03, a synthetic moderate investor and Groq
+(`openai/gpt-oss-120b`, free tier).
+
+### First run (2026-11-30): Macro and Constructor as placeholders
 
 The full pipeline ran on real news with real model calls: the Risk Profiler
 (synthetic moderate investor), the Sector Agent (Falah) on 8 real articles,
@@ -182,14 +188,48 @@ The real run also found two problems, now fixed: Groq rejected part of the
 Debate's answer format, and Groq's free tier allows 8,000 tokens a minute,
 so the Debate now waits and retries.
 
+### Second run (2026-12-04): real Portfolio Constructor, placeholder Macro
+
+With Mahrukh's Portfolio Constructor in place of the placeholder, all five
+steps succeeded: 18 stocks, 59.94% in shares (limit 60%), 40.06% cash, for
+PKR 1,000,000. This time the placeholder Macro side conceded in round 3, so
+all five debated propositions were resolved toward the Sector view, unlike
+the first run: more evidence for finding 2.
+
+It also found that the Constructor's model call always failed on Groq, so
+its fallback text was used and the model-written explanation (RQ2) never
+ran (fixed below).
+
+### Third run (2026-12-05): all five real agents
+
+With Mahrukh's Macro Agent and Portfolio Constructor merged (PR #30),
+the live run showed two Groq problems, which Maryam fixed (PR #31):
+
+1. **Macro reply cut off.** The Macro Agent's reply ran out of tokens
+   before the required fields (Groq 400, "max completion tokens reached").
+   `reasoning_effort="low"` was set only in the Macro-only test script; it
+   is now set in the agent itself.
+2. **Constructor explanation always rejected.** `rationales` was a
+   dictionary, and Groq's strict output format needs every object to list
+   its fields. It is now a list of `{ticker, rationale}` items, so the
+   model-written explanation can run. Mahrukh added tests for both fixes
+   and named duplicate tickers in the fallback text (PR #32).
+
+With both fixes, the run with all five real agents succeeded. Its output
+was not saved, so this document reports no figures from it; it must be
+repeated with `--out` before any number from it is used.
+
 ## 8. Limitations and open items
 
 - The FinBERT hand check has one annotator; a second would allow an
   inter-annotator agreement figure.
-- The Macro Agent and Portfolio Constructor (Mahrukh) are not yet in the
-  pipeline; the demo uses placeholders for them.
-- Company prices are not yet in the Sector Agent's input.
-- The claim checker (Rule 2) is not built.
+- The run with all five real agents was not saved, and runs are not
+  repeatable (finding 2): the evaluation needs saved, repeated runs.
+- The demo gives the Sector Agent no company prices (the agent accepts
+  them; the demo passes the company list only).
+- The claim checker (Rule 2, Mahrukh's `app/grounding`) is applied only to
+  the Macro Agent; the Sector, Debate and Constructor text is not yet
+  checked.
 - News coverage is thinner in recent months (9 articles for October 2026),
   and the archive cannot be re-fetched later, so it must be backed up.
 - ADR-0006 (shared market view, tie-breaker in quant) and the `RunResult`
