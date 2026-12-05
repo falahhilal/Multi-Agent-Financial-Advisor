@@ -1,0 +1,4 @@
+version: metrics_v1
+source: "v1 default, author judgment"
+# Trading days per year, used to annualise daily volatility and mean return.
+trading_days_per_year: 245

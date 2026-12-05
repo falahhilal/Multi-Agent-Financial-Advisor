@@ -44,6 +44,9 @@ Status: Draft v2 — proposed for team review.
   (`neutral` for a sector, `hold` for the overall view), and unresolved
   sectors are also listed in `unresolved_sectors`, which must name the same
   sectors (added at Mahrukh's request, Maryam, 2026-12-03).
+- Portfolio Constructor: `unresolved_sectors_resolved` lists what quant's
+  tie-breaker resolved. It may contain `overall` when the overall stock view
+  was tie-broken, alongside or instead of sector names.
 - Quant selects individual stocks from the versioned PSX universe.
 - Quant calculates all portfolio weights, PKR allocations and risk metrics.
 - Quant applies single-stock, sector, equity and liquidity constraints.

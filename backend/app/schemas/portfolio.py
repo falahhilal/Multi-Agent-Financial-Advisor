@@ -272,7 +272,7 @@ class PortfolioConstructorOutput(ContractModel):
 
     tie_breaker_reason: NonEmptyString | None = None
 
-    unresolved_sectors_resolved: list[SectorName] = Field(
+    unresolved_sectors_resolved: list[SectorName | Literal["overall"]] = Field(
         default_factory=list
     )
 

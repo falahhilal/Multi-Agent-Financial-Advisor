@@ -1,0 +1,6 @@
+version: allocation_v1
+source: "v1 default, author judgment, not from a source or experiment"
+# Share of the stock ceiling put into stocks, by the overall market view.
+equity_use: {reduce: 0.50, hold: 0.75, increase: 1.00}
+# How far a sector moves from equal weight: x (1 +/- sector_tilt x confidence).
+sector_tilt: 0.5

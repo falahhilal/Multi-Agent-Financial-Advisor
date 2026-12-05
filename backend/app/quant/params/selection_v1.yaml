@@ -1,0 +1,6 @@
+version: selection_v1
+source: "v1 default, author judgment"
+# Fewest daily returns a stock needs before its volatility is used for
+# inverse-volatility weights. If any eligible stock in a sector has fewer, the
+# whole sector falls back to equal weights. Must be at least 2.
+min_returns: 60
