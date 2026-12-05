@@ -34,7 +34,7 @@
 
 ### Documentation and tests
 
-- Updated `backend/API_IMPLEMENTATION_NOTES.md` during the initial API work; this file now needs to reflect the production composition wiring and remaining data limitations before the PR is considered complete.
+- Updated `backend/API_IMPLEMENTATION_NOTES.md` to document the registered production composition, required environment/data dependencies, new-portfolio-only scope, Sector adapter limitation and validation status.
 - Added composition tests with external/model dependencies mocked. The tests cover factory construction and the unsupported rebalance mode.
 - Added Sector Agent citation regression coverage.
 
@@ -55,8 +55,9 @@ Commands and observed results from this session:
 - Created `8d23736 fix(sector): clarify evidence citation rules`.
 - Created `c423037 feat(api): wire production pipeline composition`.
 - Integrated the two remote branch commits `0070e60` (API transport documentation) and `7d4c23e` (Falah worklog) with merge commit `a71d27e`.
-- The branch was pushed to `origin/feature/backend-api`; the remote branch is six commits ahead of `main` at the time of this update.
-- No pull request has been opened yet.
+- Updated this worklog in commit `4157adb` and the API implementation notes in commit `cab85bd`.
+- The remote `feature/backend-api` branch is eight commits ahead of `main` and zero behind at the time of this update.
+- Opened PR #35, `feat(api): wire new-portfolio recommendation pipeline`, from `feature/backend-api` to `main`. The PR is open and awaiting review; it has not been merged.
 
 ## Remaining limitations and risks
 
@@ -68,9 +69,8 @@ Commands and observed results from this session:
 
 ## Next steps
 
-1. Keep `backend/API_IMPLEMENTATION_NOTES.md` synchronized with the actual registered composition factory, required configuration/data, new-portfolio scope and current Sector adapter limitation.
-2. Wire point-in-time company prices and fundamentals into Sector inputs, with source citations and tests.
-3. Add end-to-end API tests using the real composition boundary with controlled external dependencies, including successful new-portfolio execution and partial/failed agent steps.
-4. Implement the complete rebalance path before changing the explicit 501 response.
-5. Re-run the full backend suite; investigate the timing-sensitive rate-limit test if it recurs.
-6. After the documentation and validation review, open a focused PR from `feature/backend-api` to `main`. Do not merge until the remaining data-path limitation and test status have been reviewed.
+1. Wire point-in-time company prices and fundamentals into Sector inputs, with source citations and tests.
+2. Add end-to-end API tests using the real composition boundary with controlled external dependencies, including successful new-portfolio execution and partial/failed agent steps.
+3. Implement the complete rebalance path before changing the explicit 501 response.
+4. Re-run the full backend suite; investigate the timing-sensitive rate-limit test if it recurs.
+5. Review PR #35 with the known Sector data-path limitation and full-suite test status visible. Merge only after those concerns have been addressed or explicitly accepted.
