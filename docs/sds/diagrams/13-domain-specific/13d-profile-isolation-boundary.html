@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile-isolation boundary</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --paper: #fafaf7; --ink: #1f2430; --muted: #4a5468; --soft: #566074; --accent: #1d4e89;
+  --sans: 'Geist', system-ui, sans-serif; --serif: 'Instrument Serif', 'Noto Serif', serif; --mono: 'Geist Mono', ui-monospace, monospace; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink);
+  min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 3rem 2rem; }
+.frame { max-width: 1328px; width: 100%; min-width: 0; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.eyebrow { font-family: var(--mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+h1 { font-family: var(--serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+  letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); margin-bottom: 0.4rem; }
+.sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; max-width: 72ch; }
+svg { width: 100%; min-width: 1280px; display: block; }
+.cap { margin-top: 1rem; font-size: 0.85rem; color: var(--ink); max-width: 90ch; }
+.ev { margin-top: 0.5rem; font-size: 0.75rem; color: var(--muted); max-width: 110ch; line-height: 1.5; }
+.ev code { font-family: var(--mono); font-size: 0.7rem; }
+.notes { margin: 0.5rem 0 0 1.1rem; font-size: 0.75rem; color: var(--muted); max-width: 100ch; line-height: 1.5; }
+footer { margin-top: 1.25rem; padding-top: 0.6rem; border-top: 1px solid rgba(31,36,48,0.12);
+  font-family: var(--mono); font-size: 0.65rem; color: var(--muted); }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">SDS §9.4 · Domain diagram</p>
+<h1>Profile-isolation boundary</h1>
+<p class="sub">The market side receives a MarketAgentView whose only field is as_of_date. The questionnaire answers never cross the dashed boundary.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="profile-isolation-boundary-title profile-isolation-boundary-desc">
+<title id="profile-isolation-boundary-title">Profile-isolation boundary</title>
+<desc id="profile-isolation-boundary-desc">What each agent may see in one run: the questionnaire stays on the investor side, the market agents and the debate see only the as-of date and market data, and the constructor receives the derived constraints, the build context and the debate outcome.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4a5468"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1d4e89"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2c6e63"/></marker><marker id="arrow-ink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1f2430"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafaf7"/>
+<rect x="24" y="92" width="352" height="476" rx="8" fill="rgba(31,36,48,0.02)" stroke="rgba(31,36,48,0.12)" stroke-width="0.8"/>
+<rect x="36" y="96" width="84" height="12" rx="2" fill="#fafaf7"/><text x="78" y="105" fill="#566074" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">INVESTOR SIDE</text>
+<rect x="408" y="92" width="512" height="476" rx="8" fill="rgba(31,36,48,0.02)" stroke="rgba(31,36,48,0.22)" stroke-width="0.8" stroke-dasharray="4,4"/>
+<rect x="420" y="96" width="156" height="12" rx="2" fill="#fafaf7"/><text x="498" y="105" fill="#566074" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">MARKET SIDE · PROFILE-BLIND</text>
+<rect x="952" y="92" width="304" height="476" rx="8" fill="rgba(31,36,48,0.02)" stroke="rgba(31,36,48,0.12)" stroke-width="0.8"/>
+<rect x="964" y="96" width="76" height="12" rx="2" fill="#fafaf7"/><text x="1002" y="105" fill="#566074" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">CONSTRUCTION</text>
+<path d="M 140,216 L 140,280" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 140,376 L 140,440" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 320,216 L 320,440" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 560,216 L 560,280" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 760,216 L 760,280" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 560,376 L 560,412 Q 560,420 568,420 L 612,420 Q 620,420 620,428 L 620,456" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 760,376 L 760,412 Q 760,420 752,420 L 708,420 Q 700,420 700,428 L 700,456" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 760,504 L 976,504" fill="none" stroke="#1d4e89" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<path d="M 200,488 L 232,488 Q 240,488 240,496 L 240,608 Q 240,616 248,616 L 1152,616 Q 1160,616 1160,608 L 1160,552" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 360,488 L 372,488 Q 380,488 380,496 L 380,588 Q 380,596 388,596 L 1032,596 Q 1040,596 1040,588 L 1040,552" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<rect x="148" y="242" width="48" height="12" rx="2" fill="#fafaf7"/><text x="172" y="251" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ANSWERS</text>
+<rect x="148" y="402" width="68" height="12" rx="2" fill="#fafaf7"/><text x="182" y="411" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CONSTRAINTS</text>
+<rect x="328" y="322" width="88" height="12" rx="2" fill="#fafaf7"/><text x="372" y="331" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">AS_OF, CAPITAL</text>
+<rect x="568" y="242" width="64" height="12" rx="2" fill="#fafaf7"/><text x="600" y="251" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">AS_OF_DATE</text>
+<rect x="768" y="242" width="64" height="12" rx="2" fill="#fafaf7"/><text x="800" y="251" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">AS_OF_DATE</text>
+<rect x="568" y="392" width="64" height="12" rx="2" fill="#fafaf7"/><text x="600" y="401" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MACRO VIEW</text>
+<rect x="768" y="392" width="68" height="12" rx="2" fill="#fafaf7"/><text x="802" y="401" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SECTOR VIEW</text>
+<rect x="840" y="484" width="80" height="12" rx="2" fill="#fafaf7"/><text x="880" y="493" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">DEBATE OUTPUT</text>
+<rect x="606" y="624" width="68" height="12" rx="2" fill="#fafaf7"/><text x="640" y="633" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CONSTRAINTS</text>
+<rect x="620" y="576" width="80" height="12" rx="2" fill="#fafaf7"/><text x="660" y="585" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">BUILD CONTEXT</text>
+<rect x="48" y="120" width="304" height="96" rx="6" fill="#fafaf7"/><rect x="48" y="120" width="304" height="96" rx="6" fill="rgba(74,84,104,0.1)" stroke="#566074" stroke-width="1"/><text x="200" y="158" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Questionnaire</text><text x="200" y="173" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">answers · capital · mode</text><text x="200" y="186" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">investor-only input</text>
+<rect x="48" y="280" width="184" height="96" rx="6" fill="#fafaf7"/><rect x="48" y="280" width="184" height="96" rx="6" fill="#ffffff" stroke="#1f2430" stroke-width="1"/><text x="140" y="318" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Risk Profiler</text><text x="140" y="333" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">rules risk-rules-v1</text><text x="140" y="346" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">no LLM</text>
+<rect x="48" y="440" width="152" height="96" rx="6" fill="#fafaf7"/><rect x="48" y="440" width="152" height="96" rx="6" fill="rgba(31,36,48,0.05)" stroke="#4a5468" stroke-width="1"/><text x="124" y="478" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Constraints</text><text x="124" y="493" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">risk level · limits</text><text x="124" y="506" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">flags</text>
+<rect x="256" y="440" width="104" height="96" rx="6" fill="#fafaf7"/><rect x="256" y="440" width="104" height="96" rx="6" fill="rgba(31,36,48,0.05)" stroke="#4a5468" stroke-width="1"/><text x="308" y="478" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Context</text><text x="308" y="493" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">as_of, mode</text><text x="308" y="506" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">capital</text>
+<rect x="480" y="120" width="360" height="96" rx="6" fill="#fafaf7"/><rect x="480" y="120" width="360" height="96" rx="6" fill="rgba(74,84,104,0.1)" stroke="#566074" stroke-width="1"/><text x="660" y="158" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MarketAgentView</text><text x="660" y="173" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">as_of_date only</text><text x="660" y="186" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">no profile, no constraints</text>
+<rect x="480" y="280" width="160" height="96" rx="6" fill="#fafaf7"/><rect x="480" y="280" width="160" height="96" rx="6" fill="#ffffff" stroke="#1f2430" stroke-width="1"/><text x="560" y="318" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Macro Agent</text><text x="560" y="333" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">indicators + SBP</text><text x="560" y="346" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">passages</text>
+<rect x="680" y="280" width="160" height="96" rx="6" fill="#fafaf7"/><rect x="680" y="280" width="160" height="96" rx="6" fill="#ffffff" stroke="#1f2430" stroke-width="1"/><text x="760" y="318" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Sector Agent</text><text x="760" y="333" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">companies + news</text><text x="760" y="346" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">identity only</text>
+<rect x="560" y="456" width="200" height="96" rx="6" fill="#fafaf7"/><rect x="560" y="456" width="200" height="96" rx="6" fill="#ffffff" stroke="#1f2430" stroke-width="1"/><text x="660" y="494" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Debate Agent</text><text x="660" y="509" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">macro + sector views</text><text x="660" y="522" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">no constraints</text>
+<rect x="976" y="456" width="256" height="96" rx="6" fill="#fafaf7"/><rect x="976" y="456" width="256" height="96" rx="6" fill="rgba(29,78,137,0.07)" stroke="#1d4e89" stroke-width="1.2"/><text x="1104" y="494" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Portfolio Constructor</text><text x="1104" y="509" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">constraints + context</text><text x="1104" y="522" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+ debate output</text>
+<line x1="32" y1="664" x2="1248" y2="664" stroke="rgba(31,36,48,0.12)" stroke-width="0.8"/><text x="32" y="680" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text><rect x="100" y="668" width="20" height="12" rx="2" fill="rgba(74,84,104,0.1)" stroke="#566074" stroke-width="1"/><text x="130" y="680" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">input view</text><rect x="210" y="668" width="20" height="12" rx="2" fill="#ffffff" stroke="#1f2430" stroke-width="1"/><text x="240" y="680" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">agent</text><rect x="292" y="668" width="20" height="12" rx="2" fill="rgba(31,36,48,0.05)" stroke="#4a5468" stroke-width="1"/><text x="322" y="680" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">derived object</text><rect x="422" y="668" width="20" height="12" rx="2" fill="rgba(29,78,137,0.07)" stroke="#1d4e89" stroke-width="1"/><text x="452" y="680" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">constructor</text><line x1="536" y1="674" x2="556" y2="674" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/><text x="566" y="680" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">data passed</text><line x1="650" y1="674" x2="670" y2="674" stroke="#1d4e89" stroke-width="1" marker-end="url(#arrow-accent)"/><text x="680" y="680" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">market verdict</text><text x="32" y="700" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">Status: implemented and covered by backend/tests/isolation/. The Debate Agent receives no constraints.</text>
+</svg>
+</div>
+<p class="cap">Figure 9.4 — Profile isolation (CLAUDE.md Rule 1). InvestorSteps are sealed during onboarding and hold the questionnaire in closures; the pipeline calls them without arguments. The build context carries the as-of date, the portfolio mode and the investable capital, so the capital does reach the Portfolio Constructor (discrepancy 16 in §I).</p>
+<p class="ev"><b>Evidence:</b> <code>backend/app/orchestration/state.py</code>, <code>backend/app/orchestration/pipeline.py</code>, <code>backend/app/orchestration/composition.py</code>, <code>backend/app/agents/risk_profiler.py</code>, <code>backend/app/schemas/risk_profiler.py</code>, <code>backend/app/schemas/portfolio.py</code>, <code>backend/tests/isolation/</code></p>
+
+<footer>PSX Multi-Agent Financial Advisor · Software Design Specification · reverse-engineered from commit 8ff879c</footer>
+</div>
+</body>
+</html>

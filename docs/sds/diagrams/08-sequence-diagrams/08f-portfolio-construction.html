@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sequence: portfolio construction</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --paper: #fafaf7; --ink: #1f2430; --muted: #4a5468; --soft: #566074; --accent: #1d4e89;
+  --sans: 'Geist', system-ui, sans-serif; --serif: 'Instrument Serif', 'Noto Serif', serif; --mono: 'Geist Mono', ui-monospace, monospace; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink);
+  min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 3rem 2rem; }
+.frame { max-width: 1328px; width: 100%; min-width: 0; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.eyebrow { font-family: var(--mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+h1 { font-family: var(--serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+  letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); margin-bottom: 0.4rem; }
+.sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; max-width: 72ch; }
+svg { width: 100%; min-width: 1280px; display: block; }
+.cap { margin-top: 1rem; font-size: 0.85rem; color: var(--ink); max-width: 90ch; }
+.ev { margin-top: 0.5rem; font-size: 0.75rem; color: var(--muted); max-width: 110ch; line-height: 1.5; }
+.ev code { font-family: var(--mono); font-size: 0.7rem; }
+.notes { margin: 0.5rem 0 0 1.1rem; font-size: 0.75rem; color: var(--muted); max-width: 100ch; line-height: 1.5; }
+footer { margin-top: 1.25rem; padding-top: 0.6rem; border-top: 1px solid rgba(31,36,48,0.12);
+  font-family: var(--mono); font-size: 0.65rem; color: var(--muted); }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">SDS §6.1f · Sequence diagram</p>
+<h1>Sequence: portfolio construction</h1>
+<p class="sub">All numbers come from app/quant (CLAUDE.md Rule 3). The LLM writes the debate summary and per-ticker rationales only, and may not state a figure quant did not return.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="seq-portfolio-construction-title seq-portfolio-construction-desc">
+<title id="seq-portfolio-construction-title">Sequence: portfolio construction</title>
+<desc id="seq-portfolio-construction-desc">The Portfolio Constructor gets weights and the audit trail from the quant engine, asks the LLM once for prose, keeps each prose field only if it passes the number guard, and validates the result.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4a5468"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1d4e89"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2c6e63"/></marker><marker id="arrow-ink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1f2430"/></marker><marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#4a5468" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafaf7"/>
+<line x1="140" y1="120" x2="140" y2="680" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="120" x2="480" y2="680" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="820" y1="120" x2="820" y2="680" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1160" y1="120" x2="1160" y2="680" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="416" y="428" width="340" height="124" rx="4" fill="rgba(31,36,48,0.02)" stroke="rgba(31,36,48,0.22)" stroke-width="1"/><rect x="416" y="428" width="36" height="16" rx="2" fill="#fafaf7" stroke="rgba(31,36,48,0.22)" stroke-width="1"/><text x="434" y="440" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">ALT</text>
+<line x1="424" y1="492" x2="748" y2="492" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="4,3"/>
+<path d="M 144,168 L 476,168" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 484,208 L 816,208" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 816,248 L 484,248" fill="none" stroke="#4a5468" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 484,288 L 816,288" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 816,328 L 484,328" fill="none" stroke="#4a5468" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 484,368 L 1156,368" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 1156,408 L 484,408" fill="none" stroke="#4a5468" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 484,456 L 514,456 Q 520,456 520,462 L 520,470 Q 520,476 514,476 L 484,476" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 484,516 L 514,516 Q 520,516 520,522 L 520,530 Q 520,536 514,536 L 484,536" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 484,572 L 514,572 Q 520,572 520,578 L 520,586 Q 520,592 514,592 L 484,592" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 476,644 L 144,644" fill="none" stroke="#1d4e89" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="230" y="152" width="160" height="14" rx="2" fill="#fafaf7"/><text x="310" y="162" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">run(input, build_context())</text>
+<rect x="552" y="192" width="196" height="14" rx="2" fill="#fafaf7"/><text x="650" y="202" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">allocate_new_portfolio(c, debate)</text>
+<rect x="586" y="232" width="128" height="14" rx="2" fill="#fafaf7"/><text x="650" y="242" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">AllocationResult (bp)</text>
+<rect x="558" y="272" width="184" height="14" rx="2" fill="#fafaf7"/><text x="650" y="282" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">build_new_portfolio_output(...)</text>
+<rect x="590" y="312" width="120" height="14" rx="2" fill="#fafaf7"/><text x="650" y="322" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">output + audit trail</text>
+<rect x="562" y="352" width="176" height="14" rx="2" fill="#fafaf7"/><text x="650" y="362" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">prose payload, allowed numbers</text>
+<rect x="600" y="392" width="100" height="14" rx="2" fill="#fafaf7"/><text x="650" y="402" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ConstructorProse</text>
+<text x="492" y="440" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">[field passes check_text]</text>
+<text x="492" y="506" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">[else: field fails, or call raised]</text>
+<rect x="526" y="459" width="76" height="14" rx="2" fill="#fafaf7"/><text x="530" y="469" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">use LLM text</text>
+<rect x="526" y="519" width="148" height="14" rx="2" fill="#fafaf7"/><text x="530" y="529" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">keep quant text + warning</text>
+<rect x="526" y="575" width="156" height="14" rx="2" fill="#fafaf7"/><text x="530" y="585" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">model_validate (caps, sum)</text>
+<rect x="232" y="628" width="156" height="14" rx="2" fill="#fafaf7"/><text x="310" y="638" fill="#1d4e89" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PortfolioConstructorOutput</text>
+<rect x="52" y="72" width="176" height="48" rx="6" fill="#fafaf7"/><rect x="52" y="72" width="176" height="48" rx="6" fill="#ffffff" stroke="#1f2430" stroke-width="1"/><text x="140" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Constructor step</text><text x="140" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">run_pipeline</text>
+<rect x="392" y="72" width="176" height="48" rx="6" fill="#fafaf7"/><rect x="392" y="72" width="176" height="48" rx="6" fill="rgba(29,78,137,0.07)" stroke="#1d4e89" stroke-width="1.2"/><text x="480" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Portfolio Constructor</text><text x="480" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PortfolioConstructor</text>
+<rect x="732" y="72" width="176" height="48" rx="6" fill="#fafaf7"/><rect x="732" y="72" width="176" height="48" rx="6" fill="#ffffff" stroke="#1f2430" stroke-width="1"/><text x="820" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Quant Engine</text><text x="820" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">app/quant</text>
+<rect x="1072" y="72" width="176" height="48" rx="6" fill="#fafaf7"/><rect x="1072" y="72" width="176" height="48" rx="6" fill="rgba(31,36,48,0.03)" stroke="rgba(31,36,48,0.45)" stroke-width="1"/><text x="1160" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Groq LLM API</text><text x="1160" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">chat completions</text>
+<rect x="476" y="160" width="8" height="492" fill="#fafaf7"/><rect x="476" y="160" width="8" height="492" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/>
+<rect x="816" y="200" width="8" height="56" fill="#fafaf7"/><rect x="816" y="200" width="8" height="56" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/>
+<rect x="816" y="280" width="8" height="56" fill="#fafaf7"/><rect x="816" y="280" width="8" height="56" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/>
+<rect x="1156" y="360" width="8" height="56" fill="#fafaf7"/><rect x="1156" y="360" width="8" height="56" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/>
+<line x1="32" y1="724" x2="1248" y2="724" stroke="rgba(31,36,48,0.12)" stroke-width="0.8"/><text x="32" y="740" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text><line x1="100" y1="734" x2="120" y2="734" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/><text x="130" y="740" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">call</text><line x1="178" y1="734" x2="198" y2="734" stroke="#4a5468" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/><text x="208" y="740" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">return</text><line x1="264" y1="734" x2="284" y2="734" stroke="#1d4e89" stroke-width="1" marker-end="url(#arrow-accent)"/><text x="294" y="740" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">headline result</text><rect x="398" y="734" width="8" height="12" transform="translate(6,-8)" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/><text x="428" y="740" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">activation</text><text x="32" y="760" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">Status: implemented for new portfolios. The rebalance branch (constraint solver, no LLM call) is reachable only from scripts/run_rebalance_check.py.</text>
+</svg>
+</div>
+<p class="cap">Figure 6.1f — Portfolio construction sequence (new portfolio). check_text rejects a field that states an unknown number or a banned term; that field keeps the deterministic text and a warning is recorded. If the LLM call itself fails, every field keeps the deterministic text.</p>
+<p class="ev"><b>Evidence:</b> <code>backend/app/agents/portfolio_constructor.py:201-460</code>, <code>backend/app/quant/allocation.py</code>, <code>backend/app/quant/portfolio_output.py</code>, <code>backend/app/agents/prompts/portfolio_constructor_v1.md</code></p>
+
+<footer>PSX Multi-Agent Financial Advisor · Software Design Specification · reverse-engineered from commit 8ff879c</footer>
+</div>
+</body>
+</html>

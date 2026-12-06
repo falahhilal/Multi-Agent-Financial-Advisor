@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sequence: macro analysis with claim enforcement</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --paper: #fafaf7; --ink: #1f2430; --muted: #4a5468; --soft: #566074; --accent: #1d4e89;
+  --sans: 'Geist', system-ui, sans-serif; --serif: 'Instrument Serif', 'Noto Serif', serif; --mono: 'Geist Mono', ui-monospace, monospace; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink);
+  min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 3rem 2rem; }
+.frame { max-width: 1328px; width: 100%; min-width: 0; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.eyebrow { font-family: var(--mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+h1 { font-family: var(--serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+  letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); margin-bottom: 0.4rem; }
+.sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; max-width: 72ch; }
+svg { width: 100%; min-width: 1280px; display: block; }
+.cap { margin-top: 1rem; font-size: 0.85rem; color: var(--ink); max-width: 90ch; }
+.ev { margin-top: 0.5rem; font-size: 0.75rem; color: var(--muted); max-width: 110ch; line-height: 1.5; }
+.ev code { font-family: var(--mono); font-size: 0.7rem; }
+.notes { margin: 0.5rem 0 0 1.1rem; font-size: 0.75rem; color: var(--muted); max-width: 100ch; line-height: 1.5; }
+footer { margin-top: 1.25rem; padding-top: 0.6rem; border-top: 1px solid rgba(31,36,48,0.12);
+  font-family: var(--mono); font-size: 0.65rem; color: var(--muted); }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">SDS §6.1c · Sequence diagram</p>
+<h1>Sequence: macro analysis with claim enforcement</h1>
+<p class="sub">Indicators come from local Parquet as of the run date; SBP passages from the macro_sbp Chroma namespace, published before the cut-off. The agent never sees the profile.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="seq-macro-analysis-title seq-macro-analysis-desc">
+<title id="seq-macro-analysis-title">Sequence: macro analysis with claim enforcement</title>
+<desc id="seq-macro-analysis-desc">The macro step reads point-in-time indicators and SBP passages, the Macro Agent asks the LLM for a structured draft, checks its citations and enforces its claims before returning.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4a5468"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1d4e89"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2c6e63"/></marker><marker id="arrow-ink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1f2430"/></marker><marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#4a5468" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafaf7"/>
+<line x1="120" y1="120" x2="120" y2="720" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="380" y1="120" x2="380" y2="720" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="640" y1="120" x2="640" y2="720" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="900" y1="120" x2="900" y2="720" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1160" y1="120" x2="1160" y2="720" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="56" y="516" width="1080" height="172" rx="4" fill="rgba(31,36,48,0.02)" stroke="rgba(31,36,48,0.22)" stroke-width="1"/><rect x="56" y="516" width="36" height="16" rx="2" fill="#fafaf7" stroke="rgba(31,36,48,0.22)" stroke-width="1"/><text x="74" y="528" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">ALT</text>
+<line x1="64" y1="620" x2="1128" y2="620" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="4,3"/>
+<path d="M 124,168 L 376,168" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 376,208 L 124,208" fill="none" stroke="#4a5468" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 124,236 L 154,236 Q 160,236 160,242 L 160,250 Q 160,256 154,256 L 124,256" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 124,288 L 636,288" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 636,328 L 124,328" fill="none" stroke="#4a5468" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 124,368 L 896,368" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 904,408 L 1156,408" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 1156,448 L 904,448" fill="none" stroke="#4a5468" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 904,476 L 934,476 Q 940,476 940,482 L 940,490 Q 940,496 934,496 L 904,496" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 904,548 L 934,548 Q 940,548 940,554 L 940,562 Q 940,568 934,568 L 904,568" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 896,604 L 124,604" fill="none" stroke="#1d4e89" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<path d="M 896,664 L 124,664" fill="none" stroke="#4a5468" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="166" y="152" width="168" height="14" rx="2" fill="#fafaf7"/><text x="250" y="162" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">load_macro_indicators(as_of)</text>
+<rect x="184" y="192" width="132" height="14" rx="2" fill="#fafaf7"/><text x="250" y="202" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">indicators + citations</text>
+<rect x="166" y="239" width="156" height="14" rx="2" fill="#fafaf7"/><text x="170" y="249" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">require the 12 series_keys</text>
+<rect x="170" y="272" width="160" height="14" rx="2" fill="#fafaf7"/><text x="250" y="282" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">retrieve(query, k=3, as_of)</text>
+<rect x="180" y="312" width="140" height="14" rx="2" fill="#fafaf7"/><text x="250" y="322" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">passages before cut-off</text>
+<rect x="190" y="352" width="120" height="14" rx="2" fill="#fafaf7"/><text x="250" y="362" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">run(MacroAgentInput)</text>
+<rect x="942" y="392" width="176" height="14" rx="2" fill="#fafaf7"/><text x="1030" y="402" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">macro_v2 prompt + JSON payload</text>
+<rect x="960" y="432" width="140" height="14" rx="2" fill="#fafaf7"/><text x="1030" y="442" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">MacroDraft (structured)</text>
+<rect x="946" y="479" width="160" height="14" rx="2" fill="#fafaf7"/><text x="950" y="489" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">validate; check passage ids</text>
+<text x="132" y="528" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">[draft valid and every cited id resolves]</text>
+<text x="68" y="634" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">[else]</text>
+<rect x="946" y="551" width="148" height="14" rx="2" fill="#fafaf7"/><text x="950" y="561" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">enforce(claims, passages)</text>
+<rect x="200" y="588" width="100" height="14" rx="2" fill="#fafaf7"/><text x="250" y="598" fill="#1d4e89" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">MacroAgentOutput</text>
+<rect x="204" y="648" width="92" height="14" rx="2" fill="#fafaf7"/><text x="250" y="658" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">MacroAgentError</text>
+<rect x="40" y="72" width="160" height="48" rx="6" fill="#fafaf7"/><rect x="40" y="72" width="160" height="48" rx="6" fill="#ffffff" stroke="#1f2430" stroke-width="1"/><text x="120" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Macro step</text><text x="120" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">macro_input + macro</text>
+<rect x="300" y="72" width="160" height="48" rx="6" fill="#fafaf7"/><rect x="300" y="72" width="160" height="48" rx="6" fill="#ffffff" stroke="#1f2430" stroke-width="1"/><text x="380" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Data Readers</text><text x="380" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">macro_indicators</text>
+<rect x="560" y="72" width="160" height="48" rx="6" fill="#fafaf7"/><rect x="560" y="72" width="160" height="48" rx="6" fill="#ffffff" stroke="#1f2430" stroke-width="1"/><text x="640" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Retrieval Service</text><text x="640" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Retriever macro_sbp</text>
+<rect x="820" y="72" width="160" height="48" rx="6" fill="#fafaf7"/><rect x="820" y="72" width="160" height="48" rx="6" fill="rgba(29,78,137,0.07)" stroke="#1d4e89" stroke-width="1.2"/><text x="900" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Macro Agent</text><text x="900" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">MacroAgent.run</text>
+<rect x="1080" y="72" width="160" height="48" rx="6" fill="#fafaf7"/><rect x="1080" y="72" width="160" height="48" rx="6" fill="rgba(31,36,48,0.03)" stroke="rgba(31,36,48,0.45)" stroke-width="1"/><text x="1160" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Groq LLM API</text><text x="1160" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">chat completions</text>
+<rect x="116" y="160" width="8" height="520" fill="#fafaf7"/><rect x="116" y="160" width="8" height="520" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/>
+<rect x="376" y="160" width="8" height="56" fill="#fafaf7"/><rect x="376" y="160" width="8" height="56" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/>
+<rect x="636" y="280" width="8" height="56" fill="#fafaf7"/><rect x="636" y="280" width="8" height="56" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/>
+<rect x="896" y="360" width="8" height="312" fill="#fafaf7"/><rect x="896" y="360" width="8" height="312" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/>
+<rect x="1156" y="400" width="8" height="56" fill="#fafaf7"/><rect x="1156" y="400" width="8" height="56" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/>
+<line x1="32" y1="744" x2="1248" y2="744" stroke="rgba(31,36,48,0.12)" stroke-width="0.8"/><text x="32" y="760" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text><line x1="100" y1="754" x2="120" y2="754" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/><text x="130" y="760" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">call</text><line x1="178" y1="754" x2="198" y2="754" stroke="#4a5468" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/><text x="208" y="760" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">return</text><line x1="264" y1="754" x2="284" y2="754" stroke="#1d4e89" stroke-width="1" marker-end="url(#arrow-accent)"/><text x="294" y="760" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">headline result</text><rect x="398" y="754" width="8" height="12" transform="translate(6,-8)" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/><text x="428" y="760" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">activation</text><text x="32" y="780" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">Status: implemented. The Macro Agent is the only agent whose output passes through enforce().</text>
+</svg>
+</div>
+<p class="cap">Figure 6.1c — Macro analysis sequence. enforce() splits the prose into claims and verifies each against the retrieved passages plus synthetic indicator passages. In block mode a blocked sentence is removed from the output; in log_only it is kept and logged (Figure 7.3). Missing required series raise ValueError before the agent runs.</p>
+<p class="ev"><b>Evidence:</b> <code>backend/app/orchestration/composition.py:74-118</code>, <code>backend/app/data/macro_indicators.py</code>, <code>backend/app/rag/retrievers.py</code>, <code>backend/app/agents/macro.py:277-369</code>, <code>backend/app/grounding/enforcement.py</code>, <code>backend/app/agents/prompts/macro_v2.md</code></p>
+
+<footer>PSX Multi-Agent Financial Advisor · Software Design Specification · reverse-engineered from commit 8ff879c</footer>
+</div>
+</body>
+</html>

@@ -188,3 +188,67 @@ All by Maryam:
 - More dates and investor profiles before reporting run-to-run variation.
 - Suggest to Mahrukh: classify blocked claims (digits in names, rounding,
   wrong citation, unsupported) in the RQ1 manual check.
+
+---
+
+# Continued on 2026-12-06 (same session) — SDS diagrams and blocked-claim check
+
+**Who:** Maryam Asif
+
+## Decisions taken
+
+- (Maryam; agreed by the team, including Mahrukh as owner of
+  `app/grounding`) A claim-checker fix was agreed: digits inside names (M2,
+  10-year, 3-month) are not numbers, and a figure written with decimals also
+  matches a more precise cited figure that rounds to it. It is kept on a
+  local branch and **not merged**: with it, test runs failed at the debate
+  because the debate request exceeded Groq's free-tier limit of 8,000 tokens
+  per minute. No results from those runs are reported.
+- (Maryam) A second fix, letting each debate side see and cite the other
+  side's evidence from round 2, is kept as a proposal and not applied: it
+  has never run on the real model and changes the ADR-0006 debate.
+
+## Work done
+
+- (Maryam) SDS diagrams under `docs/sds/`: 30 diagrams (HTML with SVG) and 11
+  screenshots of the running frontend, exported to SVG, PNG and PDF, with
+  Word-ready SVG and JPG copies in `docs/sds/exports/for-sds-doc/`, an index
+  (`diagram-index.md`) and an architecture analysis. The backend is drawn
+  from `main` (`084f077`). The frontend's API connection is drawn from
+  Falah's branch `feature/frontend-integration` (`646287c`), not yet merged;
+  the affected figures say so.
+- (Maryam) `.gitignore`: ignore `.omc/`.
+- (Maryam) Checked each of the 14 claims blocked in the four saved runs
+  against the passage it cited. **Correction to the 2026-12-06 results
+  above:** the claim "SBP's monetary policy committee notes moderate pickup
+  in activity ..." is supported by its cited passage (SBP monetary policy
+  statement, 18 March 2024: "The MPC noted ... moderate pick-up in economic
+  activity ..."). It was blocked only because the passage says "MPC", not
+  "SBP" or "Monetary Policy Committee". So 13 of the 14 blocks were checker
+  false positives and 1 was a real error (a correct USD/PKR rate cited to
+  the dollar index), not 2. At least 41 hard claims were checked: at most
+  34% blocked, at most 2.4% real errors. `docs/maryam-components.md`
+  finding 7 and the limitations were updated.
+
+## Problems found
+
+- The blocked-claim rate overstates errors about fourteen-fold on these
+  runs (14 blocks, 1 real error). Causes: digits in names (8), rounded
+  figures (4), a source named by acronym in the passage (1).
+- Groq's free tier limits the pipeline: 8,000 tokens per minute per request
+  and 200,000 tokens per day. Today's runs used up the daily limit.
+
+## Still open
+
+- The claim-checker fix needs Groq's paid tier, or a smaller debate input,
+  before its runs can finish; then all configurations must be re-run.
+- In the RQ1 manual check, label each blocked claim (digit in a name,
+  rounding, source named differently, wrong citation, unsupported) and
+  report the true-error rate alongside the blocked-claim rate.
+
+## Next session should
+
+1. Decide between Groq's paid tier and a smaller debate input, so the
+   claim-checker fix can be run to completion.
+2. Ask a second annotator to label the blocked claims, for the kappa the
+   RQ1 protocol needs.

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sequence: sector analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --paper: #fafaf7; --ink: #1f2430; --muted: #4a5468; --soft: #566074; --accent: #1d4e89;
+  --sans: 'Geist', system-ui, sans-serif; --serif: 'Instrument Serif', 'Noto Serif', serif; --mono: 'Geist Mono', ui-monospace, monospace; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink);
+  min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 3rem 2rem; }
+.frame { max-width: 1328px; width: 100%; min-width: 0; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.eyebrow { font-family: var(--mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+h1 { font-family: var(--serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+  letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); margin-bottom: 0.4rem; }
+.sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; max-width: 72ch; }
+svg { width: 100%; min-width: 1280px; display: block; }
+.cap { margin-top: 1rem; font-size: 0.85rem; color: var(--ink); max-width: 90ch; }
+.ev { margin-top: 0.5rem; font-size: 0.75rem; color: var(--muted); max-width: 110ch; line-height: 1.5; }
+.ev code { font-family: var(--mono); font-size: 0.7rem; }
+.notes { margin: 0.5rem 0 0 1.1rem; font-size: 0.75rem; color: var(--muted); max-width: 100ch; line-height: 1.5; }
+footer { margin-top: 1.25rem; padding-top: 0.6rem; border-top: 1px solid rgba(31,36,48,0.12);
+  font-family: var(--mono); font-size: 0.65rem; color: var(--muted); }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">SDS §6.1d · Sequence diagram</p>
+<h1>Sequence: sector analysis</h1>
+<p class="sub">The Sector Agent receives the universe companies (identity only) and the two newest news items per sector from the 30 days before the as-of day (cut-off 00:00 Pakistan time).</p>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="seq-sector-analysis-title seq-sector-analysis-desc">
+<title id="seq-sector-analysis-title">Sequence: sector analysis</title>
+<desc id="seq-sector-analysis-desc">At build time the composition root downloads the news tags and selects point-in-time evidence; at run time the Sector Agent asks the LLM for sector views and rejects any citation outside a sector&#x27;s own evidence.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4a5468"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1d4e89"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2c6e63"/></marker><marker id="arrow-ink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1f2430"/></marker><marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#4a5468" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafaf7"/>
+<line x1="120" y1="120" x2="120" y2="680" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="380" y1="120" x2="380" y2="680" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="640" y1="120" x2="640" y2="680" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="900" y1="120" x2="900" y2="680" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1160" y1="120" x2="1160" y2="680" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="40" y1="276" x2="1240" y2="276" stroke="rgba(31,36,48,0.25)" stroke-width="0.8" stroke-dasharray="2,4"/>
+<rect x="576" y="532" width="560" height="124" rx="4" fill="rgba(31,36,48,0.02)" stroke="rgba(31,36,48,0.22)" stroke-width="1"/><rect x="576" y="532" width="36" height="16" rx="2" fill="#fafaf7" stroke="rgba(31,36,48,0.22)" stroke-width="1"/><text x="594" y="544" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">ALT</text>
+<line x1="584" y1="592" x2="1128" y2="592" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="4,3"/>
+<path d="M 124,168 L 376,168" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 376,208 L 124,208" fill="none" stroke="#4a5468" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 124,228 L 154,228 Q 160,228 160,234 L 160,242 Q 160,248 154,248 L 124,248" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 644,304 L 674,304 Q 680,304 680,310 L 680,318 Q 680,324 674,324 L 644,324" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 644,356 L 896,356" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 904,376 L 934,376 Q 940,376 940,382 L 940,390 Q 940,396 934,396 L 904,396" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 904,428 L 1156,428" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 1156,468 L 904,468" fill="none" stroke="#4a5468" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 904,492 L 934,492 Q 940,492 940,498 L 940,506 Q 940,512 934,512 L 904,512" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 896,576 L 644,576" fill="none" stroke="#1d4e89" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<path d="M 896,632 L 644,632" fill="none" stroke="#4a5468" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="166" y="152" width="168" height="14" rx="2" fill="#fafaf7"/><text x="250" y="162" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">download_news_tags(revision)</text>
+<rect x="212" y="192" width="76" height="14" rx="2" fill="#fafaf7"/><text x="250" y="202" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">tags parquet</text>
+<rect x="166" y="231" width="176" height="14" rx="2" fill="#fafaf7"/><text x="170" y="241" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">news_evidence(as_of, 2/sector)</text>
+<rect x="44" y="271" width="60" height="13" rx="2" fill="#fafaf7"/><text x="48" y="280" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">RUN TIME ↓</text>
+<rect x="686" y="307" width="112" height="14" rx="2" fill="#fafaf7"/><text x="690" y="317" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">sector_input(view)</text>
+<rect x="706" y="340" width="128" height="14" rx="2" fill="#fafaf7"/><text x="770" y="350" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">run(SectorAgentInput)</text>
+<rect x="946" y="379" width="184" height="14" rx="2" fill="#fafaf7"/><text x="950" y="389" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">allowed citation ids per sector</text>
+<rect x="944" y="412" width="172" height="14" rx="2" fill="#fafaf7"/><text x="1030" y="422" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">system prompt + evidence JSON</text>
+<rect x="972" y="452" width="116" height="14" rx="2" fill="#fafaf7"/><text x="1030" y="462" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">SectorAnalysisDraft</text>
+<rect x="946" y="495" width="132" height="14" rx="2" fill="#fafaf7"/><text x="950" y="505" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">validate as MarketView</text>
+<text x="652" y="544" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">[each sector cites only its evidence]</text>
+<text x="588" y="606" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">[else]</text>
+<rect x="718" y="560" width="104" height="14" rx="2" fill="#fafaf7"/><text x="770" y="570" fill="#1d4e89" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">SectorAgentOutput</text>
+<rect x="720" y="616" width="100" height="14" rx="2" fill="#fafaf7"/><text x="770" y="626" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">SectorAgentError</text>
+<rect x="40" y="72" width="160" height="48" rx="6" fill="#fafaf7"/><rect x="40" y="72" width="160" height="48" rx="6" fill="#ffffff" stroke="#1f2430" stroke-width="1"/><text x="120" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">build_pipeline</text><text x="120" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">composition root</text>
+<rect x="300" y="72" width="160" height="48" rx="6" fill="#fafaf7"/><rect x="300" y="72" width="160" height="48" rx="6" fill="rgba(31,36,48,0.03)" stroke="rgba(31,36,48,0.45)" stroke-width="1"/><text x="380" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">HF Dataset Hub</text><text x="380" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">news/tags</text>
+<rect x="560" y="72" width="160" height="48" rx="6" fill="#fafaf7"/><rect x="560" y="72" width="160" height="48" rx="6" fill="#ffffff" stroke="#1f2430" stroke-width="1"/><text x="640" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Sector step</text><text x="640" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">sector_input + sector</text>
+<rect x="820" y="72" width="160" height="48" rx="6" fill="#fafaf7"/><rect x="820" y="72" width="160" height="48" rx="6" fill="rgba(29,78,137,0.07)" stroke="#1d4e89" stroke-width="1.2"/><text x="900" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Sector Agent</text><text x="900" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">SectorAnalysisAgent</text>
+<rect x="1080" y="72" width="160" height="48" rx="6" fill="#fafaf7"/><rect x="1080" y="72" width="160" height="48" rx="6" fill="rgba(31,36,48,0.03)" stroke="rgba(31,36,48,0.45)" stroke-width="1"/><text x="1160" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Groq LLM API</text><text x="1160" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">chat completions</text>
+<rect x="116" y="160" width="8" height="100" fill="#fafaf7"/><rect x="116" y="160" width="8" height="100" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/>
+<rect x="376" y="160" width="8" height="56" fill="#fafaf7"/><rect x="376" y="160" width="8" height="56" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/>
+<rect x="636" y="300" width="8" height="340" fill="#fafaf7"/><rect x="636" y="300" width="8" height="340" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/>
+<rect x="896" y="348" width="8" height="284" fill="#fafaf7"/><rect x="896" y="348" width="8" height="284" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/>
+<rect x="1156" y="420" width="8" height="56" fill="#fafaf7"/><rect x="1156" y="420" width="8" height="56" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/>
+<line x1="32" y1="704" x2="1248" y2="704" stroke="rgba(31,36,48,0.12)" stroke-width="0.8"/><text x="32" y="720" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text><line x1="100" y1="714" x2="120" y2="714" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/><text x="130" y="720" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">call</text><line x1="178" y1="714" x2="198" y2="714" stroke="#4a5468" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/><text x="208" y="720" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">return</text><line x1="264" y1="714" x2="284" y2="714" stroke="#1d4e89" stroke-width="1" marker-end="url(#arrow-accent)"/><text x="294" y="720" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">headline result</text><rect x="398" y="714" width="8" height="12" transform="translate(6,-8)" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/><text x="428" y="720" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">activation</text><text x="32" y="740" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">Status: implemented. No claim enforcement on Sector output; only the citation-scope check.</text>
+</svg>
+</div>
+<p class="cap">Figure 6.1d — Sector analysis sequence. Company prices and fundamentals are not yet passed to the Sector Agent; the input carries company identity and news evidence only. The system prompt is an inline string in agents/sector.py (CLAUDE.md asks for prompt files).</p>
+<p class="ev"><b>Evidence:</b> <code>backend/app/orchestration/composition.py:143-190</code>, <code>backend/app/data/news.py</code>, <code>backend/app/agents/sector.py:119-230</code>, <code>backend/app/schemas/sector.py</code></p>
+
+<footer>PSX Multi-Agent Financial Advisor · Software Design Specification · reverse-engineered from commit 8ff879c</footer>
+</div>
+</body>
+</html>

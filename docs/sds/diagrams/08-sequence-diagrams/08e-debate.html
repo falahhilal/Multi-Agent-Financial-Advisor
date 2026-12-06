@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sequence: structured debate</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --paper: #fafaf7; --ink: #1f2430; --muted: #4a5468; --soft: #566074; --accent: #1d4e89;
+  --sans: 'Geist', system-ui, sans-serif; --serif: 'Instrument Serif', 'Noto Serif', serif; --mono: 'Geist Mono', ui-monospace, monospace; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink);
+  min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 3rem 2rem; }
+.frame { max-width: 1328px; width: 100%; min-width: 0; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.eyebrow { font-family: var(--mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+h1 { font-family: var(--serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+  letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); margin-bottom: 0.4rem; }
+.sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; max-width: 72ch; }
+svg { width: 100%; min-width: 1280px; display: block; }
+.cap { margin-top: 1rem; font-size: 0.85rem; color: var(--ink); max-width: 90ch; }
+.ev { margin-top: 0.5rem; font-size: 0.75rem; color: var(--muted); max-width: 110ch; line-height: 1.5; }
+.ev code { font-family: var(--mono); font-size: 0.7rem; }
+.notes { margin: 0.5rem 0 0 1.1rem; font-size: 0.75rem; color: var(--muted); max-width: 100ch; line-height: 1.5; }
+footer { margin-top: 1.25rem; padding-top: 0.6rem; border-top: 1px solid rgba(31,36,48,0.12);
+  font-family: var(--mono); font-size: 0.65rem; color: var(--muted); }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">SDS §6.1e · Sequence diagram</p>
+<h1>Sequence: structured debate</h1>
+<p class="sub">Both sides are played by one LLM, prompted per side and per round with the debate_side_v1 template. The agent sees the two market views only: no profile, no constraints.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="seq-debate-title seq-debate-desc">
+<title id="seq-debate-title">Sequence: structured debate</title>
+<desc id="seq-debate-desc">The Debate Agent compares the Macro and Sector market views topic by topic, debates only the disputed topics for up to three rounds, and resolves the final positions deterministically.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4a5468"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1d4e89"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2c6e63"/></marker><marker id="arrow-ink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1f2430"/></marker><marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#4a5468" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafaf7"/>
+<line x1="200" y1="120" x2="200" y2="580" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="640" y1="120" x2="640" y2="580" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1080" y1="120" x2="1080" y2="580" stroke="rgba(31,36,48,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="576" y="240" width="600" height="156" rx="4" fill="rgba(31,36,48,0.02)" stroke="rgba(31,36,48,0.22)" stroke-width="1"/><rect x="576" y="240" width="40" height="16" rx="2" fill="#fafaf7" stroke="rgba(31,36,48,0.22)" stroke-width="1"/><text x="596" y="252" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">LOOP</text>
+<path d="M 204,168 L 636,168" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 644,192 L 674,192 Q 680,192 680,198 L 680,206 Q 680,212 674,212 L 644,212" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 644,280 L 1076,280" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 1076,320 L 644,320" fill="none" stroke="#4a5468" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 644,348 L 674,348 Q 680,348 680,354 L 680,362 Q 680,368 674,368 L 644,368" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 644,420 L 674,420 Q 680,420 680,426 L 680,434 Q 680,440 674,440 L 644,440" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 644,468 L 674,468 Q 680,468 680,474 L 680,482 Q 680,488 674,488 L 644,488" fill="none" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 636,528 L 204,528" fill="none" stroke="#1d4e89" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="370" y="152" width="100" height="14" rx="2" fill="#fafaf7"/><text x="420" y="162" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">run(DebateInput)</text>
+<rect x="686" y="195" width="196" height="14" rx="2" fill="#fafaf7"/><text x="690" y="205" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">positions(); find disputed topics</text>
+<text x="652" y="252" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">[round 1..3 × side macro, sector]</text>
+<rect x="726" y="264" width="268" height="14" rx="2" fill="#fafaf7"/><text x="860" y="274" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">side prompt: round, disputed, rebuttal targets</text>
+<rect x="828" y="304" width="64" height="14" rx="2" fill="#fafaf7"/><text x="860" y="314" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">DraftRound</text>
+<rect x="686" y="351" width="196" height="14" rx="2" fill="#fafaf7"/><text x="690" y="361" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">validate protocol; re-prompt once</text>
+<rect x="686" y="423" width="224" height="14" rx="2" fill="#fafaf7"/><text x="690" y="433" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">resolve: equal final stance → resolved</text>
+<rect x="686" y="471" width="156" height="14" rx="2" fill="#fafaf7"/><text x="690" y="481" fill="#1f2430" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">winning_agent, market_view</text>
+<rect x="382" y="512" width="76" height="14" rx="2" fill="#fafaf7"/><text x="420" y="522" fill="#1d4e89" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">DebateOutput</text>
+<rect x="110" y="72" width="180" height="48" rx="6" fill="#fafaf7"/><rect x="110" y="72" width="180" height="48" rx="6" fill="#ffffff" stroke="#1f2430" stroke-width="1"/><text x="200" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Debate step</text><text x="200" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">run_pipeline</text>
+<rect x="550" y="72" width="180" height="48" rx="6" fill="#fafaf7"/><rect x="550" y="72" width="180" height="48" rx="6" fill="rgba(29,78,137,0.07)" stroke="#1d4e89" stroke-width="1.2"/><text x="640" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Debate Agent</text><text x="640" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">DebateAgent.run</text>
+<rect x="990" y="72" width="180" height="48" rx="6" fill="#fafaf7"/><rect x="990" y="72" width="180" height="48" rx="6" fill="rgba(31,36,48,0.03)" stroke="rgba(31,36,48,0.45)" stroke-width="1"/><text x="1080" y="92.5" fill="#1f2430" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Groq LLM API</text><text x="1080" y="107.5" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">chat completions</text>
+<rect x="636" y="160" width="8" height="376" fill="#fafaf7"/><rect x="636" y="160" width="8" height="376" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/>
+<rect x="1076" y="272" width="8" height="56" fill="#fafaf7"/><rect x="1076" y="272" width="8" height="56" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/>
+<rect x="96" y="600" width="640" height="36" rx="3" fill="#fafaf7" stroke="rgba(31,36,48,0.3)" stroke-width="0.8"/><text x="104" y="616" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" xml:space="preserve">No disputed topic: one synthetic round from the two views, no LLM call.</text><text x="104" y="629" fill="#4a5468" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" xml:space="preserve">Round 2 for a side is skipped when the other side made no round-1 argument.</text>
+<line x1="32" y1="664" x2="1248" y2="664" stroke="rgba(31,36,48,0.12)" stroke-width="0.8"/><text x="32" y="680" fill="#4a5468" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text><line x1="100" y1="674" x2="120" y2="674" stroke="#4a5468" stroke-width="1" marker-end="url(#arrow)"/><text x="130" y="680" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">call</text><line x1="178" y1="674" x2="198" y2="674" stroke="#4a5468" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/><text x="208" y="680" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">return</text><line x1="264" y1="674" x2="284" y2="674" stroke="#1d4e89" stroke-width="1" marker-end="url(#arrow-accent)"/><text x="294" y="680" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">headline result</text><rect x="398" y="674" width="8" height="12" transform="translate(6,-8)" fill="rgba(31,36,48,0.06)" stroke="#4a5468" stroke-width="0.8"/><text x="428" y="680" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">activation</text><text x="32" y="700" fill="#566074" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">Status: implemented as ADR-0006 describes (that ADR is still Proposed). A protocol violation after one re-prompt becomes a warning, not a failure.</text>
+</svg>
+</div>
+<p class="cap">Figure 6.1e — Debate sequence. A topic is resolved only if both final stances are equal; otherwise it is listed as unresolved with a neutral/hold placeholder. winning_agent is macro, sector, consensus or mixed. The round cap is MAX_ROUNDS = 3 with no extension.</p>
+<p class="ev"><b>Evidence:</b> <code>backend/app/agents/debate.py:169-330</code>, <code>backend/app/agents/prompts/debate_side_v1.md</code>, <code>backend/app/schemas/debate.py</code>, <code>backend/app/schemas/market_view.py</code>, <code>docs/adr/0006-market-debate-and-quant-tiebreaker.md</code></p>
+
+<footer>PSX Multi-Agent Financial Advisor · Software Design Specification · reverse-engineered from commit 8ff879c</footer>
+</div>
+</body>
+</html>
