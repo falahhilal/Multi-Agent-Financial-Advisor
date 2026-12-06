@@ -55,7 +55,7 @@ def d08a() -> Diagram:
                 "still returns 200 with status \"failed\", failed_step and the skipped steps. Step detail "
                 "is in Figure 6.1b.",
         status=("Status: implemented. The web frontend's create page calls this endpoint on branch "
-                "feature/frontend-integration, commit 646287c."),
+                "feature/frontend-integration, commit ffcf76f."),
         evidence=["backend/app/api/routes.py:30-82", "backend/app/main.py", "backend/app/api/schemas.py",
                   "backend/app/orchestration/composition.py:120-230", "backend/app/data/news.py"],
     )

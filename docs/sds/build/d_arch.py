@@ -6,7 +6,7 @@ from sdskit import (ACCENT, INK, MONO, MUTED, PAPER, SANS, SOFT, WHITE, Diagram,
 from d_ui import FE_BRANCH
 
 STATUS_FE = ("Status: implemented. The Web Frontend calls the API for new-portfolio runs only on "
-             + FE_BRANCH + "; its other pages show sample data.")
+             + FE_BRANCH + "; its other workspace pages show the returned run.")
 
 
 def d01() -> Diagram:
@@ -86,8 +86,8 @@ def d02() -> Diagram:
         caption="Figure 3.2 — Software architecture. Module names are the actual files or packages. "
                 "Offline ingestion (backend/jobs) and the index build sit outside this request path; "
                 "see Figures 13.1 and 13.2.",
-        status=("Status: implemented. L1 calls L2 only from the create and analysis pages, on " + FE_BRANCH
-                + "; its other pages show sample data."),
+        status=("Status: implemented. L1 calls L2 from the create page on " + FE_BRANCH
+                + "; the other workspace pages read the returned run from sessionStorage."),
         evidence=["frontend/src/app", "backend/app/api", "backend/app/orchestration", "backend/app/agents",
                   "backend/app/quant", "backend/app/grounding", "backend/app/rag", "backend/app/data",
                   "backend/app/schemas"],
@@ -135,7 +135,8 @@ def d03() -> Diagram:
                 "and frontend/package.json, and the Python version used by the workflows. The API port "
                 "is Uvicorn's default; it is not configured anywhere. The browser calls Uvicorn directly when "
                 "NEXT_PUBLIC_DEMO_MODE=false and NEXT_PUBLIC_API_BASE_URL are set (the .env.example default is "
-                "demo mode); CORS allows FRONTEND_ORIGINS, default http://localhost:3000.",
+                "demo mode); CORS allows FRONTEND_ORIGINS, default http://localhost:3000 (the integration branch "
+                "also admits http://127.0.0.1:3000).",
         status=("Status: confirmed by config. The browser-to-API call is on " + FE_BRANCH + ". A production "
                 "deployment is not defined in the repository (not shown)."),
         evidence=["backend/API_IMPLEMENTATION_NOTES.md", "backend/app/main.py", "frontend/package.json",
