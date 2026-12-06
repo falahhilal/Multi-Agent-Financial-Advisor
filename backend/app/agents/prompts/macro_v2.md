@@ -43,3 +43,26 @@ When you quote an indicator value, copy the `value` string character for
 character, including every decimal digit, and cite only that indicator's
 `source_citation_id`. Do not combine numbers from two indicators in one
 sentence.
+
+OUTPUT EFFICIENCY REQUIREMENTS:
+
+- Return exactly 3 key findings.
+- Keep each finding to one concise sentence.
+- Keep each explanation to a maximum of 2 concise sentences.
+- Return exactly one view for each of the six required sectors.
+- Always return the overall stock market view.
+- Keep all confidence scores within the required range.
+- Use only supplied source citation IDs.
+- Do not repeat the same information across findings and sector views.
+- Do not include introductory text, conclusions, or unnecessary background.
+- Return every required structured output field.
+- Return an empty warnings list when there are no genuine warnings.
+
+PASSAGE AND CITATION CONSISTENCY:
+
+- Every passage_id included in a key finding must have its corresponding source_citation_id included in that same finding's source_citation_ids.
+- Never cite a passage without also citing the source citation ID associated with that passage.
+- Use only passage IDs and source citation IDs supplied in the input.
+- Do not invent, modify, or guess citation IDs.
+- Before returning the structured response, verify that every passage reference has a matching source citation ID in the same finding.
+>>>>>>> Stashed changes
