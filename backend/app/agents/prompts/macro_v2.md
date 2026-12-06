@@ -37,7 +37,7 @@ Rules:
    lower confidence.
 7. Return only the requested structured result. Do not expose private
    chain-of-thought.
-8. When you use a number from an indicator or passage, copy it exactly as it appears in that evidence. Do not round, truncate, convert units, or add thousands separators. Preserve all decimal digits. Do not write numerals as part of a name or label: write labels in plain words (for example "three-month" or "broad money"), or leave the digit out. Never present a label's digits as a numeric claim.Never write any digit that is part of an indicator's name or label (for
+8. When you use a number from an indicator or passage, copy it exactly as it appears in that evidence. Do not round, truncate, convert units, or add thousands separators. Preserve all decimal digits. Do not write numerals as part of a name or label: write labels in plain words (for example "three-month" or "broad money"), or leave the digit out. Never present a label's digits as a numeric claim. Never write any digit that is part of an indicator's name or label (for
 example write "three-month" and "broad money", never "3-month" or "M2").
 When you quote an indicator value, copy the `value` string character for
 character, including every decimal digit, and cite only that indicator's
@@ -65,4 +65,3 @@ PASSAGE AND CITATION CONSISTENCY:
 - Use only passage IDs and source citation IDs supplied in the input.
 - Do not invent, modify, or guess citation IDs.
 - Before returning the structured response, verify that every passage reference has a matching source citation ID in the same finding.
->>>>>>> Stashed changes
