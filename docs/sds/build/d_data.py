@@ -36,7 +36,7 @@ def d04() -> Diagram:
            ("related_tickers", "list → ticker"), ("related_sectors", "list"), ("sentiment_label", "finbert"),
            ("is_primary", "bool")], note="HF NEWS/TAGS")
     entity(d, 700, 96, 240, "Company", [("# ticker", "string"), ("name", "string"), ("sector", "1 of 6"),
-           ("listed_from / to", "date | null")], focal=True, note="GIT PSX_V1.YAML")
+           ("listed_from / to", "date | null")], focal=True, note="git: psx_v1.yaml")
     entity(d, 1000, 96, 240, "DailyOHLCV", [("# → ticker", "string"), ("# trade_date", "date"),
            ("open, high, low, close", "decimal"), ("volume", "int")], note="HF COMPANY/")
     entity(d, 40, 420, 240, "MacroObservation", [("# series_key", "string"), ("# observation_date", "date"),
@@ -44,7 +44,7 @@ def d04() -> Diagram:
     entity(d, 360, 420, 240, "SbpChunk", [("# chunk_id", "string"), ("doc_id", "type:date"),
            ("published_at", "ts | null"), ("text", "string")], note="HF MACRO/SBP")
     entity(d, 680, 420, 240, "VectorRecord", [("# → chunk_id", "string"), ("embedding", "float[384]"),
-           ("published_at_ts", "int"), ("namespace", "macro_sbp")], note="LOCAL CHROMA")
+           ("published_at_ts", "int"), ("namespace", "macro_sbp")], note="local Chroma")
     entity(d, 1000, 420, 240, "RunResult", [("# run_id", "uuid hex"), ("as_of_date", "date"),
            ("status", "enum"), ("allocations[].ticker", "→ ticker")], note="JSON · PIPELINE_RUNS/")
     d.tag_text(160, 588, "standalone time series;", anchor="middle", size=8, layer="top")
@@ -79,21 +79,21 @@ def d04a() -> Diagram:
     rel(d, [(640, 436), (640, 520)], "1", "1", label="mapped as", side="right")
     entity(d, 80, 96, 240, "Universe", [("# version", "psx_v1"), ("companies[]", "18 rows"),
            ("historical_companies[]", "ENGRO"), ("cash", "CASH")], note="GIT YAML")
-    entity(d, 80, 300, 240, "Sector", [("# name", "1 of 6")], note="LITERAL")
+    entity(d, 80, 300, 240, "Sector", [("# name", "1 of 6")], note="literal")
     entity(d, 520, 260, 240, "Company", [("# ticker", "string"), ("name", "string"), ("→ sector", "string"),
            ("board_lot", "int | null"), ("listed_from", "date | null"), ("listed_to", "date | null"),
            ("data_available", "bool")], focal=True)
     entity(d, 900, 72, 300, "DailyOHLCV", [("# → ticker", "string"), ("# trade_date", "date"),
            ("open, high, low, close", "decimal > 0"), ("volume", "int ≥ 0"), ("adjusted_close", "null (todo)"),
-           ("dividend", "decimal | null"), ("source, fetched_at", "provenance")], note="PRICES/")
+           ("dividend", "decimal | null"), ("source, fetched_at", "provenance")], note="prices/")
     entity(d, 900, 280, 300, "CorporateAction", [("# → ticker", "string"), ("# action_type", "enum(5)"),
            ("# ex_date", "date"), ("announcement_date", "date | null"), ("published_at", "null (todo)"),
-           ("amount_per_share", "decimal | null")], note="CORPORATE_ACTIONS/")
+           ("amount_per_share", "decimal | null")], note="corporate_actions/")
     entity(d, 900, 480, 300, "CompanyFundamental", [("# → ticker", "string"), ("# statement_type", "string"),
            ("# source_item", "string"), ("# period_label", "string"), ("metric, value", "slug, decimal"),
-           ("report_date", "date | null")], note="FUNDAMENTALS/")
+           ("report_date", "date | null")], note="fundamentals/")
     entity(d, 520, 520, 240, "SectorMappingRow", [("# → ticker", "string"), ("universe_version", "psx_v1"),
-           ("name", "string"), ("sector", "string"), ("source", "string")], note="REFERENCE/ CSV")
+           ("name", "string"), ("sector", "string"), ("source", "string")], note="reference/ CSV")
     entity(d, 80, 470, 240, "DatasetManifest", [("# id", "stream_dataset"), ("source, fetch_mode", "string"),
            ("fetched_at", "ts utc"), ("git_commit", "sha"), ("files[]", "path, sha256"),
            ("hf_path, hf_revision", "string")], note="1 PER DATASET")
@@ -134,19 +134,19 @@ def d04b() -> Diagram:
            ("# observation_date", "date"), ("value", "float64"), ("unit", "string"),
            ("published_at", "ts")], note="EFFR · UST · H.10")
     entity(d, 344, 80, 260, "WdiObservation", [("# series_key", "string"), ("# observation_year", "int32"),
-           ("value", "float64"), ("published_at_rule", "string")], note="WORLD BANK")
+           ("value", "float64"), ("published_at_rule", "string")], note="World Bank")
     entity(d, 344, 230, 260, "BrentObservation", [("# period", "yyyy-mm"), ("observation_month", "date"),
-           ("value", "float64"), ("source_sha256", "string")], note="PINK SHEET")
+           ("value", "float64"), ("source_sha256", "string")], note="Pink Sheet")
     entity(d, 660, 80, 260, "SbpDocument", [("# doc_id", "type:date"), ("doc_type", "string"),
-           ("event_date", "date"), ("source_file", "pdf name")], note="DERIVED", dashed=True)
+           ("event_date", "date"), ("source_file", "pdf name")], note="derived", dashed=True)
     entity(d, 980, 80, 260, "SbpDecision", [("# → doc_id", "string"), ("decision", "string"),
-           ("rate_after", "decimal"), ("change_bps", "int"), ("parse_status", "string")], note="DECISIONS")
+           ("rate_after", "decimal"), ("change_bps", "int"), ("parse_status", "string")], note="decisions")
     entity(d, 660, 330, 260, "SbpChunk", [("# chunk_id", "sha-pNNN-cNNN"), ("→ doc_id", "string"),
            ("file_sha256", "string"), ("pdf_page", "int"), ("section_heading", "string | null"),
-           ("published_at", "ts | null"), ("text", "string")], focal=True, note="CHUNKS")
+           ("published_at", "ts | null"), ("text", "string")], focal=True, note="chunks")
     entity(d, 980, 330, 260, "VectorRecord", [("# → chunk_id", "string"), ("embedding", "float[384]"),
            ("source_name", "SBP type date"), ("published_at_ts", "int (-1 = null)"),
-           ("namespace", "macro_sbp")], note="LOCAL CHROMA")
+           ("namespace", "macro_sbp")], note="local Chroma")
     d.tag_text(180, 456, "series are independent; the pipeline", anchor="middle", size=8, layer="top")
     d.tag_text(180, 468, "reads 12 required series_keys", anchor="middle", size=8, layer="top")
     d.legend(ER_LEGEND)
@@ -178,22 +178,22 @@ def d04c() -> Diagram:
     rel(d, [(500, 410), (580, 410)], "1", "1")
     rel(d, [(860, 410), (1000, 410)], "N", "M", label="mentions")
     entity(d, 40, 100, 200, "GdeltArticle", [("# article_id", "string"), ("url", "string"),
-           ("seendate", "ts utc"), ("query_sha", "string")], note="GDELT/")
+           ("seendate", "ts utc"), ("query_sha", "string")], note="gdelt/")
     entity(d, 320, 100, 200, "GdeltFullText", [("# → article_id", "string"), ("title", "string"),
-           ("first_public_at", "ts utc"), ("full_text", "string")], note="GDELT_TEXT/")
+           ("first_public_at", "ts utc"), ("full_text", "string")], note="gdelt_text/")
     entity(d, 560, 100, 200, "RssArticle", [("# article_id", "string"), ("canonical_url", "string"),
-           ("published_at", "ts utc"), ("feed_name", "string")], note="RSS/ · HOURLY")
+           ("published_at", "ts utc"), ("feed_name", "string")], note="rss/, hourly")
     entity(d, 800, 100, 200, "AajArticle", [("# article_id", "string"), ("site_article_id", "string"),
-           ("published_at", "ts utc"), ("tags", "list")], note="AAJ_PSX/")
+           ("published_at", "ts utc"), ("tags", "list")], note="aaj_psx/")
     entity(d, 1040, 100, 200, "NationArticle", [("# article_id", "string"), ("url_day", "date"),
-           ("first_public_at", "ts utc"), ("is_market", "bool")], note="NATION/")
+           ("first_public_at", "ts utc"), ("is_market", "bool")], note="nation/")
     entity(d, 200, 340, 300, "FinbertScore", [("# source_dataset", "string"), ("# → article_id", "string"),
            ("label", "pos | neg | neutral"), ("score_positive..neutral", "float32"),
-           ("model_revision", "0bc2ac10")], note="SENTIMENT/")
+           ("model_revision", "0bc2ac10")], note="sentiment/")
     entity(d, 580, 340, 280, "NewsTag", [("# source_dataset", "string"), ("# → article_id", "string"),
            ("related_tickers", "list → ticker"), ("related_sectors", "list"), ("sentiment_label", "string"),
-           ("is_primary", "bool"), ("market_relevant", "bool")], focal=True, note="TAGS/TAGS-V1")
-    entity(d, 1000, 340, 240, "Company", [("# ticker", "string"), ("sector", "1 of 6")], note="GIT UNIVERSE")
+           ("is_primary", "bool"), ("market_relevant", "bool")], focal=True, note="tags/tags-v1")
+    entity(d, 1000, 340, 240, "Company", [("# ticker", "string"), ("sector", "1 of 6")], note="git: universe")
     d.legend(ER_LEGEND)
     return d
 
@@ -238,7 +238,7 @@ def d04d() -> Diagram:
            ("component_versions", "map")])
     entity(d, 80, 300, 280, "StepRecord", [("step", "5 names"), ("status", "succeeded|failed|skipped"),
            ("started_at", "ts | null"), ("finished_at", "ts | null"), ("error", "string | null")],
-           note="EXACTLY 5")
+           note="exactly 5")
     entity(d, 940, 72, 280, "RiskConstraints", [("risk_level", "3 levels"), ("max_equity_pct", "0..100"),
            ("min_liquidity_pct", "0..100"), ("max_single_stock_pct", "0..100"),
            ("max_sector_pct", "0..100"), ("time_horizon", "enum"), ("behavioral_flags", "list")])

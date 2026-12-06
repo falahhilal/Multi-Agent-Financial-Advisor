@@ -14,32 +14,29 @@ elements, deep teal for external/HTTP calls.
 from __future__ import annotations
 
 import html
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
 # ----------------------------------------------------------------- tokens
-PAPER = "#fafaf7"
-PAPER2 = "#f0f0eb"
-INK = "#1f2430"
-MUTED = "#4a5468"
-SOFT = "#566074"
-ACCENT = "#1d4e89"
-LINK = "#2c6e63"
+PAPER = "#ffffff"
+PAPER2 = "#f5f5f5"
+INK = "#000000"
+MUTED = "#333333"
+SOFT = "#555555"
+ACCENT = "#2f5597"
+LINK = "#38761d"
 WHITE = "#ffffff"
-INK_RGB = (31, 36, 48)
-ACCENT_RGB = (29, 78, 137)
-MUTED_RGB = (74, 84, 104)
-LINK_RGB = (44, 110, 99)
+INK_RGB = (0, 0, 0)
+ACCENT_RGB = (47, 85, 151)
+MUTED_RGB = (51, 51, 51)
+LINK_RGB = (56, 118, 29)
 
-SANS = "'Geist', system-ui, sans-serif"
-MONO = "'Geist Mono', ui-monospace, monospace"
-SERIF = "'Instrument Serif', 'Noto Serif', serif"
+SANS = "Arial, Helvetica, sans-serif"
+MONO = SANS
+SERIF = SANS
 
-FONT_LINK = (
-    '<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:'
-    "ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600"
-    '&display=swap" rel="stylesheet">'
-)
+FONT_LINK = ""
 
 
 def ink(a: float) -> str:
@@ -60,13 +57,13 @@ def lnk(a: float) -> str:
 
 # node treatments (style-guide "Node type -> treatment")
 TREAT = {
-    "focal": (acc(0.07), ACCENT, None),
+    "focal": ("#dae8fc", "#6c8ebf", None),
     "backend": (WHITE, INK, None),
-    "store": (ink(0.05), MUTED, None),
-    "external": (ink(0.03), ink(0.45), None),
-    "input": (mut(0.10), SOFT, None),
-    "optional": (ink(0.02), ink(0.35), "4,3"),
-    "security": (acc(0.05), acc(0.5), "4,4"),
+    "store": ("#f5f5f5", "#666666", None),
+    "external": ("#fff2cc", "#d6b656", None),
+    "input": ("#d5e8d4", "#82b366", None),
+    "optional": (WHITE, "#999999", "4,3"),
+    "security": ("#e1d5e7", "#9673a6", "4,4"),
 }
 
 E = html.escape
@@ -81,6 +78,11 @@ def text_w(s: str, size: float, mono: bool = False, ls_em: float = 0.0) -> float
     return len(s) * size * (per + ls_em)
 
 
+def mask_w(s: str, size: float) -> int:
+    """Width of the white patch behind a label: close to Arial's real width, so it hugs the text."""
+    return int(len(s) * size * 0.55 + 7)
+
+
 def r4(v: float) -> int:
     """Round up to the 4px grid."""
     v = int(-(-v // 1))
@@ -91,7 +93,7 @@ WARN: list[str] = []
 
 
 # ----------------------------------------------------------------- paths
-def orth(points: list[tuple[float, float]], r: float = 8) -> str:
+def orth(points: list[tuple[float, float]], r: float = 0) -> str:
     """Orthogonal polyline through ``points`` with quarter-curve corners."""
     if len(points) < 2:
         raise ValueError("need two points")
@@ -146,13 +148,10 @@ class Diagram:
             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{f}" '
             f'stroke="{st}" stroke-width="0.8"{dash}/>'
         )
-        lab = label.upper()
-        lw = r4(text_w(lab, 7, True, 0.14) + 12)
-        lx = x + w - 12 - lw if label_right else x + 12
+        lx, anchor = (x + w - 10, "end") if label_right else (x + 10, "start")
         self.zones.append(
-            f'<rect x="{lx}" y="{y + 4}" width="{lw}" height="12" rx="2" fill="{PAPER}"/>'
-            f'<text x="{lx + lw / 2:g}" y="{y + 13}" fill="{SOFT}" font-size="7" '
-            f'font-family="{MONO}" text-anchor="middle" letter-spacing="0.14em">{esc(lab)}</text>'
+            f'<text x="{lx}" y="{y + 15}" fill="{MUTED}" font-size="9" '
+            f'font-family="{SANS}" text-anchor="{anchor}">{esc(label)}</text>'
         )
 
     # ------------------------------------------------------------ nodes
@@ -168,12 +167,9 @@ class Diagram:
         ]
         tagc = ACCENT if kind == "focal" else (LINK if kind == "external" else SOFT)
         if tag:
-            tw = r4(text_w(tag, 7, True, 0.08) + 8)
             out.append(
-                f'<rect x="{x + 8}" y="{y + 6}" width="{tw}" height="12" rx="2" fill="none" '
-                f'stroke="{tagc}" stroke-opacity="0.55" stroke-width="0.8"/>'
-                f'<text x="{x + 8 + tw / 2:g}" y="{y + 15}" fill="{tagc}" font-size="7" '
-                f'font-family="{MONO}" text-anchor="middle" letter-spacing="0.08em">{esc(tag)}</text>'
+                f'<text x="{x + w / 2:g}" y="{y + 15}" fill="{MUTED}" font-size="9" '
+                f'font-family="{SANS}" text-anchor="middle">\u00ab{esc(tag.lower())}\u00bb</text>'
             )
         if badge:
             bw = r4(text_w(badge, 7, True, 0.08) + 8)
@@ -246,7 +242,6 @@ class Diagram:
 
     def label_on(self, pts, text, side="above", seg=None, at=None):
         """Place a masked label beside segment ``seg`` (default: longest)."""
-        text = text.upper()
         if len(text) > 14:
             WARN.append(f"[{self.slug}] arrow label >14 chars: {text}")
         if seg is None:
@@ -259,7 +254,7 @@ class Diagram:
                 mx = at
             else:
                 my = at
-        w = r4(text_w(text, 8, True, 0.06) + 8)
+        w = mask_w(text, 9)
         h = 12
         if y1 == y2:  # horizontal
             rx = mx - w / 2
@@ -269,8 +264,8 @@ class Diagram:
             rx = mx + 8 if side == "right" else mx - 8 - w
         self.labels.append(
             f'<rect x="{rx:g}" y="{ry:g}" width="{w}" height="{h}" rx="2" fill="{PAPER}"/>'
-            f'<text x="{rx + w / 2:g}" y="{ry + 9:g}" fill="{SOFT}" font-size="8" '
-            f'font-family="{MONO}" text-anchor="middle" letter-spacing="0.06em">{esc(text)}</text>'
+            f'<text x="{rx + w / 2:g}" y="{ry + 9:g}" fill="{MUTED}" font-size="9" '
+            f'font-family="{SANS}" text-anchor="middle">{esc(text)}</text>'
         )
 
     def tag_text(self, x, y, text, color=None, anchor="start", size=8, ls="0.06em",
@@ -296,30 +291,25 @@ class Diagram:
         self._legend_y = y
 
     def _legend_svg(self) -> str:
-        if not self.legend_items and not self.status:
+        if not self.legend_items:
             return ""
         ly = self._legend_y if getattr(self, "_legend_y", None) else self.height - 44
         out = [
             f'<line x1="32" y1="{ly - 12}" x2="{self.width - 32}" y2="{ly - 12}" '
             f'stroke="{ink(0.12)}" stroke-width="0.8"/>',
-            f'<text x="32" y="{ly + 4}" fill="{MUTED}" font-size="8" font-family="{MONO}" '
-            f'letter-spacing="0.14em">LEGEND</text>',
+            f'<text x="32" y="{ly + 4}" fill="{INK}" font-size="9" font-weight="bold" font-family="{SANS}" '
+            f'>Legend:</text>',
         ]
         x = 100
         for kind, lab in self.legend_items:
             out.append(self._swatch(kind, x, ly - 4))
             out.append(
-                f'<text x="{x + 30}" y="{ly + 4}" fill="{SOFT}" font-size="8" '
-                f'font-family="{MONO}" letter-spacing="0.04em">{esc(lab)}</text>'
+                f'<text x="{x + 30}" y="{ly + 4}" fill="{INK}" font-size="9" '
+                f'font-family="{SANS}">{esc(lab)}</text>'
             )
-            x += 30 + r4(text_w(lab, 8, True, 0.04)) + 24
+            x += 30 + r4(text_w(lab, 9)) + 16
         if x > self.width - 20:
             WARN.append(f"[{self.slug}] legend overflows ({x} > {self.width})")
-        if self.status:
-            out.append(
-                f'<text x="32" y="{ly + 24}" fill="{SOFT}" font-size="8" font-family="{MONO}" '
-                f'letter-spacing="0.04em">{esc(self.status)}</text>'
-            )
         return "".join(out)
 
     def _swatch(self, kind, x, y):
@@ -360,6 +350,7 @@ class Diagram:
             + self.zones + self.arrows + self.labels + self.nodes + self.top
             + [self._legend_svg()]
         )
+        body = re.sub(r' letter-spacing="[^"]*"', "", body).replace(" \u00b7 ", ", ").replace("\u00b7", ",")
         return (
             f'<svg viewBox="0 0 {self.width} {self.height}" xmlns="http://www.w3.org/2000/svg" '
             f'role="img" aria-labelledby="{self.slug}-title {self.slug}-desc">\n'
@@ -393,10 +384,8 @@ body {{ font-family: var(--sans); background: var(--paper); color: var(--ink);
   min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 3rem 2rem; }}
 .frame {{ max-width: {self.width + 48}px; width: 100%; min-width: 0; }}
 .diagram-container {{ width: 100%; overflow-x: auto; }}
-.eyebrow {{ font-family: var(--mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
-  text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }}
-h1 {{ font-family: var(--serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
-  letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); margin-bottom: 0.4rem; }}
+.eyebrow {{ font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }}
+h1 {{ font-size: 1.5rem; font-weight: bold; line-height: 1.2; color: var(--ink); margin-bottom: 0.4rem; }}
 .sub {{ color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; max-width: 72ch; }}
 svg {{ width: 100%; min-width: {self.width}px; display: block; }}
 .cap {{ margin-top: 1rem; font-size: 0.85rem; color: var(--ink); max-width: 90ch; }}
@@ -432,7 +421,7 @@ footer {{ margin-top: 1.25rem; padding-top: 0.6rem; border-top: 1px solid rgba(3
 
 
 # ===================================================================== ER
-def entity(d: Diagram, x, y, w, name, fields, tag="ENTITY", focal=False, note=None, dashed=False):
+def entity(d: Diagram, x, y, w, name, fields, tag=None, focal=False, note=None, dashed=False):
     """ER entity box. fields: list of (name, type). '#' prefix = key, '→' = FK."""
     row = 18
     h = 40 + row * len(fields) + 10
@@ -440,6 +429,9 @@ def entity(d: Diagram, x, y, w, name, fields, tag="ENTITY", focal=False, note=No
     fill = acc(0.04) if focal else WHITE
     head = acc(0.10) if focal else ink(0.04)
     dash = ' stroke-dasharray="4,3"' if dashed else ""
+    # Name and note share one header line when they fit; otherwise the note goes above the name.
+    split = bool(tag) or bool(note and text_w(name, 14) + text_w(note, 9) + 36 > w)
+    ny = 32 if split else 25
     out = [
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{PAPER}"/>',
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{fill}" stroke="{stroke}" '
@@ -447,16 +439,18 @@ def entity(d: Diagram, x, y, w, name, fields, tag="ENTITY", focal=False, note=No
         f'<rect x="{x + 1}" y="{y + 1}" width="{w - 2}" height="38" rx="5" fill="{head}"/>',
         f'<line x1="{x}" y1="{y + 40}" x2="{x + w}" y2="{y + 40}" stroke="{acc(0.4) if focal else ink(0.22)}" '
         f'stroke-width="1"/>',
-        f'<text x="{x + 12}" y="{y + 15}" fill="{ACCENT if focal else MUTED}" font-size="7" '
-        f'font-family="{MONO}" letter-spacing="0.14em">{esc(tag)}</text>',
-        f'<text x="{x + 12}" y="{y + 32}" fill="{INK}" font-size="14" font-weight="600" '
+        (f'<text x="{x + 12}" y="{y + 15}" fill="{MUTED}" font-size="9" '
+         f'font-family="{SANS}">«{esc(tag.lower())}»</text>' if tag else ""),
+        f'<text x="{x + 12}" y="{y + ny}" fill="{INK}" font-size="14" font-weight="600" '
         f'font-family="{SANS}">{esc(name)}</text>',
     ]
     if text_w(name, 14) + 24 > w:
         WARN.append(f"[{d.slug}] entity name '{name}' too wide for {w}")
     if note:
-        out.append(f'<text x="{x + w - 12}" y="{y + 15}" fill="{SOFT}" font-size="7" font-family="{MONO}" '
-                   f'text-anchor="end" letter-spacing="0.08em">{esc(note)}</text>')
+        out.append(f'<text x="{x + w - 12}" y="{y + (15 if split else 25)}" fill="{SOFT}" font-size="9" '
+                   f'font-family="{SANS}" font-style="italic" text-anchor="end">{esc(note)}</text>')
+        if tag and text_w(tag, 9) + text_w(note, 9) + 40 > w:
+            WARN.append(f"[{d.slug}] entity tag '{tag}' and note '{note}' overlap in {w}")
     for i, (fname, ftype) in enumerate(fields):
         fy = y + 40 + 16 + row * i
         key = fname.startswith("#")
@@ -596,7 +590,7 @@ def uml_legend_items():
 def mlabel(d: Diagram, x, y, text, anchor="middle", size=9, color=None, mask=True, layer="labels"):
     """Mixed-case mono label on an opaque paper mask (sequence messages, guards, transitions).
     (x, y) is the text baseline anchor."""
-    w = r4(text_w(text, size, True) + 8)
+    w = mask_w(text, size)
     if anchor == "middle":
         rx = x - w / 2
     elif anchor == "start":
@@ -703,13 +697,13 @@ def self_msg(d: Diagram, cx, y, label, dy=20, reach=36):
 
 
 def fragment(d: Diagram, x, y, w, h, op, guard, div_y=None, else_guard="[else]", guard_x=None, else_x=None):
-    tw = r4(text_w(op.upper(), 8, True, 0.12) + 16)
-    d.zones.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{ink(0.02)}" '
+    tw = r4(text_w(op, 9) + 16)
+    d.zones.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="0" fill="none" '
                    f'stroke="{ink(0.22)}" stroke-width="1"/>'
                    f'<rect x="{x}" y="{y}" width="{tw}" height="16" rx="2" fill="{PAPER}" stroke="{ink(0.22)}" '
                    f'stroke-width="1"/>'
-                   f'<text x="{x + tw / 2:g}" y="{y + 12}" fill="{MUTED}" font-size="8" font-family="{MONO}" '
-                   f'text-anchor="middle" letter-spacing="0.12em">{esc(op.upper())}</text>')
+                   f'<text x="{x + tw / 2:g}" y="{y + 12}" fill="{INK}" font-size="9" font-family="{SANS}" '
+                   f'text-anchor="middle" font-weight="bold">{esc(op)}</text>')
     d.labels.append(f'<text x="{guard_x or x + tw + 8}" y="{y + 12}" fill="{MUTED}" font-size="8" font-family="{MONO}" '
                     f'letter-spacing="0.04em">{esc(guard)}</text>')
     if div_y is not None:
@@ -746,7 +740,7 @@ def decision(d: Diagram, cx, cy, label=None, r=16):
     d.nodes.append(f'<polygon points="{cx},{cy - r} {cx + r},{cy} {cx},{cy + r} {cx - r},{cy}" '
                    f'fill="{WHITE}" stroke="{INK}" stroke-width="1"/>')
     if label:
-        mlabel(d, cx + r + 6, cy - r + 2, label, anchor="start", size=8, layer="top")
+        mlabel(d, cx + r + 6, cy - r + 2, label, anchor="start", size=9, layer="top")
 
 
 def bar(d: Diagram, x, y, w, h=6, vertical=False):
@@ -760,7 +754,7 @@ def lanes(d: Diagram, x, y, w, heights, names, head=120):
     """Horizontal swimlanes: label column on the left, hairline dividers."""
     yy = y
     total = sum(heights)
-    d.zones.append(f'<rect x="{x}" y="{y}" width="{w}" height="{total}" rx="6" fill="{ink(0.015)}" '
+    d.zones.append(f'<rect x="{x}" y="{y}" width="{w}" height="{total}" rx="0" fill="none" '
                    f'stroke="{ink(0.2)}" stroke-width="0.8"/>'
                    f'<line x1="{x + head}" y1="{y}" x2="{x + head}" y2="{y + total}" stroke="{ink(0.2)}" '
                    f'stroke-width="0.8"/>')
@@ -768,9 +762,9 @@ def lanes(d: Diagram, x, y, w, heights, names, head=120):
         if i:
             d.zones.append(f'<line x1="{x}" y1="{yy}" x2="{x + w}" y2="{yy}" stroke="{ink(0.2)}" '
                            f'stroke-width="0.8"/>')
-        parts = nm.upper().split("\n")
+        parts = nm.split("\n")
         for j, p in enumerate(parts):
             d.zones.append(f'<text x="{x + 14}" y="{yy + hh / 2 + 3 - 6 * (len(parts) - 1) + 12 * j:g}" '
-                           f'fill="{MUTED}" font-size="8" font-family="{MONO}" letter-spacing="0.12em">'
+                           f'fill="{INK}" font-size="10" font-weight="bold" font-family="{SANS}">'
                            f'{esc(p)}</text>')
         yy += hh

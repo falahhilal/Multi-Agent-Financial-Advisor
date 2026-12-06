@@ -216,7 +216,7 @@ def d08d() -> Diagram:
     s.call(0, 1, 168, "download_news_tags(revision)")
     s.ret(1, 0, 208, "tags parquet")
     s.self_(0, 228, "news_evidence(as_of, 2/sector)")
-    _phase_line(d, 276, 40, 1240, "RUN TIME ↓")
+    _phase_line(d, 276, 40, 1240, "run time ↓")
     s.act(2, 300, 640)
     s.self_(2, 304, "sector_input(view)")
     s.act(3, 348, 632)

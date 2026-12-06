@@ -98,7 +98,7 @@ def d02() -> Diagram:
     x0, w0, y0, h = 96, 968, 64, 76
     # direction indicator
     d.arrow([(56, y0 + 16), (56, y0 + 6 * h - 16)], "muted")
-    d.tag_text(64, y0 + 3 * h + 4, "CALLS", anchor="start", size=8, ls="0.14em", color=SOFT)
+    d.tag_text(64, y0 + 3 * h + 4, "calls", anchor="start", size=9, color=SOFT)
     for i, (idx, name, comp, chips, note, focal) in enumerate(LAYERS):
         y = y0 + i * h
         fill = acc(0.07) if focal else (WHITE if i % 2 == 0 else "#f4f4f0")
@@ -179,7 +179,7 @@ def d03() -> Diagram:
     d.chip(320, 552, 208, "data/macro/*.parquet", "")
     d.chip(320, 584, 208, "data/rag/chroma", "≥0.5")
     d.node(872, 104, 336, 128, "Workflow runner", "Python 3.12 · HF_TOKEN secret", tag="VM",
-           badge="CRON", align="top")
+           badge="cron", align="top")
     d.chip(888, 168, 304, "jobs.news_rss", "hourly :23")
     d.chip(888, 198, 304, "jobs.news_gdelt", "daily 21:41 UTC")
     d.node(872, 328, 240, 96, "Groq Cloud", "OpenAI-compatible API", tag="MANAGED", kind="external",

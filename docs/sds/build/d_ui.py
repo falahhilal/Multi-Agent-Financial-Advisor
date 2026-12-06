@@ -38,7 +38,7 @@ def d11() -> Diagram:
         y = 88 + 88 * i
         d.arrow([(560, y + 32), (720, y + 32)], "muted")
         d.node(720, y, 220, 64, name, route, sub2=sub, kind="focal" if i == 2 else "backend")
-    d.node(360, 88, 200, 504, "Sidebar", "WORKSPACE: 5 links", sub2="DEVELOPER: 1 link", tag="APPSHELL")
+    d.node(360, 88, 200, 504, "Sidebar", "Workspace: 5 links", sub2="Developer: 1 link", tag="APPSHELL")
     d.arrow([(1140, 248), (1140, 120), (940, 120)], "muted", label="sign in", seg=1)
     d.arrow([(1040, 296), (940, 296)], "accent", label="get started")
     d.arrow([(1140, 344), (1140, 472), (940, 472)], "muted", label="audit link", seg=1)
