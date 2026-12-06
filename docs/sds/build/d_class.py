@@ -1,14 +1,13 @@
 """Section 5.2: UML class diagrams, split by package to stay inside the 7-class budget."""
 
-from sdskit import UML_DEFS, Diagram, uclass, uml_legend_items, urel
+from sdskit import Diagram, uclass, urel
 
 UML_NOTE = ("Attributes and operations are abridged to the members that matter for the design; "
             "private helpers (leading underscore functions) are omitted.")
 
 
 def _uml(d: Diagram) -> Diagram:
-    d.extra_defs.append(UML_DEFS)
-    d.legend(uml_legend_items())
+    """UML notation is standard, so no legend; the kit already defines the UML markers."""
     return d
 
 
@@ -29,34 +28,35 @@ def d05() -> Diagram:
         evidence=["backend/app/orchestration/state.py", "backend/app/orchestration/pipeline.py",
                   "backend/app/orchestration/composition.py", "backend/app/orchestration/investor.py"],
     ))
-    urel(d, [(340, 150), (490, 150)], "depend", label="creates")
-    urel(d, [(940, 150), (790, 150)], "depend", label="runs")
-    urel(d, [(560, 208), (560, 300), (210, 300), (210, 380)], "compose", mult_b="1", label="investor",
+    d.width, d.height = 944, 484
+    urel(d, [(236, 60), (306, 60)], "depend", label="creates")
+    urel(d, [(646, 60), (576, 60)], "depend", label="runs")
+    urel(d, [(340, 135), (340, 172), (144, 172), (144, 210)], "compose", mult_b="1", label="investor",
          label_seg=1)
-    urel(d, [(640, 208), (640, 380)], "compose", mult_b="1", label="market", side="right")
-    urel(d, [(720, 208), (720, 300), (1070, 300), (1070, 380)], "compose", mult_b="1",
+    urel(d, [(460, 135), (460, 210)], "compose", mult_b="1", label="market", side="right")
+    urel(d, [(540, 135), (540, 172), (800, 172), (800, 210)], "compose", mult_b="1",
          label="constructor", label_seg=1)
-    urel(d, [(640, 506), (640, 560)], "depend", label="reads", side="right")
-    uclass(d, 40, 96, 300, "composition", stereo="module",
+    urel(d, [(472, 346), (472, 400)], "depend", label="reads", side="right")
+    uclass(d, 16, 16, 220, "composition", stereo="module",
            ops=["+ build_pipeline(as_of_date,", "    questionnaire): Pipeline"])
-    uclass(d, 490, 96, 300, "Pipeline", stereo="dataclass", focal=True,
+    uclass(d, 306, 16, 270, "Pipeline", stereo="dataclass", focal=True,
            attrs=["+ investor: InvestorSteps", "+ market: MarketSteps", "+ constructor: ConstructorStep",
                   "+ component_versions: dict[str, str]"])
-    uclass(d, 940, 96, 300, "pipeline", stereo="module",
+    uclass(d, 646, 16, 270, "pipeline", stereo="module",
            ops=["+ run_pipeline(pipeline, as_of_date,", "    on_event, run_id): RunResult",
                 "+ git_sha(): str | None"])
-    uclass(d, 40, 380, 340, "InvestorSteps", stereo="dataclass",
+    uclass(d, 16, 210, 256, "InvestorSteps", stereo="dataclass",
            attrs=["+ profile: () → RiskProfilerOutput", "+ build_context: () →",
                   "    PortfolioBuildContext"])
-    uclass(d, 440, 380, 400, "MarketSteps", stereo="dataclass",
+    uclass(d, 296, 210, 352, "MarketSteps", stereo="dataclass",
            attrs=["+ macro_input: (view) → MacroAgentInput", "+ sector_input: (view) → SectorAgentInput",
                   "+ macro: (MacroAgentInput) → MacroAgentOutput",
                   "+ sector: (SectorAgentInput) → SectorAgentOutput",
                   "+ debate: (DebateInput) → DebateOutput"])
-    uclass(d, 900, 380, 340, "ConstructorStep", stereo="dataclass",
+    uclass(d, 672, 210, 256, "ConstructorStep", stereo="dataclass",
            attrs=["+ run: (PortfolioConstructorInput,", "    PortfolioBuildContext)",
                   "    → PortfolioConstructorOutput"])
-    uclass(d, 490, 560, 300, "MarketAgentView", stereo="pydantic", attrs=["+ as_of_date: date"])
+    uclass(d, 382, 400, 180, "MarketAgentView", stereo="pydantic", attrs=["+ as_of_date: date"])
     return d
 
 
@@ -80,33 +80,34 @@ def d05b() -> Diagram:
                   "backend/app/agents/portfolio_constructor.py", "backend/app/agents/risk_profiler.py",
                   "backend/app/grounding/registry.py"],
     ))
-    urel(d, [(176, 300), (176, 131), (490, 131)], "depend", label="uses", label_seg=1)
-    urel(d, [(560, 300), (560, 166)], "depend")
-    urel(d, [(720, 300), (720, 166)], "depend")
-    urel(d, [(1100, 300), (1100, 131), (790, 131)], "depend", label="uses", label_seg=1)
-    urel(d, [(176, 482), (176, 560)], "aggregate", mult_b="1", label="registry", side="right")
-    uclass(d, 490, 96, 300, "StructuredChatModel", stereo="interface",
+    d.width, d.height = 914, 412
+    urel(d, [(272, 54), (332, 54)], "depend", label="uses")
+    urel(d, [(457, 150), (457, 92)], "depend")
+    urel(d, [(577, 336), (612, 336), (612, 72), (582, 72)], "depend")
+    urel(d, [(642, 40), (582, 40)], "depend", label="uses")
+    urel(d, [(144, 213), (144, 264)], "aggregate", mult_b="1", label="registry", side="left")
+    uclass(d, 332, 16, 250, "StructuredChatModel", stereo="interface",
            ops=["+ with_structured_output(schema)"])
-    uclass(d, 32, 300, 288, "MacroAgent", focal=True,
+    uclass(d, 16, 16, 256, "MacroAgent", focal=True,
            attrs=["- _model: Runnable[MacroDraft]", "- _template: str  (macro_v2)", "- _now: () → datetime",
                   "+ model_id: str", "+ enforcement_mode: block|log_only", "+ registry: ClaimRegistry",
                   "+ last_enforcement: Result | None"],
            ops=["+ from_groq_env(now): MacroAgent", "+ run(MacroAgentInput): Output"])
-    uclass(d, 344, 300, 280, "SectorAnalysisAgent",
+    uclass(d, 339, 150, 236, "SectorAnalysisAgent",
            attrs=["- _model: Runnable[Draft]"],
            ops=["+ from_groq_env(): Self", "+ run(SectorAgentInput): Output"])
-    uclass(d, 648, 300, 280, "DebateAgent",
+    uclass(d, 337, 280, 240, "DebateAgent",
            attrs=["- _model: Runnable[DraftRound]", "- _template: str"],
            ops=["+ from_groq_env(): Self", "+ run(DebateInput): DebateOutput"])
-    uclass(d, 952, 300, 296, "PortfolioConstructor",
+    uclass(d, 642, 16, 256, "PortfolioConstructor",
            attrs=["- _model: Runnable[Prose]", "- _now: () → datetime", "- _model_id: str",
                   "- _universe: Universe", "- _params: AllocationParams", "- _price_lookup: fn | None",
                   "- _template: str"],
            ops=["+ from_groq_env(now, price_lookup)", "+ run(input, context): Output"])
-    uclass(d, 32, 560, 288, "ClaimRegistry",
+    uclass(d, 16, 264, 256, "ClaimRegistry",
            attrs=["- _records: list[ClaimRecord]", "- _violations: list"],
            ops=["+ append(record)", "+ records(): tuple", "+ write_jsonl(path): int"])
-    uclass(d, 344, 560, 280, "risk_profiler", stereo="module",
+    uclass(d, 642, 264, 256, "risk_profiler", stereo="module",
            attrs=["+ LIMITS: dict[RiskLevel, Limits]"],
            ops=["+ assess(q): Assessment", "+ run(RiskProfilerInput): Output"])
     return d
@@ -129,38 +130,35 @@ def d05c() -> Diagram:
         evidence=["backend/app/main.py", "backend/app/api/routes.py", "backend/app/api/schemas.py",
                   "backend/app/schemas/run.py"],
     ))
-    urel(d, [(300, 150), (380, 150)], "depend", label="includes")
-    urel(d, [(800, 150), (880, 150)], "depend", label="returns")
-    urel(d, [(420, 220), (420, 300), (170, 300), (170, 400)], "depend", label="returns", label_seg=1)
-    urel(d, [(520, 220), (520, 400)], "depend", label="accepts", side="right")
-    urel(d, [(660, 440), (720, 440)], "compose", mult_b="1")
-    urel(d, [(720, 600), (660, 600)], "compose", mult_b="0..*")
-    uclass(d, 40, 96, 260, "main", stereo="module",
+    d.width, d.height = 948, 456
+    urel(d, [(272, 60), (336, 60)], "depend", label="includes")
+    urel(d, [(640, 60), (704, 60)], "depend", label="returns")
+    urel(d, [(360, 143), (360, 166), (131, 166), (131, 190)], "depend", label="returns", label_seg=1)
+    urel(d, [(488, 143), (488, 190)], "depend", label="accepts", side="right")
+    urel(d, [(603, 232), (651, 232)], "compose", mult_b="1")
+    urel(d, [(651, 380), (596, 380)], "compose", mult_b="0..*")
+    uclass(d, 16, 16, 256, "main", stereo="module",
            attrs=["+ app = create_app(build_pipeline)"], ops=["+ create_app(factory): FastAPI"])
-    uclass(d, 380, 96, 420, "routes", stereo="module", focal=True,
+    uclass(d, 336, 16, 304, "routes", stereo="module", focal=True,
            attrs=["+ PipelineFactory = (date, Questionnaire)", "    → Pipeline"],
            ops=["+ health(request): HealthResponse", "+ create_run(payload, request): RunResult"])
-    uclass(d, 880, 96, 360, "RunResult", stereo="pydantic",
+    uclass(d, 16, 190, 230, "RunResult", stereo="pydantic",
            attrs=["+ schema_version: str = \"1.0\"", "+ status: succeeded | failed", "+ as_of_date: date",
                   "+ metadata: RunMetadata", "+ steps: list[StepRecord]", "+ risk_profile: Output | None",
                   "+ macro, sector: Output | None", "+ debate: DebateOutput | None",
                   "+ portfolio: Output | None", "+ failed_step: StepName | None", "+ error: str | None"])
-    uclass(d, 40, 400, 260, "HealthResponse", stereo="pydantic",
+    uclass(d, 704, 16, 210, "HealthResponse", stereo="pydantic",
            attrs=["+ status: ready | degraded", "+ service: str", "+ pipeline_configured: bool"])
-    uclass(d, 360, 400, 300, "CreateRunRequest", stereo="pydantic",
+    uclass(d, 373, 190, 230, "CreateRunRequest", stereo="pydantic",
            attrs=["+ as_of_date: date = utc today", "+ questionnaire"])
-    uclass(d, 720, 400, 400, "QuestionnaireRequest", stereo="pydantic",
+    uclass(d, 651, 190, 280, "QuestionnaireRequest", stereo="pydantic",
            attrs=["+ risk_tolerance: low | medium | high", "+ time_horizon: short | medium | long",
                   "+ investment_goal: 4 values", "+ investment_experience: 3 values",
                   "+ maximum_acceptable_loss_pct: 0..100", "+ liquidity_need: low | medium | high",
                   "+ reaction_to_20pct_loss: 4 values", "+ portfolio_mode: new | rebalance",
                   "+ investable_capital_pkr: ≥ 0", "+ existing_holdings: list"],
            ops=["+ validate_portfolio_details()"])
-    uclass(d, 360, 560, 300, "ExistingHoldingRequest", stereo="pydantic",
+    uclass(d, 380, 320, 216, "ExistingHoldingRequest", stereo="pydantic",
            attrs=["+ ticker: str", "+ quantity: Decimal > 0", "+ average_purchase_price_pkr",
                   "+ must_keep: bool = False"])
     return d
-
-
-
-

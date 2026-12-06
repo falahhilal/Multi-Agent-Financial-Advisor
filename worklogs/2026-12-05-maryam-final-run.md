@@ -222,6 +222,14 @@ All by Maryam:
   all-caps labels). Content unchanged; all exports regenerated. Colour
   kept, but coloured arrows are also drawn bold so every diagram still
   reads correctly when printed in black and white.
+- (Maryam) Reflowed all 30 SDS diagrams so they print legibly in the SDS:
+  each canvas is sized to its content, the smallest text is 12 px, and
+  every figure now prints at 7.5 to 9.6 pt (before: about 5 pt). Standard
+  UML notation throughout: component and database shapes, stick-figure
+  actor, crow's-foot ERDs with PK/FK columns, black arrows, no legends.
+  ERD entities, fields and relationships are unchanged. Captions now name
+  the branch without status remarks, and use "sample data" for pages that
+  show fixed content.
 - (Maryam) `.gitignore`: ignore `.omc/`.
 - (Maryam) Checked each of the 14 claims blocked in the four saved runs
   against the passage it cited. **Correction to the 2026-12-06 results

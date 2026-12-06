@@ -6,7 +6,7 @@ from sdskit import (ACCENT, INK, MONO, MUTED, PAPER, SANS, SOFT, WHITE, Diagram,
 from d_ui import FE_BRANCH
 
 STATUS_FE = ("Status: implemented. The Web Frontend calls the API for new-portfolio runs only on "
-             + FE_BRANCH + "; its other pages show demo data.")
+             + FE_BRANCH + "; its other pages show sample data.")
 
 
 def d01() -> Diagram:
@@ -28,34 +28,31 @@ def d01() -> Diagram:
                   "backend/app/rag/store.py", "frontend/src/lib/api.ts", "frontend/src/app/app/create/page.tsx",
                   ".github/workflows/news_rss_hourly.yml"],
     )
-    d.zone(236, 72, 748, 512, "This repository")
-    d.zone(1012, 92, 240, 312, "External services", label_right=True)
+    d.width, d.height = 1048, 452
+    d.zone(184, 52, 600, 340, "This repository")
+    d.zone(836, 72, 200, 320, "External services", dashed=True)
 
-    d.arrow([(120, 120), (120, 100), (622, 100), (622, 120)], "muted", label="JSON over HTTP", at=430)
-    d.arrow([(200, 156), (268, 156)], "muted", label="browses")
-    d.arrow([(468, 156), (532, 156)], "muted", label="runs")
-    d.arrow([(712, 156), (760, 156)], "muted", label="run")
-    d.arrow([(960, 156), (1032, 156)], "link", label="prompts")
-    d.arrow([(824, 192), (824, 400)], "muted", label="reads", side="right")
-    d.arrow([(892, 192), (892, 336), (1032, 336)], "link", label="news tags", seg=1)
-    d.arrow([(468, 436), (760, 436)], "muted", label="writes")
-    d.arrow([(368, 472), (368, 552), (1176, 552), (1176, 372)], "link", label="upload", seg=1)
-    d.arrow([(1088, 372), (1088, 452), (960, 452)], "muted", dashed=True, label="manual copy", seg=1)
-    d.arrow([(200, 436), (268, 436)], "link", label="https")
+    d.arrow([(84, 88), (84, 32), (482, 32), (482, 96)], label="JSON over HTTP", seg=1, at=300)
+    d.arrow([(100, 112), (200, 112)], label="browses")
+    d.arrow([(360, 128), (412, 128)], label="HTTP")
+    d.arrow([(552, 128), (604, 128)], label="run")
+    d.arrow([(764, 128), (852, 128)], label="prompts")
+    d.arrow([(684, 168), (684, 296)], label="reads", side="right")
+    d.arrow([(744, 168), (744, 232), (912, 232), (912, 296)], label="news tags", seg=1)
+    d.arrow([(360, 332), (604, 332)], label="writes")
+    d.arrow([(280, 364), (280, 424), (960, 424), (960, 364)], label="upload", seg=1)
+    d.arrow([(852, 348), (764, 348)], dashed=True, label="manual copy", side="below")
+    d.arrow([(152, 332), (200, 332)], label="https")
 
-    d.node(40, 120, 160, 72, "Retail Investor", "or API client", tag="ACTOR", kind="input")
-    d.node(40, 400, 160, 72, "Data Publishers", "SBP · PSX · news · US", tag="EXTERNAL", kind="external")
-    d.node(268, 120, 200, 72, "Web Frontend", "Next.js 15 · questionnaire", tag="UI")
-    d.node(532, 120, 180, 72, "Advisor API", "FastAPI · /api/v1", tag="API")
-    d.node(760, 120, 200, 72, "Recommendation Pipeline", "5 agents · quant · claims", tag="CORE", kind="focal")
-    d.node(268, 400, 200, 72, "Ingestion Jobs", "backend/jobs · cron", tag="JOBS")
-    d.node(760, 400, 200, 72, "Local Data Store", "data/ · Chroma index", tag="STORE", kind="store")
-    d.node(1032, 120, 200, 72, "Groq LLM API", "gpt-oss-120b · HTTPS", tag="EXTERNAL", kind="external")
-    d.node(1032, 300, 200, 72, "HF Dataset Hub", "fyp-psx-advisor/fyp-data", tag="EXTERNAL", kind="external")
-
-    d.legend([("input", "actor"), ("backend", "component"), ("focal", "core pipeline"),
-              ("store", "data store"), ("external", "external system"),
-              ("line-muted", "call / read / write"), ("line-link", "https to external")])
+    d.actor(84, 92, "Retail Investor", "or API client")
+    d.node(12, 300, 140, 64, "Data Publishers", "SBP, PSX, news", kind="external")
+    d.node(200, 96, 160, 64, "Web Frontend", "Next.js 15", shape="component")
+    d.node(412, 96, 140, 64, "Advisor API", "FastAPI", shape="component")
+    d.node(604, 96, 160, 72, "Recommendation\nPipeline", "5 agents", kind="focal", shape="component")
+    d.node(200, 300, 160, 64, "Ingestion Jobs", "backend/jobs", shape="component")
+    d.node(604, 296, 160, 72, "Local Data Store", "data/, Chroma", kind="store", shape="database")
+    d.node(852, 96, 170, 64, "Groq LLM API", "gpt-oss-120b", kind="external", shape="component")
+    d.node(852, 300, 170, 64, "HF Dataset Hub", "private dataset", kind="external", shape="component")
     return d
 
 
@@ -90,41 +87,32 @@ def d02() -> Diagram:
                 "Offline ingestion (backend/jobs) and the index build sit outside this request path; "
                 "see Figures 13.1 and 13.2.",
         status=("Status: implemented. L1 calls L2 only from the create and analysis pages, on " + FE_BRANCH
-                + "; its other pages show demo data."),
+                + "; its other pages show sample data."),
         evidence=["frontend/src/app", "backend/app/api", "backend/app/orchestration", "backend/app/agents",
                   "backend/app/quant", "backend/app/grounding", "backend/app/rag", "backend/app/data",
                   "backend/app/schemas"],
     )
-    x0, w0, y0, h = 96, 968, 64, 76
-    # direction indicator
-    d.arrow([(56, y0 + 16), (56, y0 + 6 * h - 16)], "muted")
-    d.tag_text(64, y0 + 3 * h + 4, "calls", anchor="start", size=9, color=SOFT)
+    d.width, d.height = 952, 524
+    x0, w0, y0, h, gap = 64, 700, 12, 74, 10
+    # call direction: each layer calls only the layers below it
+    d.arrow([(28, y0 + 20), (28, y0 + 6 * (h + gap) - gap - 20)], label="calls", side="on")
     for i, (idx, name, comp, chips, note, focal) in enumerate(LAYERS):
-        y = y0 + i * h
-        fill = acc(0.07) if focal else (WHITE if i % 2 == 0 else "#f4f4f0")
-        stroke = ACCENT if focal else ink(0.35)
-        d.raw(f'<rect x="{x0}" y="{y}" width="{w0}" height="{h}" fill="{fill}" stroke="{stroke}" '
-              f'stroke-width="{1.2 if focal else 1}"/>')
-        d.tag_text(x0 + 16, y + h / 2 + 3, idx, color=ACCENT if focal else SOFT, size=8, ls="0.14em",
-                   layer="nodes")
-        d.raw(f'<text x="{x0 + 56}" y="{y + h / 2 - 2}" fill="{INK}" font-size="14" font-weight="600" '
-              f'font-family="{SANS}">{esc(name)}</text>'
-              f'<text x="{x0 + 56}" y="{y + h / 2 + 14}" fill="{MUTED}" font-size="9" '
-              f'font-family="{MONO}">{esc(comp)}</text>')
-        cx = x0 + 248
+        y = y0 + i * (h + gap)
+        d.zone(x0, y, w0, h, f"{idx}  {name}", fill="#dae8fc" if focal else "#ffffff", shape="folder")
+        lw = text_w(f"{idx}  {name}", 12, bold=True)
+        d.tag_text(x0 + 10 + lw + 12, y + 31, comp, color=MUTED, layer="zones")
+        d.tag_text(x0 + w0 - 10, y + 31, note, color=MUTED, anchor="end", layer="zones")
+        cx = x0 + 12
         for c in chips:
-            cw = r4(text_w(c, 11) + 16)
-            d.chip(cx, y + (h - 24) // 2, cw, c, accent=False)
+            cw = r4(text_w(c, 12) + 30)
+            d.chip(cx, y + 40, cw, c)
             cx += cw + 8
-        if cx > x0 + w0 - 150:
+        if cx > x0 + w0:
             sdskit_warn(d, f"layer {name} chips end at {cx}")
-        d.raw(f'<text x="{x0 + w0 - 16}" y="{y + h / 2 + 3}" fill="{MUTED}" font-size="9" '
-              f'font-family="{MONO}" text-anchor="end">{esc(note)}</text>')
-    # contracts bar (cross-cutting)
-    bx, by, bw, bh = 1096, y0 + h, 136, 5 * h
-    d.node(bx, by, bw, bh, "Contracts", "app/schemas", sub2="Pydantic v2", tag="SHARED", kind="store")
-    d.legend([("backend", "layer"), ("focal", "focal layer"), ("store", "shared contracts"),
-              ("line-muted", "call direction")])
+    # contracts: one package used by L2-L6
+    by = y0 + h + gap
+    d.node(x0 + w0 + 24, by, 152, 5 * (h + gap) - gap, "Contracts", "app/schemas", sub2="Pydantic v2",
+           tag="shared", kind="store", shape="folder")
     return d
 
 
@@ -155,41 +143,41 @@ def d03() -> Diagram:
                   ".github/workflows/news_gdelt_backfill.yml", "backend/app/rag/store.py",
                   "backend/app/orchestration/composition.py"],
     )
-    d.zone(40, 72, 744, 576, "Developer workstation · local", dashed=True)
-    d.zone(840, 72, 400, 184, "GitHub-hosted runner · ubuntu-latest", dashed=True)
-    d.zone(840, 296, 400, 352, "Managed third-party cloud", dashed=True)
+    d.width, d.height = 1004, 548
+    d.zone(8, 12, 576, 436, "Developer workstation, local", shape="node3d")
+    d.zone(664, 12, 330, 188, "GitHub-hosted runner, ubuntu-latest", dashed=True)
+    d.zone(664, 224, 330, 312, "Managed third-party cloud", dashed=True)
 
-    d.arrow([(232, 164), (304, 164)], "muted", label="http :3000")
-    d.arrow([(152, 196), (152, 356), (304, 356)], "muted", label="fetch :8000", seg=1)
-    d.arrow([(424, 440), (424, 488)], "muted", label="file i/o", side="right")
-    d.arrow([(544, 352), (872, 352)], "link", label="https:443", at=780)
-    d.arrow([(544, 400), (704, 400), (704, 536), (872, 536)], "link", label="https:443", seg=2)
-    d.arrow([(1176, 232), (1176, 480)], "link", label="https:443", side="right", at=440)
+    d.arrow([(232, 100), (304, 100)], label="http :3000")
+    d.arrow([(80, 132), (80, 248), (304, 248)], label="fetch :8000", seg=1)
+    d.arrow([(304, 340), (232, 340)], label="file i/o")
+    d.arrow([(564, 300), (684, 300)], label="https:443")
+    d.arrow([(564, 376), (684, 376)], label="https:443")
+    d.arrow([(940, 188), (940, 360)], label="https:443", side="left", at=212)
 
-    d.node(72, 132, 160, 64, "Web Browser", "investor device", kind="input", tag="CLIENT")
-    d.node(304, 104, 240, 120, "Next.js dev server", "npm run dev", tag="PROCESS", align="top")
-    d.chip(320, 180, 208, "frontend · next dev", "15.5")
-    d.node(304, 272, 240, 168, "Python 3.12 runtime", "backend/.venv", tag="PROCESS", kind="focal",
-           align="top")
-    d.chip(320, 340, 208, "uvicorn app.main:app", ":8000")
-    d.chip(320, 372, 208, "jobs.* (manual)", "cli")
-    d.chip(320, 404, 208, "run_pipeline_demo", "cli")
-    d.node(304, 488, 240, 136, "Local filesystem", "repository root", tag="STORAGE", kind="store",
-           align="top")
-    d.chip(320, 552, 208, "data/macro/*.parquet", "")
-    d.chip(320, 584, 208, "data/rag/chroma", "≥0.5")
-    d.node(872, 104, 336, 128, "Workflow runner", "Python 3.12 · HF_TOKEN secret", tag="VM",
-           badge="cron", align="top")
-    d.chip(888, 168, 304, "jobs.news_rss", "hourly :23")
-    d.chip(888, 198, 304, "jobs.news_gdelt", "daily 21:41 UTC")
-    d.node(872, 328, 240, 96, "Groq Cloud", "OpenAI-compatible API", tag="MANAGED", kind="external",
-           align="top")
-    d.chip(888, 392, 208, "gpt-oss-120b", "GROQ_MODEL")
-    d.node(872, 480, 336, 136, "Hugging Face Hub", "private dataset repo", tag="MANAGED", kind="external",
-           align="top")
-    d.chip(888, 544, 304, "fyp-psx-advisor/fyp-data", "dataset")
-    d.chip(888, 576, 304, "company/ macro/ news/ pipeline_runs/", "")
-    d.legend([("input", "client"), ("backend", "host process"), ("focal", "api runtime"),
-              ("store", "local storage"), ("external", "managed service"),
-              ("line-muted", "local call"), ("line-link", "crosses boundary")])
+    d.node(24, 60, 208, 72, "Web Browser", "investor device", shape="node3d")
+    d.node(304, 56, 260, 112, "Next.js dev server", "npm run dev", tag="executionEnvironment",
+           align="top", shape="node3d")
+    d.chip(312, 134, 232, "frontend · next dev", "15.5")
+    d.node(304, 216, 260, 178, "Python 3.12 runtime", "backend/.venv", tag="executionEnvironment",
+           kind="focal", align="top", shape="node3d")
+    d.chip(312, 294, 232, "uvicorn app.main:app", ":8000")
+    d.chip(312, 326, 232, "jobs.* (manual)", "cli")
+    d.chip(312, 358, 232, "run_pipeline_demo", "cli")
+    d.node(24, 300, 208, 128, "Local filesystem", "repository root", kind="store", align="top",
+           shape="node3d")
+    d.chip(32, 362, 180, "data/macro/*.parquet", "")
+    d.chip(32, 394, 180, "data/rag/chroma", "≥0.5")
+    d.node(684, 44, 280, 144, "Workflow runner", "Python 3.12 · HF_TOKEN secret", tag="vm",
+           badge="cron", align="top", shape="node3d")
+    d.chip(692, 122, 252, "jobs.news_rss", "hourly :23")
+    d.chip(692, 154, 252, "jobs.news_gdelt", "daily 21:41 UTC")
+    d.node(684, 252, 230, 96, "Groq Cloud", "OpenAI-compatible API", kind="external", align="top",
+           shape="node3d")
+    d.chip(692, 314, 202, "gpt-oss-120b", "GROQ_MODEL")
+    d.node(684, 360, 290, 160, "Hugging Face Hub", "private dataset repo", kind="external", align="top",
+           shape="node3d")
+    d.chip(692, 422, 262, "fyp-psx-advisor/fyp-data", "dataset")
+    d.chip(692, 454, 262, "company/  macro/  news/", "")
+    d.chip(692, 486, 262, "pipeline_runs/", "")
     return d

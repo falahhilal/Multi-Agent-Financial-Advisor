@@ -11,12 +11,12 @@
   --sans: Arial, Helvetica, sans-serif; --serif: Arial, Helvetica, sans-serif; --mono: Arial, Helvetica, sans-serif; }
 body { font-family: var(--sans); background: var(--paper); color: var(--ink);
   min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 3rem 2rem; }
-.frame { max-width: 1328px; width: 100%; min-width: 0; }
+.frame { max-width: 880px; width: 100%; min-width: 0; }
 .diagram-container { width: 100%; overflow-x: auto; }
 .eyebrow { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
 h1 { font-size: 1.5rem; font-weight: bold; line-height: 1.2; color: var(--ink); margin-bottom: 0.4rem; }
 .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; max-width: 72ch; }
-svg { width: 100%; min-width: 1280px; display: block; }
+svg { width: 100%; min-width: 832px; display: block; }
 .cap { margin-top: 1rem; font-size: 0.85rem; color: var(--ink); max-width: 90ch; }
 .ev { margin-top: 0.5rem; font-size: 0.75rem; color: var(--muted); max-width: 110ch; line-height: 1.5; }
 .ev code { font-family: var(--mono); font-size: 0.7rem; }
@@ -32,50 +32,54 @@ footer { margin-top: 1.25rem; padding-top: 0.6rem; border-top: 1px solid rgba(31
 <h1>Sequence: portfolio construction</h1>
 <p class="sub">All numbers come from app/quant (CLAUDE.md Rule 3). The LLM writes the debate summary and per-ticker rationales only, and may not state a figure quant did not return.</p>
 <div class="diagram-container">
-<svg viewBox="0 0 1280 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="seq-portfolio-construction-title seq-portfolio-construction-desc">
+<svg viewBox="0 0 832 522" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="seq-portfolio-construction-title seq-portfolio-construction-desc">
 <title id="seq-portfolio-construction-title">Sequence: portfolio construction</title>
 <desc id="seq-portfolio-construction-desc">The Portfolio Constructor gets weights and the audit trail from the quant engine, asks the LLM once for prose, keeps each prose field only if it passes the number guard, and validates the result.</desc>
-<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#333333"/></marker><marker id="arrow-accent" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="8" refX="10" refY="4" orient="auto"><polygon points="0 0, 11 4, 0 8" fill="#2f5597"/></marker><marker id="arrow-link" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="8" refX="10" refY="4" orient="auto"><polygon points="0 0, 11 4, 0 8" fill="#38761d"/></marker><marker id="arrow-ink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#000000"/></marker><marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#333333" stroke-width="1.2"/></marker></defs>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M 0,0 L 12,5 L 0,10 L 3,5 Z" fill="#000000"/></marker><marker id="arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><polyline points="1 1, 11 6, 1 11" fill="none" stroke="#000000" stroke-width="1.2"/></marker><marker id="u-tri" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="15" refY="7" orient="auto"><polygon points="1 1, 15 7, 1 13" fill="#ffffff" stroke="#000000" stroke-width="1"/></marker><marker id="u-dia-f" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto"><polygon points="1 6, 10 1, 19 6, 10 11" fill="#000000" stroke="#000000" stroke-width="1"/></marker><marker id="u-dia-h" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto"><polygon points="1 6, 10 1, 19 6, 10 11" fill="#ffffff" stroke="#000000" stroke-width="1"/></marker><marker id="u-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><polyline points="1 1, 11 6, 1 11" fill="none" stroke="#000000" stroke-width="1.2"/></marker></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<line x1="140" y1="120" x2="140" y2="680" stroke="rgba(0,0,0,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="120" x2="480" y2="680" stroke="rgba(0,0,0,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="820" y1="120" x2="820" y2="680" stroke="rgba(0,0,0,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="1160" y1="120" x2="1160" y2="680" stroke="rgba(0,0,0,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="416" y="428" width="340" height="124" rx="0" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1"/><rect x="416" y="428" width="36" height="16" rx="2" fill="#ffffff" stroke="rgba(0,0,0,0.22)" stroke-width="1"/><text x="434" y="440" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">alt</text>
-<line x1="424" y1="492" x2="748" y2="492" stroke="rgba(0,0,0,0.2)" stroke-width="1" stroke-dasharray="4,3"/>
-<path d="M 144,168 L 476,168" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 484,208 L 816,208" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 816,248 L 484,248" fill="none" stroke="#333333" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-<path d="M 484,288 L 816,288" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 816,328 L 484,328" fill="none" stroke="#333333" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-<path d="M 484,368 L 1156,368" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 1156,408 L 484,408" fill="none" stroke="#333333" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-<path d="M 484,456 L 514,456 Q 520,456 520,462 L 520,470 Q 520,476 514,476 L 484,476" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 484,516 L 514,516 Q 520,516 520,522 L 520,530 Q 520,536 514,536 L 484,536" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 484,572 L 514,572 Q 520,572 520,578 L 520,586 Q 520,592 514,592 L 484,592" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 476,644 L 144,644" fill="none" stroke="#2f5597" stroke-width="2.2" marker-end="url(#arrow-accent)"/>
-<rect x="240" y="152" width="140" height="14" rx="2" fill="#ffffff"/><text x="310" y="162" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">run(input, build_context())</text>
-<rect x="565" y="192" width="170" height="14" rx="2" fill="#ffffff"/><text x="650" y="202" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">allocate_new_portfolio(c, debate)</text>
-<rect x="595" y="232" width="110" height="14" rx="2" fill="#ffffff"/><text x="650" y="242" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">AllocationResult (bp)</text>
-<rect x="570" y="272" width="160" height="14" rx="2" fill="#ffffff"/><text x="650" y="282" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">build_new_portfolio_output(...)</text>
-<rect x="597" y="312" width="106" height="14" rx="2" fill="#ffffff"/><text x="650" y="322" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">output + audit trail</text>
-<rect x="572.5" y="352" width="155" height="14" rx="2" fill="#ffffff"/><text x="650" y="362" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">prose payload, allowed numbers</text>
-<rect x="607" y="392" width="86" height="14" rx="2" fill="#ffffff"/><text x="650" y="402" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">ConstructorProse</text>
-<text x="492" y="440" fill="#333333" font-size="8" font-family="Arial, Helvetica, sans-serif">[field passes check_text]</text>
-<text x="492" y="506" fill="#333333" font-size="8" font-family="Arial, Helvetica, sans-serif">[else: field fails, or call raised]</text>
-<rect x="526" y="459" width="66" height="14" rx="2" fill="#ffffff"/><text x="530" y="469" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">use LLM text</text>
-<rect x="526" y="519" width="130" height="14" rx="2" fill="#ffffff"/><text x="530" y="529" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">keep quant text + warning</text>
-<rect x="526" y="575" width="135" height="14" rx="2" fill="#ffffff"/><text x="530" y="585" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">model_validate (caps, sum)</text>
-<rect x="242.5" y="628" width="135" height="14" rx="2" fill="#ffffff"/><text x="310" y="638" fill="#2f5597" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">PortfolioConstructorOutput</text>
-<rect x="52" y="72" width="176" height="48" rx="6" fill="#ffffff"/><rect x="52" y="72" width="176" height="48" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1"/><text x="140" y="92.5" fill="#000000" font-size="12" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Constructor step</text><text x="140" y="107.5" fill="#333333" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">run_pipeline</text>
-<rect x="392" y="72" width="176" height="48" rx="6" fill="#ffffff"/><rect x="392" y="72" width="176" height="48" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/><text x="480" y="92.5" fill="#000000" font-size="12" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Portfolio Constructor</text><text x="480" y="107.5" fill="#333333" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">PortfolioConstructor</text>
-<rect x="732" y="72" width="176" height="48" rx="6" fill="#ffffff"/><rect x="732" y="72" width="176" height="48" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1"/><text x="820" y="92.5" fill="#000000" font-size="12" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Quant Engine</text><text x="820" y="107.5" fill="#333333" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">app/quant</text>
-<rect x="1072" y="72" width="176" height="48" rx="6" fill="#ffffff"/><rect x="1072" y="72" width="176" height="48" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/><text x="1160" y="92.5" fill="#000000" font-size="12" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Groq LLM API</text><text x="1160" y="107.5" fill="#333333" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">chat completions</text>
-<rect x="476" y="160" width="8" height="492" fill="#ffffff"/><rect x="476" y="160" width="8" height="492" fill="rgba(0,0,0,0.06)" stroke="#333333" stroke-width="0.8"/>
-<rect x="816" y="200" width="8" height="56" fill="#ffffff"/><rect x="816" y="200" width="8" height="56" fill="rgba(0,0,0,0.06)" stroke="#333333" stroke-width="0.8"/>
-<rect x="816" y="280" width="8" height="56" fill="#ffffff"/><rect x="816" y="280" width="8" height="56" fill="rgba(0,0,0,0.06)" stroke="#333333" stroke-width="0.8"/>
-<rect x="1156" y="360" width="8" height="56" fill="#ffffff"/><rect x="1156" y="360" width="8" height="56" fill="rgba(0,0,0,0.06)" stroke="#333333" stroke-width="0.8"/>
-<line x1="32" y1="724" x2="1248" y2="724" stroke="rgba(0,0,0,0.12)" stroke-width="0.8"/><text x="32" y="740" fill="#000000" font-size="9" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Legend:</text><line x1="100" y1="734" x2="120" y2="734" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/><text x="130" y="740" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif">call</text><line x1="170" y1="734" x2="190" y2="734" stroke="#333333" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/><text x="200" y="740" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif">return</text><line x1="252" y1="734" x2="272" y2="734" stroke="#2f5597" stroke-width="2.2" marker-end="url(#arrow-accent)"/><text x="282" y="740" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif">headline result</text><rect x="382" y="734" width="8" height="12" transform="translate(6,-8)" fill="#f5f5f5" stroke="#333333" stroke-width="0.8"/><text x="412" y="740" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif">activation</text>
+<line x1="78" y1="44" x2="78" y2="474" stroke="#000000" stroke-width="1" stroke-dasharray="6,4"/>
+<line x1="293" y1="44" x2="293" y2="474" stroke="#000000" stroke-width="1" stroke-dasharray="6,4"/>
+<line x1="548" y1="44" x2="548" y2="474" stroke="#000000" stroke-width="1" stroke-dasharray="6,4"/>
+<line x1="748" y1="44" x2="748" y2="474" stroke="#000000" stroke-width="1" stroke-dasharray="6,4"/>
+<rect x="220" y="270" width="380" height="118" fill="none" stroke="#000000" stroke-width="1"/><path d="M 220,290 L 260,290 L 268,282 L 268,270" fill="#ffffff" stroke="#000000" stroke-width="1"/><text x="228" y="285" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="bold">alt</text>
+<line x1="220" y1="328" x2="600" y2="328" stroke="#000000" stroke-width="1" stroke-dasharray="6,4"/>
+<path d="M 83,76 L 288,76" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 298,106 L 543,106" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 543,134 L 298,134" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+<path d="M 298,166 L 543,166" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 543,194 L 298,194" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+<path d="M 298,226 L 743,226" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 743,254 L 298,254" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+<path d="M 298,296 L 334,296 L 334,314 L 298,314" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 298,356 L 334,356 L 334,374 L 298,374" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 298,402 L 334,402 L 334,420 L 298,420" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 288,450 L 83,450" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+<rect x="91" y="59" width="189" height="17" fill="#ffffff"/><text x="185.5" y="71" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">run(input, build_context())</text>
+<rect x="306" y="89" width="229" height="17" fill="#ffffff"/><text x="420.5" y="101" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">allocate_new_portfolio(c, debate)</text>
+<rect x="346" y="117" width="149" height="17" fill="#ffffff"/><text x="420.5" y="129" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">AllocationResult (bp)</text>
+<rect x="312.5" y="149" width="216" height="17" fill="#ffffff"/><text x="420.5" y="161" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">build_new_portfolio_output(...)</text>
+<rect x="349.5" y="177" width="142" height="17" fill="#ffffff"/><text x="420.5" y="189" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">output + audit trail</text>
+<rect x="416" y="209" width="209" height="17" fill="#ffffff"/><text x="520.5" y="221" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">prose payload, allowed numbers</text>
+<rect x="463" y="237" width="115" height="17" fill="#ffffff"/><text x="520.5" y="249" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">ConstructorProse</text>
+<text x="342" y="285" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start">[field passes check_text]</text>
+<text x="342" y="344" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start">[else: field fails, or call raised]</text>
+<rect x="338" y="297" width="88" height="17" fill="#ffffff"/><text x="342" y="309" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start">use LLM text</text>
+<rect x="338" y="357" width="176" height="17" fill="#ffffff"/><text x="342" y="369" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start">keep quant text + warning</text>
+<rect x="338" y="403" width="182" height="17" fill="#ffffff"/><text x="342" y="415" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start">model_validate (caps, sum)</text>
+<rect x="94.5" y="433" width="182" height="17" fill="#ffffff"/><text x="185.5" y="445" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">PortfolioConstructorOutput</text>
+<rect x="3" y="4" width="150" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/><text x="78" y="21.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Constructor step</text><text x="78" y="37.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">run_pipeline</text>
+<rect x="3" y="474" width="150" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/><text x="78" y="491.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Constructor step</text><text x="78" y="507.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">run_pipeline</text>
+<rect x="200" y="4" width="186" height="40" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/><text x="293" y="21.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Portfolio Constructor</text><text x="293" y="37.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">PortfolioConstructor</text>
+<rect x="200" y="474" width="186" height="40" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/><text x="293" y="491.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Portfolio Constructor</text><text x="293" y="507.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">PortfolioConstructor</text>
+<rect x="483" y="4" width="130" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/><text x="548" y="21.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Quant Engine</text><text x="548" y="37.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">app/quant</text>
+<rect x="483" y="474" width="130" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/><text x="548" y="491.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Quant Engine</text><text x="548" y="507.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">app/quant</text>
+<rect x="680" y="4" width="136" height="40" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/><text x="748" y="21.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Groq LLM API</text><text x="748" y="37.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">chat completions</text>
+<rect x="680" y="474" width="136" height="40" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/><text x="748" y="491.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Groq LLM API</text><text x="748" y="507.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">chat completions</text>
+<rect x="288" y="68" width="10" height="390" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="543" y="98" width="10" height="44" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="543" y="158" width="10" height="44" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="743" y="218" width="10" height="44" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+
 </svg>
 </div>
 <p class="cap">Figure 6.1f — Portfolio construction sequence (new portfolio). check_text rejects a field that states an unknown number or a banned term; that field keeps the deterministic text and a warning is recorded. If the LLM call itself fails, every field keeps the deterministic text.</p>

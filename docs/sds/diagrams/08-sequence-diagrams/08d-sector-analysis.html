@@ -11,12 +11,12 @@
   --sans: Arial, Helvetica, sans-serif; --serif: Arial, Helvetica, sans-serif; --mono: Arial, Helvetica, sans-serif; }
 body { font-family: var(--sans); background: var(--paper); color: var(--ink);
   min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 3rem 2rem; }
-.frame { max-width: 1328px; width: 100%; min-width: 0; }
+.frame { max-width: 1044px; width: 100%; min-width: 0; }
 .diagram-container { width: 100%; overflow-x: auto; }
 .eyebrow { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
 h1 { font-size: 1.5rem; font-weight: bold; line-height: 1.2; color: var(--ink); margin-bottom: 0.4rem; }
 .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; max-width: 72ch; }
-svg { width: 100%; min-width: 1280px; display: block; }
+svg { width: 100%; min-width: 996px; display: block; }
 .cap { margin-top: 1rem; font-size: 0.85rem; color: var(--ink); max-width: 90ch; }
 .ev { margin-top: 0.5rem; font-size: 0.75rem; color: var(--muted); max-width: 110ch; line-height: 1.5; }
 .ev code { font-family: var(--mono); font-size: 0.7rem; }
@@ -32,58 +32,63 @@ footer { margin-top: 1.25rem; padding-top: 0.6rem; border-top: 1px solid rgba(31
 <h1>Sequence: sector analysis</h1>
 <p class="sub">The Sector Agent receives the universe companies (identity only) and the two newest news items per sector from the 30 days before the as-of day (cut-off 00:00 Pakistan time).</p>
 <div class="diagram-container">
-<svg viewBox="0 0 1280 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="seq-sector-analysis-title seq-sector-analysis-desc">
+<svg viewBox="0 0 996 552" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="seq-sector-analysis-title seq-sector-analysis-desc">
 <title id="seq-sector-analysis-title">Sequence: sector analysis</title>
 <desc id="seq-sector-analysis-desc">At build time the composition root downloads the news tags and selects point-in-time evidence; at run time the Sector Agent asks the LLM for sector views and rejects any citation outside a sector&#x27;s own evidence.</desc>
-<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#333333"/></marker><marker id="arrow-accent" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="8" refX="10" refY="4" orient="auto"><polygon points="0 0, 11 4, 0 8" fill="#2f5597"/></marker><marker id="arrow-link" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="8" refX="10" refY="4" orient="auto"><polygon points="0 0, 11 4, 0 8" fill="#38761d"/></marker><marker id="arrow-ink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#000000"/></marker><marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#333333" stroke-width="1.2"/></marker></defs>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M 0,0 L 12,5 L 0,10 L 3,5 Z" fill="#000000"/></marker><marker id="arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><polyline points="1 1, 11 6, 1 11" fill="none" stroke="#000000" stroke-width="1.2"/></marker><marker id="u-tri" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="15" refY="7" orient="auto"><polygon points="1 1, 15 7, 1 13" fill="#ffffff" stroke="#000000" stroke-width="1"/></marker><marker id="u-dia-f" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto"><polygon points="1 6, 10 1, 19 6, 10 11" fill="#000000" stroke="#000000" stroke-width="1"/></marker><marker id="u-dia-h" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto"><polygon points="1 6, 10 1, 19 6, 10 11" fill="#ffffff" stroke="#000000" stroke-width="1"/></marker><marker id="u-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><polyline points="1 1, 11 6, 1 11" fill="none" stroke="#000000" stroke-width="1.2"/></marker></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<line x1="120" y1="120" x2="120" y2="680" stroke="rgba(0,0,0,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="380" y1="120" x2="380" y2="680" stroke="rgba(0,0,0,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="640" y1="120" x2="640" y2="680" stroke="rgba(0,0,0,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="900" y1="120" x2="900" y2="680" stroke="rgba(0,0,0,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="1160" y1="120" x2="1160" y2="680" stroke="rgba(0,0,0,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="40" y1="276" x2="1240" y2="276" stroke="rgba(0,0,0,0.25)" stroke-width="0.8" stroke-dasharray="2,4"/>
-<rect x="576" y="532" width="560" height="124" rx="0" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1"/><rect x="576" y="532" width="36" height="16" rx="2" fill="#ffffff" stroke="rgba(0,0,0,0.22)" stroke-width="1"/><text x="594" y="544" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">alt</text>
-<line x1="584" y1="592" x2="1128" y2="592" stroke="rgba(0,0,0,0.2)" stroke-width="1" stroke-dasharray="4,3"/>
-<path d="M 124,168 L 376,168" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 376,208 L 124,208" fill="none" stroke="#333333" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-<path d="M 124,228 L 154,228 Q 160,228 160,234 L 160,242 Q 160,248 154,248 L 124,248" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 644,304 L 674,304 Q 680,304 680,310 L 680,318 Q 680,324 674,324 L 644,324" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 644,356 L 896,356" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 904,376 L 934,376 Q 940,376 940,382 L 940,390 Q 940,396 934,396 L 904,396" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 904,428 L 1156,428" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 1156,468 L 904,468" fill="none" stroke="#333333" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-<path d="M 904,492 L 934,492 Q 940,492 940,498 L 940,506 Q 940,512 934,512 L 904,512" fill="none" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/>
-<path d="M 896,576 L 644,576" fill="none" stroke="#2f5597" stroke-width="2.2" marker-end="url(#arrow-accent)"/>
-<path d="M 896,632 L 644,632" fill="none" stroke="#333333" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-<rect x="177.5" y="152" width="145" height="14" rx="2" fill="#ffffff"/><text x="250" y="162" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">download_news_tags(revision)</text>
-<rect x="217" y="192" width="66" height="14" rx="2" fill="#ffffff"/><text x="250" y="202" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">tags parquet</text>
-<rect x="166" y="231" width="155" height="14" rx="2" fill="#ffffff"/><text x="170" y="241" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">news_evidence(as_of, 2/sector)</text>
-<rect x="44" y="271" width="51" height="13" rx="2" fill="#ffffff"/><text x="48" y="280" fill="#333333" font-size="8" font-family="Arial, Helvetica, sans-serif" text-anchor="start">run time ↓</text>
-<rect x="686" y="307" width="96" height="14" rx="2" fill="#ffffff"/><text x="690" y="317" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">sector_input(view)</text>
-<rect x="715" y="340" width="110" height="14" rx="2" fill="#ffffff"/><text x="770" y="350" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">run(SectorAgentInput)</text>
-<rect x="946" y="379" width="160" height="14" rx="2" fill="#ffffff"/><text x="950" y="389" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">allowed citation ids per sector</text>
-<rect x="955" y="412" width="150" height="14" rx="2" fill="#ffffff"/><text x="1030" y="422" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">system prompt + evidence JSON</text>
-<rect x="979.5" y="452" width="101" height="14" rx="2" fill="#ffffff"/><text x="1030" y="462" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">SectorAnalysisDraft</text>
-<rect x="946" y="495" width="115" height="14" rx="2" fill="#ffffff"/><text x="950" y="505" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="start">validate as MarketView</text>
-<text x="652" y="544" fill="#333333" font-size="8" font-family="Arial, Helvetica, sans-serif">[each sector cites only its evidence]</text>
-<text x="588" y="606" fill="#333333" font-size="8" font-family="Arial, Helvetica, sans-serif">[else]</text>
-<rect x="724.5" y="560" width="91" height="14" rx="2" fill="#ffffff"/><text x="770" y="570" fill="#2f5597" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">SectorAgentOutput</text>
-<rect x="727" y="616" width="86" height="14" rx="2" fill="#ffffff"/><text x="770" y="626" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">SectorAgentError</text>
-<rect x="40" y="72" width="160" height="48" rx="6" fill="#ffffff"/><rect x="40" y="72" width="160" height="48" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1"/><text x="120" y="92.5" fill="#000000" font-size="12" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">build_pipeline</text><text x="120" y="107.5" fill="#333333" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">composition root</text>
-<rect x="300" y="72" width="160" height="48" rx="6" fill="#ffffff"/><rect x="300" y="72" width="160" height="48" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/><text x="380" y="92.5" fill="#000000" font-size="12" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">HF Dataset Hub</text><text x="380" y="107.5" fill="#333333" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">news/tags</text>
-<rect x="560" y="72" width="160" height="48" rx="6" fill="#ffffff"/><rect x="560" y="72" width="160" height="48" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1"/><text x="640" y="92.5" fill="#000000" font-size="12" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Sector step</text><text x="640" y="107.5" fill="#333333" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">sector_input + sector</text>
-<rect x="820" y="72" width="160" height="48" rx="6" fill="#ffffff"/><rect x="820" y="72" width="160" height="48" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/><text x="900" y="92.5" fill="#000000" font-size="12" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Sector Agent</text><text x="900" y="107.5" fill="#333333" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">SectorAnalysisAgent</text>
-<rect x="1080" y="72" width="160" height="48" rx="6" fill="#ffffff"/><rect x="1080" y="72" width="160" height="48" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/><text x="1160" y="92.5" fill="#000000" font-size="12" font-weight="600" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Groq LLM API</text><text x="1160" y="107.5" fill="#333333" font-size="9" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">chat completions</text>
-<rect x="116" y="160" width="8" height="100" fill="#ffffff"/><rect x="116" y="160" width="8" height="100" fill="rgba(0,0,0,0.06)" stroke="#333333" stroke-width="0.8"/>
-<rect x="376" y="160" width="8" height="56" fill="#ffffff"/><rect x="376" y="160" width="8" height="56" fill="rgba(0,0,0,0.06)" stroke="#333333" stroke-width="0.8"/>
-<rect x="636" y="300" width="8" height="340" fill="#ffffff"/><rect x="636" y="300" width="8" height="340" fill="rgba(0,0,0,0.06)" stroke="#333333" stroke-width="0.8"/>
-<rect x="896" y="348" width="8" height="284" fill="#ffffff"/><rect x="896" y="348" width="8" height="284" fill="rgba(0,0,0,0.06)" stroke="#333333" stroke-width="0.8"/>
-<rect x="1156" y="420" width="8" height="56" fill="#ffffff"/><rect x="1156" y="420" width="8" height="56" fill="rgba(0,0,0,0.06)" stroke="#333333" stroke-width="0.8"/>
-<line x1="32" y1="704" x2="1248" y2="704" stroke="rgba(0,0,0,0.12)" stroke-width="0.8"/><text x="32" y="720" fill="#000000" font-size="9" font-weight="bold" font-family="Arial, Helvetica, sans-serif" >Legend:</text><line x1="100" y1="714" x2="120" y2="714" stroke="#333333" stroke-width="1" marker-end="url(#arrow)"/><text x="130" y="720" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif">call</text><line x1="170" y1="714" x2="190" y2="714" stroke="#333333" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/><text x="200" y="720" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif">return</text><line x1="252" y1="714" x2="272" y2="714" stroke="#2f5597" stroke-width="2.2" marker-end="url(#arrow-accent)"/><text x="282" y="720" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif">headline result</text><rect x="382" y="714" width="8" height="12" transform="translate(6,-8)" fill="#f5f5f5" stroke="#333333" stroke-width="0.8"/><text x="412" y="720" fill="#000000" font-size="9" font-family="Arial, Helvetica, sans-serif">activation</text>
+<line x1="74" y1="44" x2="74" y2="504" stroke="#000000" stroke-width="1" stroke-dasharray="6,4"/>
+<line x1="291" y1="44" x2="291" y2="504" stroke="#000000" stroke-width="1" stroke-dasharray="6,4"/>
+<line x1="491" y1="44" x2="491" y2="504" stroke="#000000" stroke-width="1" stroke-dasharray="6,4"/>
+<line x1="691" y1="44" x2="691" y2="504" stroke="#000000" stroke-width="1" stroke-dasharray="6,4"/>
+<line x1="921" y1="44" x2="921" y2="504" stroke="#000000" stroke-width="1" stroke-dasharray="6,4"/>
+<line x1="12" y1="166" x2="984" y2="166" stroke="rgba(0,0,0,0.45)" stroke-width="1" stroke-dasharray="2,4"/>
+<rect x="392" y="386" width="390" height="102" fill="none" stroke="#000000" stroke-width="1"/><path d="M 392,406 L 432,406 L 440,398 L 440,386" fill="#ffffff" stroke="#000000" stroke-width="1"/><text x="400" y="401" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="bold">alt</text>
+<line x1="392" y1="444" x2="782" y2="444" stroke="#000000" stroke-width="1" stroke-dasharray="6,4"/>
+<path d="M 79,76 L 286,76" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 286,104 L 79,104" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+<path d="M 79,122 L 115,122 L 115,140 L 79,140" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 496,190 L 532,190 L 532,208 L 496,208" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 496,240 L 686,240" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 696,256 L 732,256 L 732,274 L 696,274" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 696,306 L 916,306" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 916,334 L 696,334" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+<path d="M 696,352 L 732,352 L 732,370 L 696,370" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M 686,430 L 496,430" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+<path d="M 686,474 L 496,474" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+<rect x="84.5" y="59" width="196" height="17" fill="#ffffff"/><text x="182.5" y="71" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">download_news_tags(revision)</text>
+<rect x="138.5" y="87" width="88" height="17" fill="#ffffff"/><text x="182.5" y="99" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">tags parquet</text>
+<rect x="119" y="123" width="209" height="17" fill="#ffffff"/><text x="123" y="135" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start">news_evidence(as_of, 2/sector)</text>
+<rect x="16" y="158" width="75" height="17" fill="#ffffff"/><text x="20" y="170" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start">run time ↓</text>
+<rect x="536" y="191" width="128" height="17" fill="#ffffff"/><text x="540" y="203" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start">sector_input(view)</text>
+<rect x="516.5" y="223" width="149" height="17" fill="#ffffff"/><text x="591" y="235" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">run(SectorAgentInput)</text>
+<rect x="736" y="257" width="216" height="17" fill="#ffffff"/><text x="740" y="269" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start">allowed citation ids per sector</text>
+<rect x="705" y="289" width="202" height="17" fill="#ffffff"/><text x="806" y="301" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">system prompt + evidence JSON</text>
+<rect x="738.5" y="317" width="135" height="17" fill="#ffffff"/><text x="806" y="329" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">SectorAnalysisDraft</text>
+<rect x="736" y="353" width="155" height="17" fill="#ffffff"/><text x="740" y="365" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start">validate as MarketView</text>
+<text x="448" y="401" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start">[each sector cites only its evidence]</text>
+<text x="400" y="460" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start">[else]</text>
+<rect x="530" y="413" width="122" height="17" fill="#ffffff"/><text x="591" y="425" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">SectorAgentOutput</text>
+<rect x="533.5" y="457" width="115" height="17" fill="#ffffff"/><text x="591" y="469" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">SectorAgentError</text>
+<rect x="4" y="4" width="140" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/><text x="74" y="21.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">build_pipeline</text><text x="74" y="37.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">composition root</text>
+<rect x="4" y="504" width="140" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/><text x="74" y="521.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">build_pipeline</text><text x="74" y="537.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">composition root</text>
+<rect x="225" y="4" width="132" height="40" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/><text x="291" y="21.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">HF Dataset Hub</text><text x="291" y="37.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">news/tags</text>
+<rect x="225" y="504" width="132" height="40" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/><text x="291" y="521.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">HF Dataset Hub</text><text x="291" y="537.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">news/tags</text>
+<rect x="409" y="4" width="164" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/><text x="491" y="21.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Sector step</text><text x="491" y="37.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">sector_input + sector</text>
+<rect x="409" y="504" width="164" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/><text x="491" y="521.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Sector step</text><text x="491" y="537.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">sector_input + sector</text>
+<rect x="616" y="4" width="150" height="40" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/><text x="691" y="21.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Sector Agent</text><text x="691" y="37.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">SectorAnalysisAgent</text>
+<rect x="616" y="504" width="150" height="40" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/><text x="691" y="521.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Sector Agent</text><text x="691" y="537.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">SectorAnalysisAgent</text>
+<rect x="853" y="4" width="136" height="40" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/><text x="921" y="21.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Groq LLM API</text><text x="921" y="37.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">chat completions</text>
+<rect x="853" y="504" width="136" height="40" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/><text x="921" y="521.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Groq LLM API</text><text x="921" y="537.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">chat completions</text>
+<rect x="69" y="68" width="10" height="82" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="286" y="68" width="10" height="44" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="486" y="182" width="10" height="300" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="686" y="232" width="10" height="246" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="916" y="298" width="10" height="44" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+
 </svg>
 </div>
-<p class="cap">Figure 6.1d — Sector analysis sequence. Company prices and fundamentals are not yet passed to the Sector Agent; the input carries company identity and news evidence only. The system prompt is an inline string in agents/sector.py (CLAUDE.md asks for prompt files).</p>
+<p class="cap">Figure 6.1d — Sector analysis sequence. The input carries company identity and news evidence; company prices and fundamentals are planned inputs.</p>
 <p class="ev"><b>Evidence:</b> <code>backend/app/orchestration/composition.py:143-190</code>, <code>backend/app/data/news.py</code>, <code>backend/app/agents/sector.py:119-230</code>, <code>backend/app/schemas/sector.py</code></p>
 
 <footer>PSX Multi-Agent Financial Advisor · Software Design Specification · reverse-engineered from commit 8ff879c</footer>

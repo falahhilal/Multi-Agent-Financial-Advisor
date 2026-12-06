@@ -4,7 +4,7 @@ screenshots of the running frontend, kept in docs/sds/diagrams/12-ui-design/."""
 from sdskit import (ACCENT, INK, MONO, MUTED, PAPER, SANS, SOFT, WHITE, WARN, Diagram, acc, esc, ink,
                     mlabel, seq_note, text_w)
 
-FE_BRANCH = "branch feature/frontend-integration, commit 646287c, not yet merged into main"
+FE_BRANCH = "branch feature/frontend-integration, commit 646287c"
 DEMO = (f"Create portfolio and Analysis call the backend API ({FE_BRANCH}); the other pages render "
         "demo-data.ts.")
 
@@ -12,7 +12,7 @@ DEMO = (f"Create portfolio and Analysis call the backend API ({FE_BRANCH}); the 
 # ===================================================================== 11 navigation
 def d11() -> Diagram:
     d = Diagram(
-        "screen-navigation", 1280, 680,
+        "screen-navigation", 960, 568,
         "Screen navigation map",
         "Navigation between the seven routes of the Next.js frontend: the public landing page, and the six "
         "workspace pages reached through the shared sidebar.",
@@ -28,36 +28,35 @@ def d11() -> Diagram:
                   "frontend/src/components/app-shell.tsx", "frontend/src/app/app/create/page.tsx",
                   "frontend/src/app/app/analysis/page.tsx", "frontend/src/app/app/page.tsx"],
     )
-    d.zone(340, 64, 640, 552, "Workspace /app/* · AppShell", label_right=True)
-    d.zone(1020, 216, 236, 160, "Public")
-    rows = [("Overview", "/app", "demo dashboard"), ("My portfolio", "/app/portfolio", "allocation table"),
+    d.zone(24, 24, 492, 522, "Workspace /app/* · AppShell", label_right=True)
+    d.zone(680, 168, 240, 150, "Public")
+    rows = [("Overview", "/app", "sample data"), ("My portfolio", "/app/portfolio", "allocation table"),
             ("Create portfolio", "/app/create", "4-step wizard"),
             ("Analysis & debate", "/app/analysis", "returned run"),
-            ("Audit trail", "/app/audit", None), ("Run inspector", "/app/runs", "developer placeholder")]
+            ("Audit trail", "/app/audit", None), ("Run inspector", "/app/runs", "planned")]
     for i, (name, route, sub) in enumerate(rows):
-        y = 88 + 88 * i
-        d.arrow([(560, y + 32), (720, y + 32)], "muted")
-        d.node(720, y, 220, 64, name, route, sub2=sub, kind="focal" if i == 2 else "backend")
-    d.node(360, 88, 200, 504, "Sidebar", "Workspace: 5 links", sub2="Developer: 1 link", tag="APPSHELL")
-    d.arrow([(1140, 248), (1140, 120), (940, 120)], "muted", label="sign in", seg=1)
-    d.arrow([(1040, 296), (940, 296)], "accent", label="get started")
-    d.arrow([(1140, 344), (1140, 472), (940, 472)], "muted", label="audit link", seg=1)
-    d.arrow([(830, 328), (830, 352)], "muted")
-    mlabel(d, 838, 344, "step 4: Generate recommendation", anchor="start", size=8)
-    d.node(1040, 248, 200, 96, "Landing", "/", sub2="marketing page", kind="input")
-    seq_note(d, 40, 88, 280, ["In-page links (not drawn):",
-                              "Overview → Create, Portfolio,",
-                              "  Analysis",
-                              "Portfolio → Create",
-                              "Create → Overview (back)",
-                              "Analysis (no run yet) → Create",
-                              "Run inspector → Overview",
-                              "",
-                              "Landing CTAs \"Get started\" and",
-                              "\"Build your portfolio\" both",
-                              "go to /app/create."])
-    d.legend([("input", "public page"), ("backend", "workspace page"), ("focal", "wizard"),
-              ("line-muted", "link"), ("line-accent", "primary call to action")])
+        y = 58 + 80 * i + (16 if i >= 3 else 0)
+        d.arrow([(200, y + 28), (300, y + 28)])
+        d.node(300, y, 200, 56, name, route, sub2=sub, kind="focal" if i == 2 else "backend", shape="rounded")
+    d.node(40, 58, 160, 472, "Sidebar", "Workspace: 5 links", sub2="Developer: 1 link", tag="APPSHELL",
+           shape="rounded")
+    d.arrow([(800, 198), (800, 86), (500, 86)], label="sign in", seg=1, at=600)
+    d.arrow([(700, 230), (500, 230)], label="get started", at=600)
+    d.arrow([(700, 278), (640, 278), (640, 422), (500, 422)], label="audit link", seg=2, at=570)
+    d.arrow([(400, 254), (400, 314)])
+    mlabel(d, 410, 289, "step 4: Generate recommendation", anchor="start")
+    d.node(700, 198, 200, 96, "Landing", "/", sub2="marketing page", kind="input", shape="rounded")
+    seq_note(d, 664, 340, 272, ["In-page links (not drawn):",
+                                "Overview → Create, Portfolio,",
+                                "  Analysis",
+                                "Portfolio → Create",
+                                "Create → Overview (back)",
+                                "Analysis (no run yet) → Create",
+                                "Run inspector → Overview",
+                                "",
+                                "Landing CTAs \"Get started\" and",
+                                "\"Build your portfolio\" both",
+                                "go to /app/create."])
     return d
 
 

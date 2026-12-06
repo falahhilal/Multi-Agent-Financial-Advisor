@@ -31,32 +31,30 @@ def d09a() -> Diagram:
         status="Status: implemented. Pending and Running are never persisted or streamed.",
         evidence=["backend/app/orchestration/pipeline.py:80-180", "backend/app/schemas/run.py:30-63"],
     )
-    start_dot(d, 64, 220)
-    d.arrow([(70, 220), (100, 220)], "muted")
-    d.arrow([(280, 220), (380, 220)], "muted")
-    mlabel(d, 330, 212, "step() called")
-    d.arrow([(560, 204), (620, 204), (620, 128), (740, 128)], "muted")
-    mlabel(d, 628, 166, "fn returns", anchor="start")
-    d.arrow([(560, 236), (620, 236), (620, 312), (740, 312)], "muted")
-    mlabel(d, 628, 272, "fn raises", anchor="start")
-    mlabel(d, 628, 288, "/ StepFailed", anchor="start")
-    d.arrow([(190, 252), (190, 392), (380, 392)], "muted")
-    mlabel(d, 288, 384, "[earlier step failed]")
-    d.arrow([(940, 128), (992, 128)], "muted")
-    d.arrow([(940, 312), (992, 312)], "muted")
-    d.arrow([(560, 392), (612, 392)], "muted")
-    end_dot(d, 1000, 128)
-    end_dot(d, 1000, 312)
-    end_dot(d, 620, 392)
-    d.node(100, 188, 180, 64, "Pending", "no record yet", kind="optional")
-    d.node(380, 188, 180, 64, "Running", "started_at = now()", kind="optional")
-    d.node(740, 96, 200, 64, "Succeeded", "status = succeeded")
-    d.node(740, 280, 200, 64, "Failed", "status = failed, error", kind="focal")
-    d.node(380, 360, 180, 64, "Skipped", "status = skipped")
-    seq_note(d, 740, 392, 500, ["Run status: failed if any step failed, else succeeded.",
+    d.width, d.height = 984, 380
+    start_dot(d, 24, 140)
+    d.arrow([(32, 140), (60, 140)])
+    d.arrow([(210, 140), (310, 140)], label="step() called")
+    d.arrow([(470, 124), (520, 124), (520, 60), (610, 60)], label="fn returns", seg=2)
+    d.arrow([(470, 156), (520, 156), (520, 220), (610, 220)])
+    mlabel(d, 512, 194, "fn raises", anchor="end")
+    mlabel(d, 512, 211, "/ StepFailed", anchor="end")
+    d.arrow([(135, 172), (135, 322), (310, 322)], label="[earlier step failed]", seg=1)
+    d.arrow([(790, 60), (834, 60)])
+    d.arrow([(790, 220), (834, 220)])
+    d.arrow([(470, 322), (514, 322)])
+    end_dot(d, 844, 60)
+    end_dot(d, 844, 220)
+    end_dot(d, 524, 322)
+    d.node(60, 108, 150, 64, "Pending", "no record yet", kind="optional", shape="rounded")
+    d.node(310, 108, 160, 64, "Running", "started_at = now()", kind="optional", shape="rounded")
+    d.node(610, 28, 180, 64, "Succeeded", "status = succeeded", shape="rounded")
+    d.node(610, 188, 180, 64, "Failed", "status = failed, error", kind="focal", shape="rounded")
+    d.node(310, 290, 160, 64, "Skipped", "status = skipped", shape="rounded")
+    seq_note(d, 560, 290, 410, ["Run status: failed if any step failed, else succeeded.",
                                 "failed_step names the step; error holds its message",
-                                "(truncated to 500 characters)."])
-    d.legend(STATE_LEGEND)
+                                "(truncated to 500 characters).",
+                                "Pending and Running (dashed) are not stored."])
     return d
 
 
@@ -78,33 +76,28 @@ def d09b() -> Diagram:
         evidence=["backend/app/agents/debate.py:64-77", "backend/app/agents/debate.py:207-270",
                   "backend/app/agents/debate.py:443-520", "backend/app/quant/allocation.py:102-128"],
     )
-    start_dot(d, 64, 200)
-    d.arrow([(70, 200), (100, 200)], "muted")
-    d.arrow([(200, 168), (200, 104), (400, 104)], "muted")
-    mlabel(d, 300, 96, "[stances equal]")
-    d.arrow([(200, 232), (200, 300), (400, 300)], "muted")
-    mlabel(d, 300, 292, "[differ] / n = 1")
-    d.arrow([(470, 264), (470, 224), (550, 224), (550, 264)], "muted")
-    mlabel(d, 510, 216, "[n < 3] / n += 1")
-    d.arrow([(620, 284), (690, 284), (690, 200), (840, 200)], "muted")
-    mlabel(d, 765, 192, "[final stances equal]")
-    d.arrow([(620, 316), (690, 316), (690, 396), (840, 396)], "muted")
-    mlabel(d, 765, 416, "[final stances differ]")
-    d.arrow([(600, 104), (950, 104), (950, 168)], "muted")
-    mlabel(d, 775, 96, "/ consensus")
-    d.arrow([(1060, 200), (1112, 200)], "muted")
-    d.arrow([(1060, 396), (1112, 396)], "muted")
-    end_dot(d, 1120, 200)
-    end_dot(d, 1120, 396)
-    d.node(100, 168, 200, 64, "Compared", "macro vs sector stance")
-    d.node(400, 72, 200, 64, "Agreed", "not debated")
-    d.node(400, 264, 220, 72, "In debate", "round n of 3", sub2="per side: argue / rebut")
-    d.node(840, 168, 220, 64, "Resolved", "shared stance kept", kind="focal")
-    d.node(840, 360, 220, 72, "Unresolved", "placeholder neutral | hold", sub2="→ quant tie-break")
-    seq_note(d, 100, 464, 640, ["Round 1: each side defends its own stance with its own evidence.",
-                                "Round 2: each side must rebut the other side's round-1 arguments.",
-                                "Round 3: final positions; a side that gives none keeps its view."])
-    d.legend(STATE_LEGEND)
+    d.width, d.height = 984, 416
+    start_dot(d, 32, 190)
+    d.arrow([(40, 190), (60, 190)])
+    d.arrow([(150, 158), (150, 68), (372, 68)], label="[stances equal]", seg=1)
+    d.arrow([(240, 190), (372, 190)], label="[differ] / n = 1")
+    d.arrow([(440, 238), (440, 272), (496, 272), (496, 238)], label="[n < 3] / n += 1", side="below", seg=1)
+    d.arrow([(562, 190), (714, 190)], label="[final stances equal]")
+    d.arrow([(562, 226), (640, 226), (640, 354), (714, 354)], label="[final stances differ]", seg=1, side="right")
+    d.arrow([(562, 68), (816, 68), (816, 158)], label="/ consensus", seg=1)
+    d.arrow([(918, 190), (938, 190)])
+    d.arrow([(918, 354), (938, 354)])
+    end_dot(d, 948, 190)
+    end_dot(d, 948, 354)
+    d.node(60, 158, 180, 64, "Compared", "macro vs sector stance", shape="rounded")
+    d.node(372, 40, 190, 56, "Agreed", "not debated", shape="rounded")
+    d.node(372, 158, 190, 80, "In debate", "round n of 3", sub2="per side: argue / rebut", shape="rounded")
+    d.node(714, 158, 204, 64, "Resolved", "shared stance kept", kind="focal", shape="rounded")
+    d.node(714, 318, 204, 72, "Unresolved", "placeholder neutral | hold", sub2="→ quant tie-break",
+           shape="rounded")
+    seq_note(d, 60, 330, 500, ["Round 1: each side defends its own stance with its own evidence.",
+                               "Round 2: each side must rebut the other side's round-1 arguments.",
+                               "Round 3: final positions; a side that gives none keeps its view."])
     return d
 
 
@@ -123,35 +116,40 @@ def d10a() -> Diagram:
                 "\"failed\" (Figure 6.2a). The risk constraints go from Profile investor straight to the "
                 "allocation; the LLM agents never receive them.",
         status=("Status: implemented for new portfolios. The client is the web frontend's questionnaire "
-                "(branch feature/frontend-integration, not yet merged) or any API caller."),
+                "(branch feature/frontend-integration) or any API caller."),
         evidence=["backend/app/api/routes.py", "backend/app/orchestration/pipeline.py",
                   "backend/app/agents/", "backend/app/quant/allocation.py"],
     )
-    lanes(d, 40, 72, 1200, [96, 112, 112, 112], ["Client", "API", "Rule-based\ncode", "LLM agents\n(Groq)"])
-    start_dot(d, 264, 120)
-    d.arrow([(264, 126), (264, 200)], "muted")
-    d.arrow([(332, 224), (364, 224)], "muted")
-    d.arrow([(380, 208), (380, 128)], "muted")
-    mlabel(d, 388, 172, "[rebalance] / 501", anchor="start")
-    d.arrow([(396, 224), (480, 224), (480, 312)], "muted")
-    mlabel(d, 440, 216, "[new]")
-    d.arrow([(548, 336), (640, 336), (640, 424)], "muted")
-    d.arrow([(708, 448), (752, 448)], "muted")
-    d.arrow([(820, 424), (820, 336), (892, 336)], "muted")
-    d.arrow([(1028, 336), (1100, 336), (1100, 424)], "muted")
-    d.arrow([(1168, 448), (1204, 448), (1204, 248)], "muted")
-    d.arrow([(1160, 200), (1160, 128)], "accent")
-    end_dot(d, 380, 120)
-    end_dot(d, 1160, 120)
-    decision(d, 380, 224)
-    d.node(196, 200, 136, 48, "Validate request", "build pipeline")
-    d.node(412, 312, 136, 48, "Profile investor", "rules → constraints")
-    d.node(572, 424, 136, 48, "Analyse markets", "macro ∥ sector")
-    d.node(752, 424, 136, 48, "Debate", "disputed topics")
-    d.node(892, 312, 136, 48, "Allocate", "tie-break, weights", kind="focal")
-    d.node(1032, 424, 136, 48, "Write prose", "guarded, fallback")
-    d.node(1092, 200, 136, 48, "Return record", "200 · RunResult")
-    d.legend(ACT_LEGEND)
+    d.width, d.height = 644, 690
+    # vertical swimlanes: Client | API | Rule-based code | LLM agents (Groq)
+    xs = [12, 152, 312, 472, 632]
+    d.raw('<rect x="12" y="12" width="620" height="654" fill="none" stroke="#000000" stroke-width="1"/>'
+          '<line x1="12" y1="44" x2="632" y2="44" stroke="#000000" stroke-width="1"/>'
+          + "".join(f'<line x1="{x}" y1="12" x2="{x}" y2="666" stroke="#000000" stroke-width="1"/>'
+                    for x in xs[1:-1]), "zones")
+    for i, nm in enumerate(["Client", "API", "Rule-based code", "LLM agents (Groq)"]):
+        mlabel(d, (xs[i] + xs[i + 1]) / 2, 33, nm, size=13, mask=False, layer="zones", bold=True)
+    start_dot(d, 82, 80)
+    d.arrow([(82, 88), (82, 128), (158, 128)])
+    d.arrow([(232, 152), (232, 184)])
+    d.arrow([(216, 200), (92, 200)], label="[rebalance] / 501")
+    d.arrow([(232, 216), (232, 270), (316, 270)], label="[new]", seg=0, side="right")
+    d.arrow([(392, 294), (392, 342), (478, 342)])
+    d.arrow([(552, 366), (552, 390)])
+    d.arrow([(552, 438), (552, 486), (466, 486)])
+    d.arrow([(392, 510), (392, 558), (478, 558)])
+    d.arrow([(552, 582), (552, 630), (306, 630)])
+    d.arrow([(158, 630), (92, 630)])
+    end_dot(d, 82, 200)
+    end_dot(d, 82, 630)
+    decision(d, 232, 200)
+    d.node(158, 104, 148, 48, "Validate request", "build pipeline", shape="rounded")
+    d.node(316, 246, 152, 48, "Profile investor", "rules → constraints", shape="rounded")
+    d.node(478, 318, 148, 48, "Analyse markets", "macro ∥ sector", shape="rounded")
+    d.node(478, 390, 148, 48, "Debate", "disputed topics", shape="rounded")
+    d.node(318, 462, 148, 48, "Allocate", "tie-break, weights", kind="focal", shape="rounded")
+    d.node(478, 534, 148, 48, "Write prose", "guarded, fallback", shape="rounded")
+    d.node(158, 606, 148, 48, "Return record", "200 · RunResult", shape="rounded")
     return d
 
 
@@ -171,35 +169,34 @@ def d10b() -> Diagram:
         status="Status: implemented. Deterministic: same answers, same constraints.",
         evidence=["backend/app/agents/risk_profiler.py:40-240", "backend/app/schemas/risk_profiler.py"],
     )
-    start_dot(d, 64, 160)
-    d.arrow([(70, 160), (96, 160)], "muted")
-    d.arrow([(296, 160), (336, 160)], "muted")
-    d.arrow([(536, 160), (576, 160)], "muted")
-    d.arrow([(796, 160), (930, 160)], "muted")
-    d.arrow([(962, 160), (1040, 160)], "muted")
-    mlabel(d, 1001, 148, "[yes]")
-    d.arrow([(946, 176), (946, 328)], "muted")
-    mlabel(d, 954, 260, "[no]", anchor="start")
-    d.arrow([(1140, 192), (1140, 360), (1056, 360)], "muted")
-    d.arrow([(836, 360), (776, 360)], "muted")
-    d.arrow([(556, 360), (496, 360)], "muted")
-    d.arrow([(276, 360), (204, 360)], "muted")
-    end_dot(d, 196, 360)
-    decision(d, 946, 160)
-    mlabel(d, 946, 134, "beginner and aggressive?")
-    d.node(96, 128, 200, 64, "Score willingness", "tolerance + reaction + goal", sub2="0..6")
-    d.node(336, 128, 200, 64, "Score capacity", "horizon + liquidity + loss", sub2="0..6")
-    d.node(576, 128, 220, 64, "Map and keep lower", "≤2 cons · ≤4 mod · else agg", sub2="min(willing, capacity)")
-    d.node(1040, 128, 200, 64, "Cap at moderate", "experience_cap_applied")
-    d.node(836, 328, 220, 64, "Look up LIMITS", "equity / stock / sector cap", sub2="min_liq = 100 − equity",
-           kind="focal")
-    d.node(556, 328, 220, 64, "Raise flags", "7 possible, e.g.", sub2="panic_selling_risk")
-    d.node(276, 328, 220, 64, "Build output", "constraints, rationale,", sub2="warnings")
-    seq_note(d, 556, 416, 500, ["LIMITS, % (max equity / single stock / sector):",
+    d.width, d.height = 564, 718
+    start_dot(d, 134, 36)
+    d.arrow([(134, 44), (134, 64)])
+    d.arrow([(134, 128), (134, 152)])
+    d.arrow([(134, 216), (134, 240)])
+    d.arrow([(134, 304), (134, 336)])
+    d.arrow([(150, 352), (310, 352)], label="[yes]", side="below")
+    d.arrow([(134, 368), (134, 408)], label="[no]", side="right")
+    d.arrow([(410, 380), (410, 440), (244, 440)], seg=1)
+    d.arrow([(134, 472), (134, 496)])
+    d.arrow([(134, 560), (134, 584)])
+    d.arrow([(134, 648), (134, 674)])
+    end_dot(d, 134, 684)
+    decision(d, 134, 352, "beginner and aggressive?")
+    d.node(24, 64, 220, 64, "Score willingness", "tolerance + reaction + goal", sub2="0..6", shape="rounded")
+    d.node(24, 152, 220, 64, "Score capacity", "horizon + liquidity + loss", sub2="0..6", shape="rounded")
+    d.node(24, 240, 220, 64, "Map and keep lower", "≤2 cons · ≤4 mod · else agg", sub2="min(willing, capacity)",
+           shape="rounded")
+    d.node(310, 324, 200, 56, "Cap at moderate", "experience_cap_applied", shape="rounded")
+    d.node(24, 408, 220, 64, "Look up LIMITS", "equity / stock / sector cap", sub2="min_liq = 100 − equity",
+           kind="focal", shape="rounded")
+    d.node(24, 496, 220, 64, "Raise flags", "7 possible, e.g.", sub2="panic_selling_risk", shape="rounded")
+    d.node(24, 584, 220, 64, "Build output", "constraints, rationale,", sub2="warnings", shape="rounded")
+    seq_note(d, 290, 490, 250, ["LIMITS, % (max equity /",
+                                "single stock / sector):",
                                 "  conservative   30 /  5 / 15",
                                 "  moderate       60 / 10 / 25",
                                 "  aggressive     85 / 15 / 35"])
-    d.legend(ACT_LEGEND)
     return d
 
 
@@ -221,33 +218,31 @@ def d10c() -> Diagram:
         evidence=["backend/app/quant/allocation.py:82-400", "backend/app/quant/params/allocation_v1.yaml",
                   "backend/app/quant/universe.py", "backend/app/quant/selection.py"],
     )
-    start_dot(d, 64, 160)
-    d.arrow([(70, 160), (96, 160)], "muted")
-    d.arrow([(296, 160), (336, 160)], "muted")
-    d.arrow([(556, 160), (596, 160)], "muted")
-    d.arrow([(796, 160), (836, 160)], "muted")
-    d.arrow([(946, 192), (946, 284)], "muted")
-    d.arrow([(962, 300), (1040, 300)], "muted")
-    mlabel(d, 1001, 292, "[over cap]")
-    d.arrow([(1140, 332), (1140, 356), (946, 356), (946, 316)], "muted")
-    mlabel(d, 1043, 376, "repeat until none")
-    d.arrow([(930, 300), (796, 300)], "muted")
-    mlabel(d, 863, 292, "[all within]")
-    d.arrow([(596, 300), (556, 300)], "muted")
-    d.arrow([(336, 300), (296, 300)], "muted")
-    d.arrow([(196, 332), (196, 392)], "muted")
-    end_dot(d, 196, 400)
-    decision(d, 946, 300)
-    d.node(96, 128, 200, 64, "Tie-break", "unresolved topics:", sub2="less stock exposure")
-    d.node(336, 128, 220, 64, "Ceiling and budget", "min(max_eq, 100 − min_liq)", sub2="× equity_use[overall]")
-    d.node(596, 128, 200, 64, "Eligible stocks", "listed on as_of date", sub2="per sector")
-    d.node(836, 128, 220, 64, "Tilt sectors", "1 ± 0.5 × confidence", sub2="rescale to budget",
-           kind="focal")
-    d.node(1040, 268, 200, 64, "Spill excess", "to sectors with room,", sub2="else to CASH")
-    d.node(596, 268, 200, 64, "Equal split", "per sector, floor", sub2="to basis points")
-    d.node(336, 268, 220, 64, "CASH gets the rest", "10 000 bp − Σ stocks")
-    d.node(96, 268, 200, 64, "Check hard caps", "else AllocationError")
-    d.legend(ACT_LEGEND)
+    d.width, d.height = 534, 830
+    start_dot(d, 134, 36)
+    d.arrow([(134, 44), (134, 64)])
+    d.arrow([(134, 128), (134, 152)])
+    d.arrow([(134, 216), (134, 240)])
+    d.arrow([(134, 304), (134, 328)])
+    d.arrow([(134, 392), (134, 452)])
+    d.arrow([(150, 468), (310, 468)], label="[over cap]")
+    d.arrow([(410, 436), (410, 420), (134, 420)], label="repeat until none", seg=1)
+    d.arrow([(134, 484), (134, 528)], label="[all within]", side="right")
+    d.arrow([(134, 592), (134, 616)])
+    d.arrow([(134, 672), (134, 696)])
+    d.arrow([(134, 760), (134, 786)])
+    end_dot(d, 134, 796)
+    decision(d, 134, 468)
+    d.node(24, 64, 220, 64, "Tie-break", "unresolved topics:", sub2="less stock exposure", shape="rounded")
+    d.node(24, 152, 220, 64, "Ceiling and budget", "min(max_eq, 100 − min_liq)", sub2="× equity_use[overall]",
+           shape="rounded")
+    d.node(24, 240, 220, 64, "Eligible stocks", "listed on as_of date", sub2="per sector", shape="rounded")
+    d.node(24, 328, 220, 64, "Tilt sectors", "1 ± 0.5 × confidence", sub2="rescale to budget",
+           kind="focal", shape="rounded")
+    d.node(310, 436, 200, 64, "Spill excess", "to sectors with room,", sub2="else to CASH", shape="rounded")
+    d.node(24, 528, 220, 64, "Equal split", "per sector, floor", sub2="to basis points", shape="rounded")
+    d.node(24, 616, 220, 56, "CASH gets the rest", "10 000 bp − Σ stocks", shape="rounded")
+    d.node(24, 696, 220, 64, "Check hard caps", "else AllocationError", shape="rounded")
     return d
 
 

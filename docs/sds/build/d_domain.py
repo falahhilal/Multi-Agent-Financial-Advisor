@@ -1,6 +1,5 @@
 """Section 9: domain-specific diagrams (news pipeline, RAG, claim enforcement, isolation)."""
 
-from d_behaviour import ACT_LEGEND
 from sdskit import Diagram, decision
 
 
@@ -23,28 +22,30 @@ def d13a() -> Diagram:
                   "backend/jobs/news_tags.py", "backend/jobs/config/news_tags.yaml", "backend/app/data/news.py",
                   ".github/workflows/news_rss_hourly.yml", ".github/workflows/news_gdelt_backfill.yml"],
     )
-    d.arrow([(200, 328), (280, 328)], "muted", label="items")
-    d.arrow([(370, 280), (370, 196)], "muted", label="raw response", side="right")
-    d.arrow([(460, 328), (540, 328)], "muted", label="new rows")
-    d.arrow([(640, 376), (640, 460)], "muted", label="articles", side="right")
-    d.arrow([(740, 508), (820, 508)], "muted", label="scores")
-    d.arrow([(740, 328), (820, 328)], "muted", label="articles")
-    d.arrow([(910, 460), (910, 376)], "muted", label="join score", side="right")
-    d.arrow([(1000, 328), (1080, 328)], "muted", label="tags")
-    d.arrow([(1160, 376), (1160, 460)], "accent", label="evidence")
-    d.node(40, 280, 160, 96, "News publishers", "RSS feeds · GDELT", sub2="Aaj · Nation", kind="input")
-    d.node(280, 280, 180, 96, "Fetch jobs", "news_rss (hourly)", sub2="news_gdelt · archives", tag="JOBS")
-    d.node(280, 120, 180, 76, "Raw snapshots", "gzip, never edited", kind="store")
-    d.node(540, 280, 200, 96, "Article datasets", "news/rss/articles", sub2="news/backfill/*", tag="HF",
-           kind="store")
-    d.node(540, 460, 200, 96, "news_finbert", "ProsusAI/finbert", sub2="English rows only", tag="JOB")
-    d.node(820, 460, 180, 96, "Sentiment scores", "news/sentiment/…", sub2="scores.parquet", tag="HF",
-           kind="store")
-    d.node(820, 280, 180, 96, "news_tags", "rules tags-v1", sub2="universe psx_v1", tag="JOB")
-    d.node(1080, 280, 160, 96, "Ticker tags", "news/tags/tags-v1", sub2="tags.parquet", tag="HF", kind="store")
-    d.node(1080, 460, 160, 96, "Sector Agent", "via data/news.py", sub2="≤ 2 per sector", kind="focal")
-    d.legend([("input", "source"), ("backend", "job"), ("store", "dataset"), ("focal", "consumer"),
-              ("line-muted", "data flow"), ("line-accent", "request path")])
+    d.width, d.height = 1036, 404
+    d.zone(848, 280, 184, 116, "Request path", dashed=True)
+    d.arrow([(152, 204), (208, 204)], label="items")
+    d.arrow([(286, 168), (286, 104)], label="raw response", side="right")
+    d.arrow([(364, 204), (432, 204)], label="new rows")
+    d.arrow([(510, 240), (510, 312)], label="articles", side="right")
+    d.arrow([(588, 348), (656, 348)], label="scores")
+    d.arrow([(588, 204), (656, 204)], label="articles")
+    d.arrow([(731, 312), (731, 240)], label="join score", side="right")
+    d.arrow([(806, 204), (862, 204)], label="tags")
+    d.arrow([(940, 240), (940, 312)], label="evidence", side="right")
+    d.node(12, 168, 140, 72, "News publishers", "RSS feeds, GDELT", sub2="Aaj, Nation", kind="input")
+    d.node(208, 168, 156, 72, "Fetch jobs", "news_rss (hourly)", sub2="news_gdelt, archives")
+    d.node(208, 40, 156, 64, "Raw snapshots", "gzip, never edited", kind="store", shape="database")
+    d.node(432, 168, 156, 72, "Article datasets", "HF news/rss/articles", sub2="news/backfill/*", kind="store",
+           shape="database")
+    d.node(432, 312, 156, 72, "news_finbert", "ProsusAI/finbert", sub2="English rows only")
+    d.node(656, 312, 150, 72, "Sentiment scores", "HF news/sentiment/\u2026", sub2="scores.parquet", kind="store",
+           shape="database")
+    d.node(656, 168, 150, 72, "news_tags", "rules tags-v1", sub2="universe psx_v1")
+    d.node(862, 168, 156, 72, "Ticker tags", "HF news/tags/tags-v1", sub2="tags.parquet", kind="store",
+           shape="database")
+    d.node(862, 312, 156, 72, "Sector Agent", "via data/news.py", sub2="\u2264 2 per sector", kind="focal",
+           shape="component")
     return d
 
 
@@ -70,28 +71,27 @@ def d13b() -> Diagram:
                   "backend/app/rag/embeddings/", "backend/app/orchestration/composition.py",
                   "backend/app/agents/macro.py"],
     )
-    d.zone(24, 92, 1072, 324, "Offline · developer CLI", dashed=True)
-    d.zone(24, 448, 1072, 152, "Run time · request path")
-    d.arrow([(240, 168), (320, 168)], "muted", label="pdf files")
-    d.arrow([(520, 168), (600, 168)], "muted", label="chunks")
-    d.arrow([(800, 168), (880, 168)], "muted", label="read")
-    d.arrow([(980, 216), (980, 348), (520, 348)], "muted", label="vectors", seg=1)
-    d.arrow([(420, 396), (420, 480)], "muted", label="nearest", side="right")
-    d.arrow([(240, 528), (320, 528)], "muted", label="query")
-    d.arrow([(520, 528), (600, 528)], "accent", label="passages")
-    d.arrow([(800, 528), (880, 528)], "muted", label="findings")
-    d.node(40, 120, 200, 96, "SBP PDFs", "MPS · MPC minutes", sub2="downloaded by hand", kind="input")
-    d.node(320, 120, 200, 96, "macro_sbp_documents", "pdfplumber, SHA-256", sub2="sentence chunks", tag="JOB")
-    d.node(600, 120, 200, 96, "chunks.parquet", "sbp_documents/", sub2="processed/", kind="store")
-    d.node(880, 120, 200, 96, "rag_build", "EmbeddingProvider", sub2="drop + rebuild", tag="JOB")
-    d.node(320, 300, 200, 96, "Chroma macro_sbp", "data/rag/chroma", sub2="provider in metadata",
-           kind="store")
-    d.node(40, 480, 200, 96, "Macro query", "MACRO_QUERY, k = 3", sub2="as_of from the run", kind="input")
-    d.node(320, 480, 200, 96, "Retriever", "cut-off · cosine", sub2="top k, tie: record_id", kind="focal")
-    d.node(600, 480, 200, 96, "Macro Agent", "passages in prompt", sub2="+ citations")
-    d.node(880, 480, 200, 96, "Claim enforcement", "numbers and cues", sub2="vs passages")
-    d.legend([("input", "source / input"), ("backend", "job / component"), ("store", "file or index"),
-              ("focal", "point-in-time gate"), ("line-muted", "data flow"), ("line-accent", "retrieved")])
+    d.width, d.height = 908, 408
+    d.zone(8, 8, 892, 244, "Offline, developer CLI", dashed=True)
+    d.zone(8, 276, 892, 120, "Run time, request path")
+    d.arrow([(168, 76), (248, 76)], label="pdf files")
+    d.arrow([(420, 76), (500, 76)], label="chunks")
+    d.arrow([(648, 76), (728, 76)], label="read")
+    d.arrow([(806, 112), (806, 196), (420, 196)], label="vectors", seg=1)
+    d.arrow([(334, 232), (334, 308)], label="nearest", side="right", at=264)
+    d.arrow([(168, 344), (248, 344)], label="query")
+    d.arrow([(420, 344), (500, 344)], label="passages")
+    d.arrow([(648, 344), (728, 344)], label="findings")
+    d.node(24, 40, 144, 72, "SBP PDFs", "MPS, MPC minutes", sub2="downloaded by hand", kind="input")
+    d.node(248, 40, 172, 72, "macro_sbp_documents", "pdfplumber, SHA-256", sub2="sentence chunks")
+    d.node(500, 40, 148, 72, "chunks.parquet", "sbp_documents/", sub2="processed/", kind="store", shape="database")
+    d.node(728, 40, 156, 72, "rag_build", "EmbeddingProvider", sub2="drop + rebuild")
+    d.node(248, 160, 172, 72, "Chroma macro_sbp", "data/rag/chroma", sub2="provider in metadata", kind="store",
+           shape="database")
+    d.node(24, 308, 144, 72, "Macro query", "MACRO_QUERY, k = 3", sub2="as_of from the run", kind="input")
+    d.node(248, 308, 172, 72, "Retriever", "cut-off, cosine", sub2="top k, tie: record_id", kind="focal")
+    d.node(500, 308, 148, 72, "Macro Agent", "passages in prompt", sub2="+ citations")
+    d.node(728, 308, 156, 72, "Claim enforcement", "numbers and cues", sub2="vs passages")
     return d
 
 
@@ -116,26 +116,27 @@ def d13c() -> Diagram:
                   "backend/app/grounding/enforcement.py", "backend/app/grounding/registry.py",
                   "backend/app/grounding/models.py", "backend/app/agents/macro.py"],
     )
-    d.arrow([(220, 160), (284, 160)], "muted")
-    d.arrow([(316, 160), (400, 160)], "muted", label="hard kind", side="below")
-    d.arrow([(300, 176), (300, 280), (740, 280), (740, 208)], "muted", label="qualitative", seg=1)
-    d.arrow([(600, 160), (680, 160)], "muted", label="verdict")
-    d.arrow([(780, 208), (780, 364)], "muted", label="record", side="right", at=250)
-    d.arrow([(796, 380), (984, 380)], "muted", label="yes", side="below")
-    d.arrow([(780, 396), (780, 480)], "muted", label="no", side="right")
-    d.arrow([(1016, 380), (1080, 380)], "accent", label="block", side="below")
-    d.arrow([(1000, 396), (1000, 524), (880, 524)], "muted", label="log_only", seg=1)
-    d.node(40, 112, 180, 96, "Extract claims", "one per sentence", sub2="kind of each claim")
-    decision(d, 300, 160, "kind?")
-    d.node(400, 112, 200, 96, "Verify claim", "cited id resolves", sub2="numbers + cues exact", kind="focal")
-    d.node(680, 112, 200, 96, "Claim registry", "one record per claim", sub2="append-only", kind="store")
-    decision(d, 780, 380, "hard and unmatched?")
-    decision(d, 1000, 380, "mode?")
-    d.node(1080, 336, 160, 88, "Sentence removed", "from visible text", sub2="logged WARNING")
-    d.node(680, 480, 200, 88, "Sentence kept", "visible text as written", sub2="would-be block logged")
-    d.legend([("backend", "step"), ("focal", "matcher"), ("store", "registry"),
-              ACT_LEGEND[2],
-              ("line-muted", "flow"), ("line-accent", "blocked claim")])
+    d.width, d.height = 1024, 384
+    d.arrow([(156, 76), (196, 76)])
+    d.arrow([(228, 76), (320, 76)], label="hard kind", side="below")
+    d.arrow([(212, 92), (212, 148), (590, 148), (590, 110)], label="qualitative", seg=1)
+    d.arrow([(476, 76), (556, 76)], label="verdict")
+    d.arrow([(634, 112), (634, 204)], label="record", side="right", at=150)
+    d.arrow([(650, 220), (774, 220)], label="yes", side="below")
+    d.arrow([(634, 236), (634, 300)], label="no", side="right")
+    d.arrow([(806, 220), (864, 220)], label="block", side="below")
+    d.arrow([(790, 236), (790, 336), (722, 336)], label="log_only", seg=0, side="right", at=286)
+    d.node(12, 40, 144, 72, "Extract claims", "one per sentence", sub2="kind of each claim", shape="rounded")
+    decision(d, 212, 76, "kind?")
+    d.node(320, 40, 156, 72, "Verify claim", "cited id resolves", sub2="numbers + cues exact", kind="focal",
+           shape="rounded")
+    d.node(556, 40, 156, 72, "Claim registry", "one record per claim", sub2="append-only", kind="store",
+           shape="database")
+    decision(d, 634, 220, "hard and unmatched?")
+    decision(d, 790, 220, "mode?")
+    d.node(864, 184, 148, 72, "Sentence removed", "from visible text", sub2="logged WARNING", shape="rounded")
+    d.node(546, 300, 176, 72, "Sentence kept", "visible text as written", sub2="would-be block logged",
+           shape="rounded")
     return d
 
 
@@ -160,34 +161,28 @@ def d13d() -> Diagram:
                   "backend/app/schemas/risk_profiler.py", "backend/app/schemas/portfolio.py",
                   "backend/tests/isolation/"],
     )
-    d.zone(24, 92, 352, 476, "Investor side")
-    d.zone(408, 92, 512, 476, "Market side · profile-blind", dashed=True)
-    d.zone(952, 92, 304, 476, "Construction")
-    d.arrow([(140, 216), (140, 280)], "muted", label="answers", side="right")
-    d.arrow([(140, 376), (140, 440)], "muted", label="constraints", side="right")
-    d.arrow([(320, 216), (320, 440)], "muted", label="as_of, capital", side="right", at=328)
-    d.arrow([(560, 216), (560, 280)], "muted", label="as_of_date", side="right")
-    d.arrow([(760, 216), (760, 280)], "muted", label="as_of_date", side="right")
-    d.arrow([(560, 376), (560, 420), (620, 420), (620, 456)], "muted", label="macro view", seg=0, side="right")
-    d.arrow([(760, 376), (760, 420), (700, 420), (700, 456)], "muted", label="sector view", seg=0,
-            side="right")
-    d.arrow([(760, 504), (976, 504)], "accent", label="debate output", at=880)
-    d.arrow([(200, 488), (240, 488), (240, 616), (1160, 616), (1160, 552)], "muted", label="constraints",
-            seg=2, side="below", at=640)
-    d.arrow([(360, 488), (380, 488), (380, 596), (1040, 596), (1040, 552)], "muted", label="build context",
-            seg=2, at=660)
-    d.node(48, 120, 304, 96, "Questionnaire", "answers · capital · mode", sub2="investor-only input",
-           kind="input")
-    d.node(48, 280, 184, 96, "Risk Profiler", "rules risk-rules-v1", sub2="no LLM")
-    d.node(48, 440, 152, 96, "Constraints", "risk level · limits", sub2="flags", kind="store")
-    d.node(256, 440, 104, 96, "Context", "as_of, mode", sub2="capital", kind="store")
-    d.node(480, 120, 360, 96, "MarketAgentView", "as_of_date only", sub2="no profile, no constraints",
-           kind="input")
-    d.node(480, 280, 160, 96, "Macro Agent", "indicators + SBP", sub2="passages")
-    d.node(680, 280, 160, 96, "Sector Agent", "companies + news", sub2="identity only")
-    d.node(560, 456, 200, 96, "Debate Agent", "macro + sector views", sub2="no constraints")
-    d.node(976, 456, 256, 96, "Portfolio Constructor", "constraints + context", sub2="+ debate output",
+    d.width, d.height = 984, 476
+    d.zone(8, 8, 288, 392, "Investor side")
+    d.zone(320, 8, 312, 392, "Market side, profile-blind", dashed=True)
+    d.zone(760, 8, 216, 392, "Construction")
+    d.arrow([(92, 112), (92, 176)], label="answers", side="right")
+    d.arrow([(92, 248), (92, 312)], label="constraints", side="right")
+    d.arrow([(232, 112), (232, 312)], label="as_of, capital", side="on", at=212)
+    d.arrow([(400, 112), (400, 176)], label="as_of_date", side="on")
+    d.arrow([(552, 112), (552, 176)], label="as_of_date", side="on")
+    d.arrow([(400, 248), (400, 312)], label="macro view", side="on")
+    d.arrow([(552, 248), (552, 312)], label="sector view", side="on")
+    d.arrow([(616, 348), (776, 348)], label="debate output", at=696)
+    d.arrow([(92, 384), (92, 444), (904, 444), (904, 384)], label="constraints", seg=1, side="below", at=560)
+    d.arrow([(232, 384), (232, 424), (832, 424), (832, 384)], label="build context", seg=1, at=696)
+    d.node(24, 40, 240, 72, "Questionnaire", "answers, capital, mode", sub2="investor-only input", kind="input")
+    d.node(24, 176, 148, 72, "Risk Profiler", "rules risk-rules-v1", sub2="no LLM")
+    d.node(24, 312, 136, 72, "Constraints", "risk level, limits", sub2="flags", kind="store")
+    d.node(184, 312, 96, 72, "Context", "as_of, mode", sub2="capital", kind="store")
+    d.node(336, 40, 280, 72, "MarketAgentView", "as_of_date only", sub2="no profile, no constraints", kind="input")
+    d.node(336, 176, 128, 72, "Macro Agent", "indicators + SBP", sub2="passages")
+    d.node(488, 176, 128, 72, "Sector Agent", "companies + news", sub2="identity only")
+    d.node(376, 312, 240, 72, "Debate Agent", "macro + sector views", sub2="no constraints")
+    d.node(776, 312, 184, 72, "Portfolio Constructor", "constraints + context", sub2="+ debate output",
            kind="focal")
-    d.legend([("input", "input view"), ("backend", "agent"), ("store", "derived object"),
-              ("focal", "constructor"), ("line-muted", "data passed"), ("line-accent", "market verdict")])
     return d

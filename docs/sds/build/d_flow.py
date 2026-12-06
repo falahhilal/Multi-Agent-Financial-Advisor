@@ -2,8 +2,12 @@
 
 from sdskit import Diagram, dfd_process, dfd_store
 
-DFD_LEGEND = [("input", "external entity"), ("backend", "process"), ("store", "data store"),
-              ("line-muted", "data flow")]
+
+
+def ext(d: Diagram, x, y, w, h, eid, name, sub=None, sub2=None, kind="input"):
+    """External entity: square box with its id (E1..E5) in the top-left corner."""
+    d.node(x, y, w, h, name, sub, sub2=sub2, kind=kind, shape="external")
+    d.tag_text(x + 7, y + 16, eid, weight="bold", layer="top")
 
 
 def d06() -> Diagram:
@@ -17,8 +21,8 @@ def d06() -> Diagram:
         subtitle="One process for the whole system. The Groq API and the Hugging Face hub are outside the "
                  "repository, so they are drawn as external entities here.",
         caption="Figure 4.1 — Context diagram. The investor reaches the system through POST /api/v1/runs, "
-                "either from the web frontend's questionnaire (branch feature/frontend-integration, not yet "
-                "merged) or directly. Scheduled news jobs are "
+                "either from the web frontend's questionnaire (branch feature/frontend-integration) "
+                "or directly. Scheduled news jobs are "
                 "triggered by GitHub Actions; every other job, the index build and saved runs are started "
                 "by a developer from the command line.",
         status="Status: implemented flows only. No user accounts, payments, broker or order flows exist "
@@ -26,25 +30,23 @@ def d06() -> Diagram:
         evidence=["backend/app/api/routes.py", "backend/app/orchestration/composition.py", "backend/jobs/",
                   "backend/scripts/run_pipeline_demo.py", ".github/workflows/", "backend/app/agents/"],
     )
-    d.arrow([(220, 288), (500, 288)], "muted", label="questionnaire")
-    d.arrow([(500, 332), (220, 332)], "accent", label="run result", side="below")
-    d.arrow([(220, 124), (600, 124), (600, 232)], "muted", label="source data", seg=0)
-    d.arrow([(220, 472), (560, 472), (560, 380)], "muted", label="job commands", seg=0)
-    d.arrow([(640, 380), (640, 504), (220, 504)], "muted", label="saved runs", seg=1, side="below")
-    d.arrow([(780, 264), (1040, 264)], "link", label="prompts")
-    d.arrow([(1040, 304), (780, 304)], "link", label="json output", side="below")
-    d.arrow([(740, 380), (740, 444), (1040, 444)], "link", label="datasets", seg=1)
-    d.arrow([(1040, 484), (700, 484), (700, 380)], "link", label="datasets, tags", seg=0, side="below")
-    dfd_process(d, 500, 232, 280, 148, "0", "PSX Advisor System",
+    d.width, d.height = 1000, 476
+    d.arrow([(186, 64), (510, 64), (510, 190)], label="source data", seg=0)
+    d.arrow([(186, 228), (390, 228)], label="questionnaire")
+    d.arrow([(390, 260), (186, 260)], label="run result", side="below")
+    d.arrow([(186, 400), (470, 400), (470, 340)], label="job commands", seg=0)
+    d.arrow([(550, 340), (550, 436), (186, 436)], label="saved runs", seg=1, side="below")
+    d.arrow([(630, 200), (800, 200)], label="prompts")
+    d.arrow([(800, 232), (630, 232)], label="json output", side="below")
+    d.arrow([(630, 300), (800, 300)], label="datasets")
+    d.arrow([(800, 332), (630, 332)], label="datasets, tags", side="below")
+    dfd_process(d, 390, 190, 240, 150, "0", "PSX Advisor System",
                 ["recommendation pipeline", "+ ingestion jobs"], focal=True)
-    d.node(40, 256, 180, 100, "Retail Investor", "questionnaire, as-of date", kind="input", tag="E1")
-    d.node(40, 80, 180, 88, "Data Publishers", "PSX · SBP · World Bank", sub2="US Fed · news feeds",
-           kind="input", tag="E2")
-    d.node(40, 440, 180, 88, "Research Developer", "CLI, local machine", kind="input", tag="E3")
-    d.node(1040, 240, 200, 88, "Groq LLM API", "OpenAI-compatible", kind="external", tag="E4")
-    d.node(1040, 420, 200, 88, "HF Dataset Hub", "fyp-psx-advisor/fyp-data", kind="external", tag="E5")
-    d.legend([("input", "external entity"), ("external", "external service"), ("focal", "process"),
-              ("line-muted", "data flow"), ("line-link", "crosses network")])
+    ext(d, 16, 24, 170, 80, "E2", "Data Publishers", "PSX, SBP, World Bank", "US Fed, news feeds")
+    ext(d, 16, 192, 170, 96, "E1", "Retail Investor", "questionnaire,", "as-of date")
+    ext(d, 16, 380, 170, 72, "E3", "Research Developer", "CLI, local machine")
+    ext(d, 800, 168, 184, 80, "E4", "Groq LLM API", "OpenAI-compatible", kind="external")
+    ext(d, 800, 284, 184, 80, "E5", "HF Dataset Hub", "fyp-psx-advisor/fyp-data", kind="external")
     return d
 
 
@@ -67,23 +69,22 @@ def d07a() -> Diagram:
                   "backend/jobs/news_tags.py", "backend/jobs/macro_sbp_documents.py", "backend/jobs/rag_build.py",
                   "backend/app/rag/ingest/sbp_chunks.py", ".github/workflows/news_rss_hourly.yml"],
     )
-    d.arrow([(200, 276), (300, 276)], "muted", label="source data")
-    d.arrow([(420, 216), (420, 140), (640, 140)], "muted", label="datasets", seg=1)
-    d.arrow([(640, 156), (480, 156), (480, 216)], "muted", label="existing files", seg=0, side="below")
-    d.arrow([(420, 336), (420, 418), (640, 418)], "muted", label="macro + sbp", seg=1)
-    d.arrow([(920, 140), (1040, 140)], "muted", label="articles")
-    d.arrow([(1040, 160), (920, 160)], "muted", label="scores, tags", side="below")
-    d.arrow([(920, 418), (1040, 418)], "muted", label="sbp chunks")
-    d.arrow([(1140, 472), (1140, 520)], "muted", label="vectors", side="right")
-    d.node(40, 232, 160, 88, "Data Publishers", "PSX · SBP · WB", sub2="US Fed · news", kind="input",
-           tag="E2")
-    dfd_process(d, 300, 216, 240, 120, "1", "Collect & publish", ["Ingestion Jobs", "jobs/*"], focal=True)
-    dfd_process(d, 1040, 96, 200, 104, "2", "Enrich news", ["FinBERT score, tag"])
-    dfd_process(d, 1040, 368, 200, 104, "3", "Build vector index", ["Index Builder"])
-    dfd_store(d, 640, 128, 280, "D1", "HF Dataset Hub")
-    dfd_store(d, 640, 400, 280, "D2", "Local Data Store")
-    dfd_store(d, 1040, 520, 200, "D3", "Vector Index")
-    d.legend(DFD_LEGEND)
+    d.width, d.height = 1000, 492
+    d.arrow([(148, 210), (240, 210)], label="source data")
+    d.arrow([(330, 150), (330, 68), (512, 68)], label="datasets", seg=1)
+    d.arrow([(512, 84), (390, 84), (390, 150)], label="existing files", seg=0, side="below")
+    d.arrow([(330, 270), (330, 356), (512, 356)], label="macro + sbp", seg=1)
+    d.arrow([(712, 68), (808, 68)], label="articles")
+    d.arrow([(808, 84), (712, 84)], label="scores, tags", side="below")
+    d.arrow([(712, 356), (808, 356)], label="sbp chunks")
+    d.arrow([(898, 404), (898, 452)], label="vectors", side="right")
+    ext(d, 8, 166, 140, 88, "E2", "Data Publishers", "PSX, SBP, WB", "US Fed, news", kind="input")
+    dfd_process(d, 240, 150, 200, 120, "1", "Collect & publish", ["Ingestion Jobs", "jobs/*"], focal=True)
+    dfd_process(d, 808, 24, 180, 104, "2", "Enrich news", ["FinBERT score, tag"])
+    dfd_process(d, 808, 300, 180, 104, "3", "Build vector index", ["Index Builder"])
+    dfd_store(d, 512, 60, 200, "D1", "HF Dataset Hub")
+    dfd_store(d, 512, 340, 200, "D2", "Local Data Store")
+    dfd_store(d, 808, 452, 180, "D3", "Vector Index")
     return d
 
 
@@ -106,24 +107,23 @@ def d07b() -> Diagram:
                   "backend/app/orchestration/state.py", "backend/app/agents/", "backend/app/data/news.py",
                   "backend/app/data/macro_indicators.py", "backend/app/rag/retrievers.py"],
     )
-    d.arrow([(420, 132), (420, 216)], "muted", label="indicators", side="right")
-    d.arrow([(580, 132), (580, 216)], "muted", label="passages", side="right")
-    d.arrow([(500, 560), (500, 488)], "muted", label="news tags", side="right")
-    d.arrow([(620, 264), (700, 264), (700, 320), (760, 320)], "muted", label="macro view", seg=0)
-    d.arrow([(620, 436), (700, 436), (700, 384), (760, 384)], "muted", label="sector view", seg=0,
-            side="below")
-    d.arrow([(940, 352), (1040, 352)], "muted", label="debate output")
-    d.arrow([(120, 408), (120, 520)], "muted", label="questionnaire", side="right")
-    d.arrow([(140, 624), (140, 664), (1140, 664), (1140, 408)], "muted", label="constraints", seg=1)
-    d.arrow([(1140, 296), (1140, 64), (120, 64), (120, 296)], "accent", label="run result", seg=1)
-    d.node(40, 296, 160, 112, "Retail Investor", "via POST /runs", kind="input", tag="E1")
-    dfd_process(d, 40, 520, 200, 104, "4", "Profile investor", ["Risk Profiler · rules"])
-    dfd_process(d, 400, 216, 220, 104, "5", "Analyse macro", ["Macro Agent · LLM"])
-    dfd_process(d, 400, 384, 220, 104, "6", "Analyse sectors", ["Sector Agent · LLM"])
-    dfd_process(d, 760, 296, 180, 112, "7", "Debate views", ["Debate Agent · LLM"], focal=True)
-    dfd_process(d, 1040, 296, 200, 112, "8", "Construct portfolio", ["quant + LLM prose"])
-    dfd_store(d, 240, 96, 240, "D2", "Local Data Store")
-    dfd_store(d, 560, 96, 240, "D3", "Vector Index")
-    dfd_store(d, 400, 560, 280, "D1", "HF Dataset Hub")
-    d.legend(DFD_LEGEND)
+    d.width, d.height = 992, 556
+    d.arrow([(320, 80), (320, 150)], label="indicators", side="right")
+    d.arrow([(440, 80), (440, 150)], label="passages", side="right")
+    d.arrow([(365, 490), (365, 426)], label="news tags", side="right")
+    d.arrow([(460, 198), (625, 198), (625, 240)], label="macro view", seg=0)
+    d.arrow([(460, 378), (625, 378), (625, 344)], label="sector view", seg=0, side="below")
+    d.arrow([(710, 292), (810, 292)], label="debate output")
+    d.arrow([(83, 252), (83, 340)], label="questionnaire", side="right")
+    d.arrow([(83, 436), (83, 540), (895, 540), (895, 344)], label="constraints", seg=1, at=700)
+    d.arrow([(895, 240), (895, 28), (83, 28), (83, 180)], label="run result", seg=1)
+    ext(d, 8, 180, 150, 72, "E1", "Retail Investor", "via POST /runs", kind="input")
+    dfd_process(d, 8, 340, 170, 96, "4", "Profile investor", ["Risk Profiler, rules"])
+    dfd_process(d, 270, 150, 190, 96, "5", "Analyse macro", ["Macro Agent, LLM"])
+    dfd_process(d, 270, 330, 190, 96, "6", "Analyse sectors", ["Sector Agent, LLM"])
+    dfd_process(d, 540, 240, 170, 104, "7", "Debate views", ["Debate Agent, LLM"], focal=True)
+    dfd_process(d, 810, 240, 170, 104, "8", "Construct portfolio", ["quant + LLM prose"])
+    dfd_store(d, 200, 48, 180, "D2", "Local Data Store")
+    dfd_store(d, 410, 48, 170, "D3", "Vector Index")
+    dfd_store(d, 265, 490, 200, "D1", "HF Dataset Hub")
     return d
