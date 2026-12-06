@@ -219,7 +219,9 @@ All by Maryam:
   the affected figures say so.
 - (Maryam) Redrew all 30 SDS diagrams in plain UML / draw.io style (Arial,
   white background, standard draw.io fills, lowercase stereotypes, no
-  all-caps labels). Content unchanged; all exports regenerated.
+  all-caps labels). Content unchanged; all exports regenerated. Colour
+  kept, but coloured arrows are also drawn bold so every diagram still
+  reads correctly when printed in black and white.
 - (Maryam) `.gitignore`: ignore `.omc/`.
 - (Maryam) Checked each of the 14 claims blocked in the four saved runs
   against the passage it cited. **Correction to the 2026-12-06 results

@@ -8,7 +8,7 @@ SEQ_LEGEND = [
     ("line-muted-dashed", "return"),
     ("line-accent", "headline result"),
     ("svg:<rect x=\"{x}\" y=\"{y}\" width=\"8\" height=\"12\" transform=\"translate(6,-8)\" "
-     "fill=\"rgba(31,36,48,0.06)\" stroke=\"#4a5468\" stroke-width=\"0.8\"/>", "activation"),
+     "fill=\"#f5f5f5\" stroke=\"#333333\" stroke-width=\"0.8\"/>", "activation"),
 ]
 
 

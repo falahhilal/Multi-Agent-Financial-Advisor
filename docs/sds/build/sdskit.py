@@ -26,6 +26,8 @@ MUTED = "#333333"
 SOFT = "#555555"
 ACCENT = "#2f5597"
 LINK = "#38761d"
+# Coloured arrows are also drawn bold, so they stay distinct when printed in black and white.
+BOLD = "2.2"
 WHITE = "#ffffff"
 INK_RGB = (0, 0, 0)
 ACCENT_RGB = (47, 85, 151)
@@ -231,7 +233,7 @@ class Diagram:
               side="above", seg=None, marker=True, width=None, dash="5,4"):
         color = {"muted": MUTED, "accent": ACCENT, "link": LINK, "ink": INK}[kind]
         mk = {"muted": "arrow", "accent": "arrow-accent", "link": "arrow-link", "ink": "arrow-ink"}[kind]
-        sw = width or ("1.2" if kind in ("accent",) else "1")
+        sw = width or (BOLD if kind in ("accent", "link") else "1")
         da = f' stroke-dasharray="{dash}"' if dashed else ""
         m = f' marker-end="url(#{mk})"' if marker else ""
         self.arrows.append(
@@ -325,8 +327,9 @@ class Diagram:
             color = {"muted": MUTED, "accent": ACCENT, "link": LINK, "ink": INK}[base]
             mk = {"muted": "arrow", "accent": "arrow-accent", "link": "arrow-link", "ink": "arrow-ink"}[base]
             da = ' stroke-dasharray="5,4"' if dashed else ""
+            sw = BOLD if base in ("accent", "link") else "1"
             return (f'<line x1="{x}" y1="{y + 2}" x2="{x + 20}" y2="{y + 2}" stroke="{color}" '
-                    f'stroke-width="1"{da} marker-end="url(#{mk})"/>')
+                    f'stroke-width="{sw}"{da} marker-end="url(#{mk})"/>')
         if kind.startswith("svg:"):
             return (kind[4:].replace("{x2}", str(x + 22)).replace("{x}", str(x))
                     .replace("{y}", str(y + 2)))
@@ -337,10 +340,10 @@ class Diagram:
         defs = (
             f'<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">'
             f'<polygon points="0 0, 8 3, 0 6" fill="{MUTED}"/></marker>'
-            f'<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">'
-            f'<polygon points="0 0, 8 3, 0 6" fill="{ACCENT}"/></marker>'
-            f'<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">'
-            f'<polygon points="0 0, 8 3, 0 6" fill="{LINK}"/></marker>'
+            f'<marker id="arrow-accent" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="8" '
+            f'refX="10" refY="4" orient="auto"><polygon points="0 0, 11 4, 0 8" fill="{ACCENT}"/></marker>'
+            f'<marker id="arrow-link" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="8" '
+            f'refX="10" refY="4" orient="auto"><polygon points="0 0, 11 4, 0 8" fill="{LINK}"/></marker>'
             f'<marker id="arrow-ink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">'
             f'<polygon points="0 0, 8 3, 0 6" fill="{INK}"/></marker>'
             + "".join(self.extra_defs)
@@ -678,7 +681,7 @@ def msg(d: Diagram, x1, x2, y, label, kind="call", accent=False):
     elif kind == "async":
         da = ' stroke-dasharray="5,4"'
         mk = "arrow-open"
-    sw = "1.2" if accent else "1"
+    sw = BOLD if accent or kind == "link" else "1"
     d.arrows.append(f'<path d="M {x1},{y} L {x2},{y}" fill="none" stroke="{color}" stroke-width="{sw}"{da} '
                     f'marker-end="url(#{mk})"/>')
     if label:

@@ -214,7 +214,7 @@
 <path transform="matrix(.24,0,0,.24,0,0)" d="M0 0H4000V2625H0Z" clip-rule="evenodd"/>
 </clipPath>
 <clipPath id="clip_49">
-<path transform="matrix(.24,0,0,.24,0,0)" d="M828.125 2471.875H853.125V2490.625H828.125Z" clip-rule="evenodd"/>
+<path transform="matrix(.24,0,0,.24,0,0)" d="M818.75 2468.75H853.125V2493.75H818.75Z" clip-rule="evenodd"/>
 </clipPath>
 <clipPath id="clip_50">
 <path transform="matrix(.24,0,0,.24,0,0)" d="M0 0H4000V2625H0Z" clip-rule="evenodd"/>
@@ -1019,10 +1019,10 @@
 <use data-text="u" xlink:href="#font_42_88" transform="matrix(6.75,0,0,-6.75,157.87725,600)"/>
 <use data-text="r" xlink:href="#font_42_85" transform="matrix(6.75,0,0,-6.75,161.63025,600)"/>
 <use data-text="n" xlink:href="#font_42_81" transform="matrix(6.75,0,0,-6.75,163.87799,600)"/>
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#2f5597" d="M252 794H272"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="2.2" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#2f5597" d="M252 794H272"/>
 </g>
 <g clip-path="url(#clip_49)">
-<path transform="matrix(.75,0,0,.75,198.75,593.25)" d="M0 0 8 3 0 6V0Z" fill="#2f5597"/>
+<path transform="matrix(.75,0,0,.75,196.5,592.5)" d="M0 0 11 4 0 8V0Z" fill="#2f5597"/>
 </g>
 <g clip-path="url(#clip_50)">
 <use data-text="h" xlink:href="#font_42_75" transform="matrix(6.75,0,0,-6.75,211.5,600)"/>
@@ -1040,8 +1040,8 @@
 <use data-text="u" xlink:href="#font_42_88" transform="matrix(6.75,0,0,-6.75,248.26725,600)"/>
 <use data-text="l" xlink:href="#font_42_79" transform="matrix(6.75,0,0,-6.75,252.02024,600)"/>
 <use data-text="t" xlink:href="#font_42_87" transform="matrix(6.75,0,0,-6.75,253.51873,600)"/>
-<path transform="matrix(.75,0,0,.75,4.5,-6)" d="M382 794H390V806H382Z" fill="#1f2430" fill-opacity=".0588"/>
-<path transform="matrix(.75,0,0,.75,4.5,-6)" stroke-width=".8" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#4a5468" d="M382 794H390V806H382Z"/>
+<path transform="matrix(.75,0,0,.75,4.5,-6)" d="M382 794H390V806H382Z" fill="#f5f5f5"/>
+<path transform="matrix(.75,0,0,.75,4.5,-6)" stroke-width=".8" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#333333" d="M382 794H390V806H382Z"/>
 <use data-text="a" xlink:href="#font_42_68" transform="matrix(6.75,0,0,-6.75,309,600)"/>
 <use data-text="c" xlink:href="#font_42_70" transform="matrix(6.75,0,0,-6.75,312.753,600)"/>
 <use data-text="t" xlink:href="#font_42_87" transform="matrix(6.75,0,0,-6.75,316.128,600)"/>

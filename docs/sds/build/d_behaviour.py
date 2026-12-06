@@ -3,14 +3,14 @@
 from sdskit import Diagram, decision, end_dot, lanes, mlabel, seq_note, start_dot
 
 STATE_LEGEND = [("backend", "state"), ("optional", "implicit (not stored)"), ("focal", "state to notice"),
-                ("svg:<circle cx=\"{x}\" cy=\"{y}\" r=\"5\" transform=\"translate(10,0)\" fill=\"#1f2430\"/>",
+                ("svg:<circle cx=\"{x}\" cy=\"{y}\" r=\"5\" transform=\"translate(10,0)\" fill=\"#000000\"/>",
                  "start"),
                 ("svg:<circle cx=\"{x}\" cy=\"{y}\" r=\"6\" transform=\"translate(10,0)\" fill=\"#fafaf7\" "
-                 "stroke=\"#1f2430\" stroke-width=\"1.2\"/><circle cx=\"{x}\" cy=\"{y}\" r=\"3.5\" "
-                 "transform=\"translate(10,0)\" fill=\"#1f2430\"/>", "end"),
+                 "stroke=\"#000000\" stroke-width=\"1.2\"/><circle cx=\"{x}\" cy=\"{y}\" r=\"3.5\" "
+                 "transform=\"translate(10,0)\" fill=\"#000000\"/>", "end"),
                 ("line-muted", "transition")]
 ACT_LEGEND = [("backend", "action"), ("focal", "key action"),
-              ("svg:<rect x=\"{x}\" y=\"{y}\" width=\"9\" height=\"9\" fill=\"#ffffff\" stroke=\"#1f2430\" "
+              ("svg:<rect x=\"{x}\" y=\"{y}\" width=\"9\" height=\"9\" fill=\"#ffffff\" stroke=\"#000000\" "
                "stroke-width=\"1\" transform=\"translate(10,-6) rotate(45 {x} {y})\"/>", "decision"),
               STATE_LEGEND[3], STATE_LEGEND[4], ("line-muted", "control flow")]
 
