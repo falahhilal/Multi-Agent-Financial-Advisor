@@ -329,7 +329,7 @@ class MacroAgent:
                 temperature=0,
                 timeout=60,
                 max_retries=0,
-                max_tokens=900,
+                max_tokens=2500,
                 reasoning_effort="low",
             ),
             now or _utc_now,

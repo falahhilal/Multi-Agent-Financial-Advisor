@@ -15,8 +15,13 @@ class Runnable(Protocol):
 
 # A process-wide gate covers all Groq agents and overlapping API runs.
 _PROVIDER_LOCK = threading.Lock()
-_MAX_RETRIES = 2
+_MAX_RETRIES = 4
 _MAX_RETRY_AFTER = 60.0
+_RETRY_MARGIN = 0.5
+
+_MESSAGE_WAIT = re.compile(
+    r"try again in\s+(?:(\d+)m)?\s*(\d+(?:\.\d+)?)(ms|s)", re.I
+)
 
 
 def _status_code(error: Exception) -> int | None:
@@ -27,6 +32,16 @@ def _status_code(error: Exception) -> int | None:
     return status if isinstance(status, int) else None
 
 
+def _wait_from_message(detail: str) -> float | None:
+    """Read 'try again in 2.94s', '1m2.5s' or '850ms' from the error text."""
+    match = _MESSAGE_WAIT.search(detail)
+    if not match:
+        return None
+    minutes, amount, unit = match.groups()
+    seconds = float(amount) / (1000 if unit.lower() == "ms" else 1)
+    return seconds + (60 * int(minutes) if minutes else 0)
+
+
 def _retry_delay(error: Exception, retry_index: int) -> float | None:
     """Return bounded delay for transient 429s; None means surface the error."""
     if _status_code(error) != 429:
@@ -35,33 +50,20 @@ def _retry_delay(error: Exception, retry_index: int) -> float | None:
     # Daily token exhaustion cannot recover with a short retry.
     if any(term in detail for term in ("per day", "daily token", "tpd", "tokens per day")):
         return None
-    response = getattr(error, "response", None)
-    headers = getattr(response, "headers", {}) or {}
-    retry_after = next(
-        (
-            value
-            for key, value in headers.items()
-            if str(key).lower()
-            in {
-                "retry-after",
-                "x-ratelimit-reset-tokens",
-                "x-ratelimit-reset-requests",
-            }
-        ),
-        None,
-    )
-    if retry_after is not None:
+
+    delay = _wait_from_message(detail)
+    if delay is None:
+        response = getattr(error, "response", None)
+        headers = getattr(response, "headers", {}) or {}
+        retry_after = headers.get("retry-after") if hasattr(headers, "get") else None
         try:
-            match = re.fullmatch(
-                r"\s*(\d+(?:\.\d+)?)\s*(?:s|sec|seconds)?\s*",
-                str(retry_after),
-                re.I,
-            )
-            delay = float(match.group(1)) if match else float(retry_after)
+            delay = float(retry_after) if retry_after is not None else None
         except (TypeError, ValueError):
-            delay = 1.0 * (2**retry_index)
-    else:
-        delay = 1.0 * (2**retry_index)
+            delay = None
+    if delay is None:
+        delay = 5.0 * (retry_index + 1)
+
+    delay += _RETRY_MARGIN
     return delay if 0 <= delay <= _MAX_RETRY_AFTER else None
 
 
