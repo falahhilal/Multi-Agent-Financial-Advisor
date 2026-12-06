@@ -31,22 +31,22 @@ def d04() -> Diagram:
     rel(d, [(600, 470), (680, 470)], "1", "1", label=None)
     rel(d, [(1060, 420), (1060, 320), (820, 320), (820, 218)], "N", "M", label="allocates", label_seg=1)
     entity(d, 40, 96, 240, "NewsArticle", [("# article_id", "sha256[:16]"), ("url", "string"),
-           ("title", "string"), ("first_public_at", "ts utc")], note="HF NEWS/ · 5 SETS")
+           ("title", "string"), ("first_public_at", "ts utc")], note="HF news/, 5 sets")
     entity(d, 360, 96, 260, "NewsTag", [("# source_dataset", "string"), ("# → article_id", "string"),
            ("related_tickers", "list → ticker"), ("related_sectors", "list"), ("sentiment_label", "finbert"),
-           ("is_primary", "bool")], note="HF NEWS/TAGS")
+           ("is_primary", "bool")], note="HF news/tags")
     entity(d, 700, 96, 240, "Company", [("# ticker", "string"), ("name", "string"), ("sector", "1 of 6"),
            ("listed_from / to", "date | null")], focal=True, note="git: psx_v1.yaml")
     entity(d, 1000, 96, 240, "DailyOHLCV", [("# → ticker", "string"), ("# trade_date", "date"),
-           ("open, high, low, close", "decimal"), ("volume", "int")], note="HF COMPANY/")
+           ("open, high, low, close", "decimal"), ("volume", "int")], note="HF company/")
     entity(d, 40, 420, 240, "MacroObservation", [("# series_key", "string"), ("# observation_date", "date"),
-           ("value", "float64"), ("published_at", "ts | null")], note="HF MACRO/")
+           ("value", "float64"), ("published_at", "ts | null")], note="HF macro/")
     entity(d, 360, 420, 240, "SbpChunk", [("# chunk_id", "string"), ("doc_id", "type:date"),
-           ("published_at", "ts | null"), ("text", "string")], note="HF MACRO/SBP")
+           ("published_at", "ts | null"), ("text", "string")], note="HF macro/sbp")
     entity(d, 680, 420, 240, "VectorRecord", [("# → chunk_id", "string"), ("embedding", "float[384]"),
            ("published_at_ts", "int"), ("namespace", "macro_sbp")], note="local Chroma")
     entity(d, 1000, 420, 240, "RunResult", [("# run_id", "uuid hex"), ("as_of_date", "date"),
-           ("status", "enum"), ("allocations[].ticker", "→ ticker")], note="JSON · PIPELINE_RUNS/")
+           ("status", "enum"), ("allocations[].ticker", "→ ticker")], note="JSON, pipeline_runs/")
     d.tag_text(160, 588, "standalone time series;", anchor="middle", size=8, layer="top")
     d.tag_text(160, 600, "read latest value as of a date", anchor="middle", size=8, layer="top")
     d.legend(ER_LEGEND)
@@ -78,7 +78,7 @@ def d04a() -> Diagram:
         label_seg=1, side="left")
     rel(d, [(640, 436), (640, 520)], "1", "1", label="mapped as", side="right")
     entity(d, 80, 96, 240, "Universe", [("# version", "psx_v1"), ("companies[]", "18 rows"),
-           ("historical_companies[]", "ENGRO"), ("cash", "CASH")], note="GIT YAML")
+           ("historical_companies[]", "ENGRO"), ("cash", "CASH")], note="git: YAML")
     entity(d, 80, 300, 240, "Sector", [("# name", "1 of 6")], note="literal")
     entity(d, 520, 260, 240, "Company", [("# ticker", "string"), ("name", "string"), ("→ sector", "string"),
            ("board_lot", "int | null"), ("listed_from", "date | null"), ("listed_to", "date | null"),
@@ -96,7 +96,7 @@ def d04a() -> Diagram:
            ("name", "string"), ("sector", "string"), ("source", "string")], note="reference/ CSV")
     entity(d, 80, 470, 240, "DatasetManifest", [("# id", "stream_dataset"), ("source, fetch_mode", "string"),
            ("fetched_at", "ts utc"), ("git_commit", "sha"), ("files[]", "path, sha256"),
-           ("hf_path, hf_revision", "string")], note="1 PER DATASET")
+           ("hf_path, hf_revision", "string")], note="1 per dataset")
     d.tag_text(200, 652, "describes a dataset's files,", anchor="middle", size=8, layer="top")
     d.tag_text(200, 664, "not individual rows", anchor="middle", size=8, layer="top")
     d.legend(ER_LEGEND)
@@ -129,10 +129,10 @@ def d04b() -> Diagram:
     rel(d, [(920, 420), (980, 420)], "1", "1")
     entity(d, 40, 80, 280, "MacroObservation", [("# series_key", "string"), ("# observation_date", "date"),
            ("value", "float64"), ("unit", "string"), ("published_at", "ts | null"),
-           ("published_at_basis", "string"), ("dataset_name", "string")], note="6 EASYDATA SETS")
+           ("published_at_basis", "string"), ("dataset_name", "string")], note="6 EasyData sets")
     entity(d, 40, 290, 280, "UsMacroObservation", [("# series_key", "string"),
            ("# observation_date", "date"), ("value", "float64"), ("unit", "string"),
-           ("published_at", "ts")], note="EFFR · UST · H.10")
+           ("published_at", "ts")], note="EFFR, UST, H.10")
     entity(d, 344, 80, 260, "WdiObservation", [("# series_key", "string"), ("# observation_year", "int32"),
            ("value", "float64"), ("published_at_rule", "string")], note="World Bank")
     entity(d, 344, 230, 260, "BrentObservation", [("# period", "yyyy-mm"), ("observation_month", "date"),
@@ -140,7 +140,7 @@ def d04b() -> Diagram:
     entity(d, 660, 80, 260, "SbpDocument", [("# doc_id", "type:date"), ("doc_type", "string"),
            ("event_date", "date"), ("source_file", "pdf name")], note="derived", dashed=True)
     entity(d, 980, 80, 260, "SbpDecision", [("# → doc_id", "string"), ("decision", "string"),
-           ("rate_after", "decimal"), ("change_bps", "int"), ("parse_status", "string")], note="decisions")
+           ("rate_after", "float64"), ("change_bps", "int"), ("parse_status", "string")], note="decisions")
     entity(d, 660, 330, 260, "SbpChunk", [("# chunk_id", "sha-pNNN-cNNN"), ("→ doc_id", "string"),
            ("file_sha256", "string"), ("pdf_page", "int"), ("section_heading", "string | null"),
            ("published_at", "ts | null"), ("text", "string")], focal=True, note="chunks")
@@ -249,7 +249,7 @@ def d04d() -> Diagram:
            ("total_portfolio_value", "pkr"), ("tie_breaker_triggered", "bool"), ("winning_agent", "string"),
            ("metrics", "null (todo)"), ("debate_summary", "string")])
     entity(d, 240, 580, 280, "AllocationLine", [("ticker", "→ universe"), ("sector", "null for CASH"),
-           ("weight_pct", "2 dp"), ("amount_pkr", "2 dp"), ("rationale", "string")], note="1 CASH LINE")
+           ("weight_pct", "2 dp"), ("amount_pkr", "2 dp"), ("rationale", "string")], note="1 CASH line")
     entity(d, 700, 580, 280, "AuditTrailEntry", [("# sequence", "int > 0"), ("timestamp", "ts aware"),
            ("actor", "6 values"), ("step", "string"), ("explanation", "string"),
            ("source_citation_ids", "list")])
