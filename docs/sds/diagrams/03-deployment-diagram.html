@@ -77,7 +77,7 @@ footer { margin-top: 1.25rem; padding-top: 0.6rem; border-top: 1px solid rgba(31
 
 </svg>
 </div>
-<p class="cap">Figure 3.3 — Deployment diagram. Versions are the lower bounds in backend/requirements.txt and frontend/package.json, and the Python version used by the workflows. The API port is Uvicorn&#x27;s default; it is not configured anywhere. The browser calls Uvicorn directly when NEXT_PUBLIC_DEMO_MODE=false and NEXT_PUBLIC_API_BASE_URL are set (the .env.example default is demo mode); CORS allows FRONTEND_ORIGINS, default http://localhost:3000 (the integration branch also admits http://127.0.0.1:3000).</p>
+<p class="cap">Figure 3.3 — Deployment diagram. Versions are the lower bounds in backend/requirements.txt and frontend/package.json, and the Python version used by the workflows. The API port is Uvicorn&#x27;s default; it is not configured anywhere. On the integration branch the browser calls Uvicorn at NEXT_PUBLIC_API_BASE_URL (default http://localhost:8000); CORS allows FRONTEND_ORIGINS, default http://localhost:3000 (the integration branch also admits http://127.0.0.1:3000).</p>
 <p class="ev"><b>Evidence:</b> <code>backend/API_IMPLEMENTATION_NOTES.md</code>, <code>backend/app/main.py</code>, <code>frontend/package.json</code>, <code>frontend/.env.example</code>, <code>.github/workflows/news_rss_hourly.yml</code>, <code>.github/workflows/news_gdelt_backfill.yml</code>, <code>backend/app/rag/store.py</code>, <code>backend/app/orchestration/composition.py</code></p>
 
 <footer>PSX Multi-Agent Financial Advisor · Software Design Specification · reverse-engineered from commit 8ff879c</footer>

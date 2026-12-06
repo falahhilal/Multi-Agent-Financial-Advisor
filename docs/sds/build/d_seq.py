@@ -71,19 +71,20 @@ def d08a() -> Diagram:
     s.ret(1, 0, 126, "501 rebalance_not_wired")
     s.act(2, 158, 332)
     s.call(1, 2, 166, "build_pipeline(as_of_date, q)")
-    s.act(4, 188, 232)
-    s.call(2, 4, 196, "download_news_tags(revision)")
-    s.ret(4, 2, 224, "tags parquet")
-    s.self_(2, 244, "seal_request(q)")
-    s.self_(2, 278, "4 agents: from_groq_env()")
+    s.self_(2, 172, "4 agents: from_groq_env()")
+    s.self_(2, 204, "Retriever(VectorStore, macro_sbp)")
+    s.act(4, 238, 282)
+    s.call(2, 4, 246, "download_news_tags(revision)")
+    s.ret(4, 2, 274, "tags parquet")
+    s.self_(2, 292, "seal_request(q)")
     s.ret(2, 1, 324, "Pipeline")
     s.act(3, 348, 430)
     s.call(1, 3, 356, "run_pipeline(pipeline, as_of_date)")
-    s.self_(3, 372, "5 steps (Fig. 6.1b)")
+    s.self_(3, 372, "five pipeline steps")
     s.ret(3, 1, 422, "RunResult")
     s.ret(1, 0, 454, "200 OK, RunResult")
     seq_note(d, 12, 540, 560, ["422: request body fails Pydantic validation (before the route).",
-                               "503: no PipelineFactory registered, or build_pipeline raises.",
+                               "503: no PipelineFactory, or build_pipeline raises (e.g. no tags file).",
                                "Web app: keeps the RunResult in sessionStorage, then opens /app/analysis."])
     return d
 

@@ -27,6 +27,23 @@ Previous worklog: [2026-12-05-maryam-final-run.md](2026-12-05-maryam-final-run.m
 - (Maryam) Built the SDS document from the FYP-I template (40 pages). It is
   not committed yet.
 
+- (Maryam) Checked every section of the SDS against `main` (`084f077`), the
+  docs, the integration branch and the SRS, and corrected what did not match:
+  - the enforcement mode is not stored in the run record;
+  - a missing news-tags file gives HTTP 503 when the pipeline is built;
+  - the isolation test only checks imports;
+  - the run record restates the answers in the profiler's rationale;
+  - wrong HF paths for four news datasets and the price files;
+  - nullability of several fields;
+  - only two SBP document types are processed;
+  - ADR-0007 is still proposed, and ADR-0008 is not merged.
+
+  The traceability table now uses the SRS status for every row.
+- (Maryam) Fixed the diagram labels that were out of date: the ERD news
+  entity, the universe file in the layer diagram, the deployment caption,
+  the order of composition steps in the API sequence diagram, and the Brent
+  period format.
+
 ## Problems found
 
 - The SRS says the screens are connected to the backend API. That is true

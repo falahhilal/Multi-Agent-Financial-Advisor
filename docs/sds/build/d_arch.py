@@ -68,7 +68,7 @@ LAYERS = [
                                              "Portfolio Constructor"], "4 of 5 call Groq", True),
     ("L5", "Domain services", "deterministic services", ["Quant Engine", "Claim Checker", "Retrieval Service"],
      "no LLM in quant", False),
-    ("L6", "Data access", "Data Readers", ["macro_indicators.py", "news.py", "rag/store.py", "universe.py"],
+    ("L6", "Data access", "Data Readers", ["macro_indicators.py", "news.py", "rag/store.py", "psx_v1.yaml"],
      "Parquet · Chroma · YAML", False),
 ]
 
@@ -133,9 +133,8 @@ def d03() -> Diagram:
                  "reverse proxy or database server exists in the code, so none is drawn.",
         caption="Figure 3.3 — Deployment diagram. Versions are the lower bounds in backend/requirements.txt "
                 "and frontend/package.json, and the Python version used by the workflows. The API port "
-                "is Uvicorn's default; it is not configured anywhere. The browser calls Uvicorn directly when "
-                "NEXT_PUBLIC_DEMO_MODE=false and NEXT_PUBLIC_API_BASE_URL are set (the .env.example default is "
-                "demo mode); CORS allows FRONTEND_ORIGINS, default http://localhost:3000 (the integration branch "
+                "is Uvicorn's default; it is not configured anywhere. On the integration branch the browser "
+                "calls Uvicorn at NEXT_PUBLIC_API_BASE_URL (default http://localhost:8000); CORS allows FRONTEND_ORIGINS, default http://localhost:3000 (the integration branch "
                 "also admits http://127.0.0.1:3000).",
         status=("Status: confirmed by config. The browser-to-API call is on " + FE_BRANCH + ". A production "
                 "deployment is not defined in the repository (not shown)."),

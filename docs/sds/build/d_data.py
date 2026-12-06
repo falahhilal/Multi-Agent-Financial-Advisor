@@ -55,7 +55,7 @@ def d04() -> Diagram:
                   "backend/jobs/macro_sbp_documents.py", "backend/app/rag/store.py", "backend/app/schemas/run.py"],
     )
     NA = ("NewsArticle", [("# article_id", "sha256[:16]"), ("url", "string"),
-          ("title", "string"), ("first_public_at", "ts utc")], dict(note="HF news/, 5 sets"))
+          ("title", "string"), ("publication time", "ts utc, varies")], dict(note="HF news/rss, news/backfill"))
     NT = ("NewsTag", [("# source_dataset", "string"), ("# → article_id", "string"),
           ("related_tickers", "list → ticker"), ("related_sectors", "list"), ("sentiment_label", "finbert"),
           ("is_primary", "bool")], dict(note="HF news/tags"))
@@ -199,7 +199,7 @@ def d04b() -> Diagram:
           ("published_at", "ts")], dict(note="EFFR, UST, H.10"))
     WD = ("WdiObservation", [("# series_key", "string"), ("# observation_year", "int32"),
           ("value", "float64"), ("published_at_rule", "string")], dict(note="World Bank"))
-    BR = ("BrentObservation", [("# period", "yyyy-mm"), ("observation_month", "date"),
+    BR = ("BrentObservation", [("# period", "yyyyMmm"), ("observation_month", "date"),
           ("value", "float64"), ("source_sha256", "string")], dict(note="Pink Sheet"))
     SD = ("SbpDocument", [("# doc_id", "type:date"), ("doc_type", "string"),
           ("event_date", "date"), ("source_file", "pdf name")], dict(note="derived", dashed=True))
