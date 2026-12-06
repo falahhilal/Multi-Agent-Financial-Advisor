@@ -82,3 +82,27 @@
 
 - The Macro-only Groq diagnostic remains nondeterministic: default completion was truncated and the 4096-token probe returned an array instead of the required object, while the full pipeline Macro call succeeded. These two HTTP 400s are provider/model response-generation failures, not the previously observed quota HTTP 429.
 - The rendered result warns that prices are unadjusted and metrics are not attached. Company prices, fundamentals and historical point-in-time evaluation remain outside FYP1 runtime scope.
+
+## Interface and globe finalization on 2026-12-06
+
+### Work done
+
+- (Falah) Removed the rebalance option, default capital amount, emergency-savings note and questionnaire privacy panel from the FYP1 questionnaire. Preserved validation and review, sent the existing API schema payload, cleared the prior session result before each request, saved only the returned run, and kept loading and real error states.
+- (Falah) Connected Overview, My Portfolio, Analysis, Audit Trail and Run Inspector to the same validated session RunResult, with empty and partial-failure handling. Removed the static portfolio and agent examples. Added a working How it works page and linked the sidebar item to it.
+- (Falah) Changed the homepage workspace link to Open workspace, removed decorative profile initials, and read the displayed stock and sector counts from the committed backend universe file.
+- (Falah) Replaced the approximate globe overlay with the seven real Pakistan ADM1 boundary features from the documented geoBoundaries public-domain snapshot. Configured continuous rotation, drag, wheel and touch zoom, responsive resizing and no pointer-hover interaction. Added source and boundary-status notes alongside the data.
+- (Falah) Added `127.0.0.1:3000` to the default FastAPI CORS origins while retaining `localhost:3000`. Updated the local frontend API URL to `http://localhost:8000` and kept demo mode disabled.
+- (Falah) Did not submit a new questionnaire or call the model provider in this pass; the final live five-agent test is left for the user's manual submission.
+
+### Checks
+
+- (Falah) `npm run typecheck` passed.
+- (Falah) `npm run lint` passed.
+- (Falah) `npm run build` passed after stopping the previously started Next dev process that held the shared `.next` output. The dev server was then started again for the user's manual run.
+- (Falah) `PYTHONPATH=. python -m pytest tests/api/test_api.py` passed: 4 tests.
+- (Falah) FastAPI health returned `ready` with the pipeline configured. CORS preflight returned 200 and the expected allow-origin for both local frontend origins.
+- (Falah) `git diff --check` passed after removing the trailing blank line reported in the globe component.
+
+### Remaining limitation
+
+- (Falah) No browser-driven questionnaire submission was performed in this pass. The user will perform the manual live run; this entry makes no claim about a newly completed five-agent result or a rendered result from that submission.
