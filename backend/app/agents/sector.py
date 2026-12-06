@@ -66,6 +66,15 @@ Rules:
    metrics. Do not make stock selections or portfolio allocations.
 10. Do not expose private chain-of-thought. Return only the requested
     structured result and a concise, evidence-based summary.
+Output structure (top-level fields):
+- market_view: an object containing
+    - sector_views: exactly six items, one per supplied sector, each with
+      sector, stance, confidence_score, source_citation_ids
+    - overall_stock_view: view, confidence_score, source_citation_ids
+- sentiment_summary: a concise string
+- confidence_score: a number between 0 and 1
+- warnings: a list of strings (may be empty)
+Put sector_views and overall_stock_view inside market_view, never at the top level.
 """
 
 class DraftSectorView(ContractModel):
@@ -154,7 +163,8 @@ class SectorAnalysisAgent:
             temperature=0,
             timeout=60,
             max_retries=0,
-            max_tokens=900,
+            max_tokens=1200,
+            reasoning_effort="low",
         )
 
         return cls(chat_model)
@@ -165,20 +175,24 @@ class SectorAnalysisAgent:
             agent_input
         )
 
-        response = invoke_provider(
-            self._model,
-            [
-                ("system", SYSTEM_PROMPT),
-                (
-                    "human",
-                    json.dumps(
-                        evidence,
-                        ensure_ascii=False,
-                        sort_keys=True,
+        try:
+            response = invoke_provider(
+                self._model,
+                [
+                    ("system", SYSTEM_PROMPT),
+                    (
+                        "human",
+                        json.dumps(
+                            evidence,
+                            ensure_ascii=False,
+                            sort_keys=True,
+                        ),
                     ),
-                ),
-            ]
-        )
+                ],
+            )
+        except Exception as exc:
+            print("SECTOR FAILED GENERATION:", getattr(exc, "body", None) or exc)
+            raise
 
         try:
             draft = SectorAnalysisDraft.model_validate(response)

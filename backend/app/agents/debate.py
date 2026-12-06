@@ -199,7 +199,8 @@ class DebateAgent:
                 temperature=0,
                 timeout=60,
                 max_retries=0,
-                max_tokens=900,
+                max_tokens=1200,
+                reasoning_effort="low",
             )
         )
 
