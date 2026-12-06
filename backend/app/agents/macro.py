@@ -5,8 +5,9 @@ Profile-blind (CLAUDE.md Rule 1): the agent receives a MacroAgentInput only
 does not call the retriever; ``build_macro_input`` turns a retrieval result
 plus caller-supplied indicators into that input.
 
-One structured model call per run, never retried (Rule 2). After contract
-validation every finding is passed through the grounding layer:
+One structured model call per run; the shared provider gate serializes Groq
+calls and retries only transient 429 rate-limit responses a bounded number of
+times. After contract validation every finding is passed through grounding:
 
 * ``block`` mode: blocked sentences are cut from the finding text. A finding
   whose ``finding`` or ``explanation`` is fully blocked is removed (both
@@ -36,6 +37,7 @@ from typing import TYPE_CHECKING, Literal, Protocol
 
 from pydantic import AwareDatetime, BaseModel, Field, ValidationError
 
+from app.agents.provider import invoke_provider
 from app.grounding import (
     AgentText,
     ClaimRegistry,
@@ -69,6 +71,11 @@ SECTORS: tuple[SectorName, ...] = (
     "Technology & Communication",
     "Textile",
 )
+
+# Keep complete evidence identifiers and a bounded excerpt from each retrieved
+# passage. Three passages at this limit keep the request well below Groq's TPM
+# ceiling while retaining both the lead and concluding evidence of long text.
+MAX_PASSAGE_CHARS = 1_600
 
 
 # ---------------------------------------------------------------- drafts
@@ -320,7 +327,9 @@ class MacroAgent:
                 api_key=api_key,
                 base_url="https://api.groq.com/openai/v1",
                 temperature=0,
-                max_retries=8,
+                timeout=60,
+                max_retries=0,
+                max_tokens=900,
                 reasoning_effort="low",
             ),
             now or _utc_now,
@@ -332,11 +341,12 @@ class MacroAgent:
     def run(self, macro_input: MacroAgentInput) -> MacroAgentOutput:
         self.last_enforcement = None
         payload = self.build_payload(macro_input)
-        response = self._model.invoke(
+        response = invoke_provider(
+            self._model,
             [
                 ("system", self._template),
                 ("human", json.dumps(payload, ensure_ascii=False, sort_keys=True)),
-            ]
+            ],
         )
         try:
             draft = MacroDraft.model_validate(response)
@@ -390,17 +400,12 @@ class MacroAgent:
                 {
                     "passage_id": p.passage_id,
                     "source_citation_id": p.source_citation_id,
-                    "text": p.text,
+                    "text": _bounded_excerpt(p.text),
                 }
                 for p in macro_input.retrieved_passages
             ],
             "sources": [
-                {
-                    "source_id": c.source_id,
-                    "source_name": c.source_name,
-                    "url": c.url,
-                    "published_at": c.published_at.isoformat() if c.published_at else None,
-                }
+                {"source_id": c.source_id}
                 for c in macro_input.source_citations
             ],
             "allowed_source_citation_ids": sorted(
@@ -410,7 +415,6 @@ class MacroAgent:
                 p.passage_id for p in macro_input.retrieved_passages
             ),
         }
-
     # ---------------------------------------------------------- validation
 
     @staticmethod
@@ -519,3 +523,14 @@ class MacroAgent:
             warnings=warnings,
         )
         return MacroAgentOutput.model_validate(data)
+
+
+def _bounded_excerpt(text: str) -> str:
+    """Preserve a long passage's opening and ending with an explicit marker."""
+    if len(text) <= MAX_PASSAGE_CHARS:
+        return text
+    marker = "\n[Middle of retrieved passage omitted to fit context budget]\n"
+    available = MAX_PASSAGE_CHARS - len(marker)
+    opening = (available * 2) // 3
+    ending = available - opening
+    return f"{text[:opening].rstrip()}{marker}{text[-ending:].lstrip()}"

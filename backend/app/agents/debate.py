@@ -44,6 +44,7 @@ from typing import Literal, Protocol
 
 from pydantic import BaseModel, Field, ValidationError
 
+from app.agents.provider import invoke_provider
 from app.schemas.common import ContractModel, NonEmptyString, SourceCitation
 from app.schemas.debate import (
     DebateArgument,
@@ -196,9 +197,9 @@ class DebateAgent:
                 api_key=api_key,
                 base_url="https://api.groq.com/openai/v1",
                 temperature=0,
-                # the debate makes up to 7 calls in a row; Groq's free tier
-                # allows 8,000 tokens a minute, so wait and retry on 429
-                max_retries=8,
+                timeout=60,
+                max_retries=0,
+                max_tokens=900,
             )
         )
 
@@ -328,7 +329,7 @@ class DebateAgent:
                 )
             try:
                 draft = DraftRound.model_validate(
-                    self._model.invoke([("system", system), ("human", human)])
+                    invoke_provider(self._model, [("system", system), ("human", human)])
                 )
             except ValidationError as exc:
                 raise DebateAgentError(

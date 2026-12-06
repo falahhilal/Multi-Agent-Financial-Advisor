@@ -27,6 +27,7 @@ export default function CreatePortfolioPage() {
   const capital = Number(amount);
   const lossLimit = Number(answers.maximum_acceptable_loss_pct);
   const validSubmission = Number.isFinite(capital) && capital > 0 && Number.isFinite(lossLimit) && lossLimit >= 0 && lossLimit <= 100;
+  const validProfile = Number.isFinite(lossLimit) && lossLimit >= 0 && lossLimit <= 100;
 
   const submit = async () => {
     if (!validSubmission || loading) return;
@@ -82,7 +83,7 @@ export default function CreatePortfolioPage() {
             <label className="field"><span>How long can you keep this money invested?</span><select value={answers.time_horizon} onChange={(event) => setAnswer('time_horizon', event.target.value)}><option value="short">Short - under 1 year</option><option value="medium">Medium - 1 to 5 years</option><option value="long">Long - over 5 years</option></select></label>
             <label className="field"><span>What is your primary investment goal?</span><select value={answers.investment_goal} onChange={(event) => setAnswer('investment_goal', event.target.value)}><option value="capital_preservation">Capital preservation</option><option value="income">Income</option><option value="balanced_growth">Balanced growth</option><option value="capital_growth">Capital growth</option></select></label>
             <label className="field"><span>How would you describe your investing experience?</span><select value={answers.investment_experience} onChange={(event) => setAnswer('investment_experience', event.target.value)}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="experienced">Experienced</option></select></label>
-            <label className="field"><span>Maximum loss you could financially tolerate (%)</span><input type="number" min="0" max="100" value={answers.maximum_acceptable_loss_pct} onChange={(event) => setAnswer('maximum_acceptable_loss_pct', event.target.value)}/></label>
+            <label className="field"><span>Maximum loss you could financially tolerate (%)</span><input type="number" min="0" max="100" value={answers.maximum_acceptable_loss_pct} aria-invalid={!validProfile} onChange={(event) => setAnswer('maximum_acceptable_loss_pct', event.target.value)}/>{!validProfile && <small role="alert">Enter a percentage from 0 to 100.</small>}</label>
             <label className="field"><span>How much access to this money might you need?</span><select value={answers.liquidity_need} onChange={(event) => setAnswer('liquidity_need', event.target.value)}><option value="low">Low - I can leave it invested</option><option value="medium">Medium - I may need some access</option><option value="high">High - I may need it soon</option></select></label>
             <label className="field full-field"><span>If your portfolio fell by 20%, what would you most likely do?</span><select value={answers.reaction_to_20pct_loss} onChange={(event) => setAnswer('reaction_to_20pct_loss', event.target.value)}><option value="sell_all">Sell everything</option><option value="sell_some">Sell some holdings</option><option value="hold">Hold and wait</option><option value="buy_more">Consider buying more</option></select></label>
           </div>
@@ -102,7 +103,7 @@ export default function CreatePortfolioPage() {
         </>}
         <div className="form-actions">
           {step > 1 ? <button className="button button-outline" onClick={() => setStep((current) => current - 1)} disabled={loading}><ArrowLeft size={15}/> Back</button> : <span/>}
-          {step < 4 ? <button className="button button-dark" onClick={() => setStep((current) => current + 1)} disabled={loading}>Continue <ArrowRight size={15}/></button> : <button className="button button-dark" onClick={submit} disabled={loading || !validSubmission}>{loading ? 'Running recommendation…' : 'Generate recommendation'} <ArrowRight size={15}/></button>}
+          {step < 4 ? <button className="button button-dark" onClick={() => setStep((current) => current + 1)} disabled={loading || (step === 2 && !validProfile)}>Continue <ArrowRight size={15}/></button> : <button className="button button-dark" onClick={submit} disabled={loading || !validSubmission}>{loading ? 'Running recommendation…' : 'Generate recommendation'} <ArrowRight size={15}/></button>}
         </div>
       </section>
     </div>

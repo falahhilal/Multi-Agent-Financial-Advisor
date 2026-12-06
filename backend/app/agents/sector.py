@@ -7,6 +7,7 @@ from typing import Literal, Protocol
 
 from pydantic import BaseModel, Field
 
+from app.agents.provider import invoke_provider
 from app.schemas.common import (
     ConfidenceScore,
     ContractModel,
@@ -151,6 +152,9 @@ class SectorAnalysisAgent:
             api_key=api_key,
             base_url="https://api.groq.com/openai/v1",
             temperature=0,
+            timeout=60,
+            max_retries=0,
+            max_tokens=900,
         )
 
         return cls(chat_model)
@@ -161,7 +165,8 @@ class SectorAnalysisAgent:
             agent_input
         )
 
-        response = self._model.invoke(
+        response = invoke_provider(
+            self._model,
             [
                 ("system", SYSTEM_PROMPT),
                 (

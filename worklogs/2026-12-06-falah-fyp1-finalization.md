@@ -106,3 +106,43 @@
 ### Remaining limitation
 
 - (Falah) No browser-driven questionnaire submission was performed in this pass. The user will perform the manual live run; this entry makes no claim about a newly completed five-agent result or a rendered result from that submission.
+
+## Final demonstration readiness fixes on 2026-12-06
+
+### Work done
+
+- (Falah) Reproduced the homepage and dashboard crash in Chrome (`material.dispose is not a function`). Replaced the invalid plain-object globe material with styling applied to the globe's real material, and reversed the seven source boundary rings to render Pakistan rather than their spherical complement. Preserved continuous rotation, drag, wheel and touch zoom, responsive sizing, and disabled hover interaction.
+- (Falah) Confirmed the homepage CTA links navigate to `/app/create`, `/app/create`, and `/app` respectively. Tested `/app`, `/app/create`, `/app/portfolio`, `/app/analysis`, `/app/audit`, `/app/runs` and `/app/how-it-works`; checked populated session views and clean-session empty states. Walked questionnaire steps through Review and stopped before Generate Recommendation.
+- (Falah) Added a 12-minute browser request timeout to cover the latest observed 7-minute run while preventing indefinite loading. Set Groq calls to a 60-second request timeout with transport retries disabled so failures surface through the existing partial-run handling.
+- (Falah) Added validation feedback for the maximum acceptable loss question. Confirmed the submitted questionnaire fields continue to match the existing API schema.
+- (Falah) Searched tracked frontend source for the requested old greeting/date; neither string is present, so no unrelated date text was changed.
+
+### Checks
+
+- (Falah) `npm run typecheck` passed.
+- (Falah) `npm run lint` passed.
+- (Falah) `npm run build` passed after temporarily stopping the dev server that held `frontend/.next/trace`; the dev server was restarted on port 3000.
+- (Falah) `python -m pytest tests/api/test_api.py` passed: 4 tests.
+- (Falah) `git diff --check` passed. Local homepage returned HTTP 200; `/api/v1/health` returned `ready` with the pipeline configured.
+- (Falah) Visually inspected the rendered globe in Chrome and confirmed only Pakistan is gold on a dark sphere. Verified automatic rotation and wheel zoom. No live model call or questionnaire submission was made in this pass.
+
+### Follow-up
+
+- (Falah) Add the replacement `GROQ_API_KEY` to the ignored repository-root `.env` file, then restart the backend and perform one live questionnaire run. No success claim is made for a run from this corrective pass.
+
+## Groq TPM and world globe follow-up on 2026-12-06
+
+### Work done
+
+- (Falah) Confirmed the earlier Macro HTTP 413 was a TPM overrun: the logged request projected 9,411 tokens against an 8,000-token-per-minute limit. A separate historical Debate HTTP 429 identified daily token limit (TPD); no RPM error was found. Added a process-wide Groq call gate, bounded transient-429 backoff, compact ID-only citation source records, 1,600-character passage excerpts retaining both ends, and a 900-token Macro completion cap. The existing top-3 retrieval and contracts remain intact.
+- (Falah) Restored the world-country layer from the installed `world-atlas` TopoJSON, excluded Pakistan's country polygon, retained all seven existing Pakistan administrative regions in gold, and normalized only the Pakistan source ring winding for `react-globe.gl`. Configured a dark globe material, continuous rotation, and disabled pointer, wheel, pan and zoom controls.
+
+### Checks
+
+- (Falah) `python -m pytest tests/agents tests/orchestration/test_pipeline.py` passed: 155 tests.
+- (Falah) `npm run typecheck`, `npm run lint`, and `npm run build` passed before the final winding adjustment; the final visual capture shows silver/white country outlines over a dark ocean with no spherical-complement fill. The actual initial Pakistan framing and user-input gestures were not independently verified after the browser-control service stopped responding.
+- (Falah) No questionnaire submission or live model-provider call was made.
+
+### Still open
+
+- (Falah) Verify the globe's initial Pakistan framing and disabled drag/wheel/touch interactions in a responsive local browser session, then perform one live questionnaire run after the user configures the provider key.
