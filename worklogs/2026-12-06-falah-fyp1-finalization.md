@@ -34,3 +34,51 @@
 
 1. Re-run one synthetic new-portfolio API request after Groq quota is available and confirm all five steps return successfully.
 2. Run the standard frontend lint and production build after the Node filesystem access issue is resolved.
+
+## Follow-up verification on 2026-12-06
+
+### Work done
+
+- (Falah) Restarted the existing Uvicorn API process after the local environment key replacement. `GET /api/v1/health` returned `ready` with the pipeline configured.
+- (Falah) Submitted one synthetic-profile request to `POST /api/v1/runs` for 2024-06-03. Risk Profiler and Sector succeeded; Macro returned Groq HTTP 400, `Failed to generate JSON`; Debate and Portfolio Constructor were skipped. No retry or agent/prompt/model change was made.
+- (Falah) Checked archived Macro inputs for the same as-of date: 176 indicators and matching citations were loaded. The sample rows retain an observation date of 2024-04-30, published time 2024-05-10T18:59:59Z, source dataset name and source citation ID; retrieval time remains separately recorded.
+- (Falah) Checked the archived Sector news tags: 31,735 rows were available and five citations were eligible for the as-of date. Each item keeps its original publication date and the citation keeps the source publisher, URL and original `published_at` timestamp. Sample sources included The Express Tribune (2024-05-28), Business Recorder (2024-05-31) and The Nation (2024-06-01).
+- (Falah) Reconfirmed the FYP1 composition uses PSX universe identity/sector metadata and archived news for Sector; no company-price or fundamentals loader is called by the API runtime. FYP2 ingestion files remain unchanged.
+- (Falah) The first lint run found two unescaped apostrophes in the existing landing copy and questionnaire heading. Escaped only those text characters; the follow-up `npm run lint` passed with 0 errors and 8 existing unused-import warnings.
+- (Falah) `npm run build` passed after stopping the dev server that was sharing `.next`; Next compiled, checked lint/types and generated all static pages.
+- (Falah) The browser control runtimes both failed during initialization with `failed to write kernel assets: The system cannot find the path specified (os error 3)`. The frontend route returned HTTP 200, but no browser-rendered recommendation was verified. No standalone typecheck was run because this continuation changed only JSX text escaping; the production build included type checking.
+
+### Still open
+
+- A successful five-agent API run is still blocked by the Macro Agent's Groq JSON-generation HTTP 400. The Portfolio Constructor did not run in this verification.
+- Browser verification of the final allocation remains incomplete because the browser-control runtime could not initialize.
+
+## Local application verification on 2026-12-06
+
+### Work done
+
+- (Falah) Confirmed branch `feature/frontend-integration`, remote `origin/feature/frontend-integration`, and starting commit `ab732d5`. Preserved the pre-existing edits in the two frontend pages and this worklog, and left the untracked `backend/pipeline-smoke-test.json` unchanged and unstaged.
+- (Falah) Confirmed backend `GET /api/v1/health` returned HTTP 200 and `ready`. Confirmed frontend `.env.local` points at the local API and has demo mode disabled without displaying or copying any secrets.
+- (Falah) Reproduced the Macro provider failure with the repository's one-shot diagnostic script using the same model and 12,988-character prompt. Groq returned HTTP 400: generation hit `max_completion_tokens` before required `confidence_score` and `warnings` were produced. This is distinct from HTTP 429 quota/rate-limit errors.
+- (Falah) Tried the diagnostic script's supported 4096-token completion cap once. Groq then returned HTTP 400 because the generated JSON was an array where the schema required an object. No model, prompt, schema, or retry setting was changed because the second failure did not establish a safe fix.
+- (Falah) Ran 100 relevant API, orchestration, and agent tests; all passed. `npm run typecheck` passed. `npm run lint` passed with 0 errors and 8 existing unused-import warnings. `npm run build` passed, including Next.js lint/type validation and static generation. `git diff --check` passed.
+- (Falah) Started the frontend dev server on port 3000 and opened the questionnaire in Chrome. The first attempt from `127.0.0.1:3000` failed because the backend CORS default only allows `localhost:3000`; reopening the app at `localhost:3000` produced an HTTP 200 route and successful CORS preflight. The browser questionnaire selection, navigation, zero-capital submit guard, and review screen were exercised with synthetic values.
+- (Falah) Submitted a synthetic PKR 500,000 questionnaire from the browser using the allowed localhost origin. The frontend remained in its loading state during this verification; no completed RunResult or rendered recommendation was observed. The final API request outcome is unconfirmed.
+
+### Still open
+
+- Resolve the Groq structured-output failures before claiming successful Macro, Debate, and Portfolio Constructor completion. No output from the current browser request confirmed all five stages.
+- Browser confirmation of the final recommendation remains incomplete; the submitted request had not returned a result when this entry was written.
+- The local frontend dev server was started for verification and remains available on port 3000. The existing backend processes were not stopped or restarted.
+
+### Result received after the entry above
+
+- (Falah) The browser submission for the synthetic profile completed after the in-progress observation above. The browser navigated to `/app/analysis` and rendered a `succeeded` RunResult for 2026-12-06. Risk Profiler, Macro Agent, Sector Analyst, Debate Agent and Portfolio Constructor all showed `succeeded` in the UI.
+- (Falah) Verified the rendered recommendation included per-ticker and CASH weights, amounts, rationales, tie-break audit entries, evidence citations and the educational-use disclaimer. The portfolio total was PKR 500,000, with a 70.06% CASH allocation and 29.94% allocated across the listed PSX universe tickers.
+- (Falah) The full pipeline's Macro call succeeded using the normal configured model settings despite the separate Macro-only diagnostic HTTP 400 responses. The evidence supports an intermittent Groq structured-response failure; no stable code defect or justified code change was confirmed.
+- (Falah) The browser API exposed the rendered page state but not console or network-panel logs. The successful navigation to the returned analysis page and rendered five successful step statuses establish that this browser request reached and completed through the API; detailed browser console diagnostics were unavailable.
+
+### Remaining limitations
+
+- The Macro-only Groq diagnostic remains nondeterministic: default completion was truncated and the 4096-token probe returned an array instead of the required object, while the full pipeline Macro call succeeded. These two HTTP 400s are provider/model response-generation failures, not the previously observed quota HTTP 429.
+- The rendered result warns that prices are unadjusted and metrics are not attached. Company prices, fundamentals and historical point-in-time evaluation remain outside FYP1 runtime scope.
