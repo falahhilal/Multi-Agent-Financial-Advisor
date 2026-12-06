@@ -76,6 +76,11 @@ TREAT = {
     "danger": ("#f8cecc", "#b85450", None),
 }
 
+# applied to the finished SVG body (see Diagram.svg)
+STROKE_UP = {"0.6": "1", "0.8": "1.2", "1": "1.4", "1.2": "1.6", "1.5": "2"}
+BORDER_DARK = {"#6c8ebf": "#3f6aa8", "#666666": "#4d4d4d", "#d6b656": "#a8862a", "#82b366": "#4f8a3a",
+               "#9673a6": "#6f4c84", "#b85450": "#9a3a36"}
+
 E = html.escape
 
 
@@ -404,6 +409,12 @@ class Diagram:
             + [self._legend_svg()]
         )
         body = re.sub(r' letter-spacing="[^"]*"', "", body).replace(" · ", ", ").replace("·", ",")
+        # print weight: figures are reduced to about 0.7x on the page, so 1px lines come out as faint
+        # hairlines. Thicken every stroke and darken the light draw.io border colours (fills unchanged).
+        body = re.sub(r'stroke-width="([0-9.]+)"',
+                      lambda m: f'stroke-width="{STROKE_UP.get(m.group(1), m.group(1))}"', body)
+        for light, dark in BORDER_DARK.items():
+            body = body.replace(f'stroke="{light}"', f'stroke="{dark}"')
         small = sorted({float(v) for v in re.findall(r'font-size="([0-9.]+)"', body) if float(v) < FS})
         if small:
             WARN.append(f"[{self.slug}] font sizes below {FS}px: {small}")
@@ -759,7 +770,8 @@ def msg(d: Diagram, x1, x2, y, label, kind="call", accent=False):
         span = abs(x2 - x1)
         if text_w(label, FS) + 12 > span:
             WARN.append(f"[{d.slug}] message '{label}' wider than span {span}")
-        mlabel(d, (x1 + x2) / 2, y - 5, label)
+        # baseline 8px above the line: the label's white patch ends 3px above it, so it never hides the arrow
+        mlabel(d, (x1 + x2) / 2, y - 8, label)
 
 
 def self_msg(d: Diagram, cx, y, label, dy=22, reach=36):

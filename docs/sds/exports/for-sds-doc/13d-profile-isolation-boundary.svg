@@ -193,7 +193,7 @@
 </g>
 <g clip-path="url(#clip_2)">
 <path transform="matrix(.75,0,0,.75,0,0)" d="M0 0H984V476H0Z" fill="#ffffff"/>
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#666666" d="M8 8H296V400H8Z"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#4d4d4d" d="M8 8H296V400H8Z"/>
 <use data-text="I" xlink:href="#font_3_44" transform="matrix(9,0,0,-9,13.5,18.75)"/>
 <use data-text="n" xlink:href="#font_3_81" transform="matrix(9,0,0,-9,16.002,18.75)"/>
 <use data-text="v" xlink:href="#font_3_89" transform="matrix(9,0,0,-9,21.501,18.75)"/>
@@ -207,7 +207,7 @@
 <use data-text="i" xlink:href="#font_3_76" transform="matrix(9,0,0,-9,56.016004,18.75)"/>
 <use data-text="d" xlink:href="#font_3_71" transform="matrix(9,0,0,-9,58.518,18.75)"/>
 <use data-text="e" xlink:href="#font_3_72" transform="matrix(9,0,0,-9,64.017,18.75)"/>
-<path transform="matrix(.75,0,0,.75,0,0)" d="M329 7.5H334V8.5H329V7.5ZM338 7.5H343V8.5H338V7.5ZM347 7.5H352V8.5H347V7.5ZM356 7.5H361V8.5H356V7.5ZM365 7.5H370V8.5H365V7.5ZM374 7.5H379V8.5H374V7.5ZM383 7.5H388V8.5H383V7.5ZM392 7.5H397V8.5H392V7.5ZM401 7.5H406V8.5H401V7.5ZM410 7.5H415V8.5H410V7.5ZM419 7.5H424V8.5H419V7.5ZM428 7.5H433V8.5H428V7.5ZM437 7.5H442V8.5H437V7.5ZM446 7.5H451V8.5H446V7.5ZM455 7.5H460V8.5H455V7.5ZM464 7.5H469V8.5H464V7.5ZM473 7.5H478V8.5H473V7.5ZM482 7.5H487V8.5H482V7.5ZM491 7.5H496V8.5H491V7.5ZM500 7.5H505V8.5H500V7.5ZM509 7.5H514V8.5H509V7.5ZM518 7.5H523V8.5H518V7.5ZM527 7.5H532V8.5H527V7.5ZM536 7.5H541V8.5H536V7.5ZM545 7.5H550V8.5H545V7.5ZM554 7.5H559V8.5H554V7.5ZM563 7.5H568V8.5H563V7.5ZM572 7.5H577V8.5H572V7.5ZM581 7.5H586V8.5H581V7.5ZM590 7.5H595V8.5H590V7.5ZM599 7.5H604V8.5H599V7.5ZM608 7.5H613V8.5H608V7.5ZM617 7.5H622V8.5H617V7.5ZM626 7.5H631V8.5H626V7.5ZM632.5 11V16H631.5V11H632.5ZM632.5 20V25H631.5V20H632.5ZM632.5 29V34H631.5V29H632.5ZM632.5 38V43H631.5V38H632.5ZM632.5 47V52H631.5V47H632.5ZM632.5 56V61H631.5V56H632.5ZM632.5 65V70H631.5V65H632.5ZM632.5 74V79H631.5V74H632.5ZM632.5 83V88H631.5V83H632.5ZM632.5 92V97H631.5V92H632.5ZM632.5 101V106H631.5V101H632.5ZM632.5 110V114.99999H631.5V110H632.5ZM632.5 119.00001V124H631.5V119.00001H632.5ZM632.5 128V133H631.5V128H632.5ZM632.5 137V142H631.5V137H632.5ZM632.5 146V151H631.5V146H632.5ZM632.5 155V160H631.5V155H632.5ZM632.5 164V169H631.5V164H632.5ZM632.5 173V178H631.5V173H632.5ZM632.5 182V187H631.5V182H632.5ZM632.5 191V196H631.5V191H632.5ZM632.5 200V205H631.5V200H632.5ZM632.5 209V214H631.5V209H632.5ZM632.5 218V222.99999H631.5V218H632.5ZM632.5 226.99999V232.00002H631.5V226.99999H632.5ZM632.5 236.00002V241H631.5V236.00002H632.5ZM632.5 245V250H631.5V245H632.5ZM632.5 254V259H631.5V254H632.5ZM632.5 263V268H631.5V263H632.5ZM632.5 272V277H631.5V272H632.5ZM632.5 281V286H631.5V281H632.5ZM632.5 290V295H631.5V290H632.5ZM632.5 299V304H631.5V299H632.5ZM632.5 308V313H631.5V308H632.5ZM632.5 317V322H631.5V317H632.5ZM632.5 326V331H631.5V326H632.5ZM632.5 335V340H631.5V335H632.5ZM632.5 344V349H631.5V344H632.5ZM632.5 353V358H631.5V353H632.5ZM632.5 362V367H631.5V362H632.5ZM632.5 371V376H631.5V371H632.5ZM632.5 380V385H631.5V380H632.5ZM632.5 389V394H631.5V389H632.5ZM632.5 398V400.5H629V399.5H632V400H631.5V398H632.5ZM625 400.5H620V399.5H625V400.5ZM616 400.5H611V399.5H616V400.5ZM607 400.5H602V399.5H607V400.5ZM598 400.5H593V399.5H598V400.5ZM589 400.5H584V399.5H589V400.5ZM580 400.5H575V399.5H580V400.5ZM571 400.5H566V399.5H571V400.5ZM562 400.5H557V399.5H562V400.5ZM553 400.5H548V399.5H553V400.5ZM544 400.5H539V399.5H544V400.5ZM535 400.5H530V399.5H535V400.5ZM526 400.5H521V399.5H526V400.5ZM517 400.5H512V399.5H517V400.5ZM508 400.5H503V399.5H508V400.5ZM499 400.5H494V399.5H499V400.5ZM490 400.5H485V399.5H490V400.5ZM481 400.5H476V399.5H481V400.5ZM472 400.5H467V399.5H472V400.5ZM463 400.5H458V399.5H463V400.5ZM454 400.5H449V399.5H454V400.5ZM445 400.5H440V399.5H445V400.5ZM436 400.5H431V399.5H436V400.5ZM427 400.5H422V399.5H427V400.5ZM418 400.5H413V399.5H418V400.5ZM409 400.5H404V399.5H409V400.5ZM400 400.5H395V399.5H400V400.5ZM391 400.5H386V399.5H391V400.5ZM382 400.5H377V399.5H382V400.5ZM373 400.5H368V399.5H373V400.5ZM364 400.5H359V399.5H364V400.5ZM355 400.5H350V399.5H355V400.5ZM346 400.5H341V399.5H346V400.5ZM337 400.5H332V399.5H337V400.5ZM328 400.5H323V399.5H328V400.5ZM319.5 399V394H320.5V399H319.5ZM319.5 390V385H320.5V390H319.5ZM319.5 381V376H320.5V381H319.5ZM319.5 372V367H320.5V372H319.5ZM319.5 363V358H320.5V363H319.5ZM319.5 354V349H320.5V354H319.5ZM319.5 345V340H320.5V345H319.5ZM319.5 336V331H320.5V336H319.5ZM319.5 327V322H320.5V327H319.5ZM319.5 318V313H320.5V318H319.5ZM319.5 309V304H320.5V309H319.5ZM319.5 300V295H320.5V300H319.5ZM319.5 291V286H320.5V291H319.5ZM319.5 282V277H320.5V282H319.5ZM319.5 273V268H320.5V273H319.5ZM319.5 264V259H320.5V264H319.5ZM319.5 255V250H320.5V255H319.5ZM319.5 246V241H320.5V246H319.5ZM319.5 237V232H320.5V237H319.5ZM319.5 228V223H320.5V228H319.5ZM319.5 219V214H320.5V219H319.5ZM319.5 210V205H320.5V210H319.5ZM319.5 201V196H320.5V201H319.5ZM319.5 192V187.00002H320.5V192H319.5ZM319.5 183.00002V177.99999H320.5V183.00002H319.5ZM319.5 173.99999V169H320.5V173.99999H319.5ZM319.5 165V160H320.5V165H319.5ZM319.5 156V151H320.5V156H319.5ZM319.5 147V142H320.5V147H319.5ZM319.5 138V133H320.5V138H319.5ZM319.5 129V124H320.5V129H319.5ZM319.5 120V115H320.5V120H319.5ZM319.5 111V106H320.5V111H319.5ZM319.5 102V97H320.5V102H319.5ZM319.5 93V88H320.5V93H319.5ZM319.5 84V79H320.5V84H319.5ZM319.5 75V70H320.5V75H319.5ZM319.5 66V61H320.5V66H319.5ZM319.5 57V52H320.5V57H319.5ZM319.5 48V43H320.5V48H319.5ZM319.5 39V34H320.5V39H319.5ZM319.5 30V25H320.5V30H319.5ZM319.5 21V16H320.5V21H319.5ZM319.5 12V7.5H325V8.5H320V8H320.5V12H319.5Z" fill="#666666"/>
+<path transform="matrix(.75,0,0,.75,0,0)" d="M329 7.3H334V8.7H329V7.3ZM338 7.3H343V8.7H338V7.3ZM347 7.3H352V8.7H347V7.3ZM356 7.3H361V8.7H356V7.3ZM365 7.3H370V8.7H365V7.3ZM374 7.3H379V8.7H374V7.3ZM383 7.3H388V8.7H383V7.3ZM392 7.3H397V8.7H392V7.3ZM401 7.3H406V8.7H401V7.3ZM410 7.3H415V8.7H410V7.3ZM419 7.3H424V8.7H419V7.3ZM428 7.3H433V8.7H428V7.3ZM437 7.3H442V8.7H437V7.3ZM446 7.3H451V8.7H446V7.3ZM455 7.3H460V8.7H455V7.3ZM464 7.3H469V8.7H464V7.3ZM473 7.3H478V8.7H473V7.3ZM482 7.3H487V8.7H482V7.3ZM491 7.3H496V8.7H491V7.3ZM500 7.3H505V8.7H500V7.3ZM509 7.3H514V8.7H509V7.3ZM518 7.3H523V8.7H518V7.3ZM527 7.3H532V8.7H527V7.3ZM536 7.3H541V8.7H536V7.3ZM545 7.3H550V8.7H545V7.3ZM554 7.3H559V8.7H554V7.3ZM563 7.3H568V8.7H563V7.3ZM572 7.3H577V8.7H572V7.3ZM581 7.3H586V8.7H581V7.3ZM590 7.3H595V8.7H590V7.3ZM599 7.3H604V8.7H599V7.3ZM608 7.3H613V8.7H608V7.3ZM617 7.3H622V8.7H617V7.3ZM626 7.3H631V8.7H626V7.3ZM632.7 11V16H631.3V11H632.7ZM632.7 20V25H631.3V20H632.7ZM632.7 29V34H631.3V29H632.7ZM632.7 38V43H631.3V38H632.7ZM632.7 47V52H631.3V47H632.7ZM632.7 56V61H631.3V56H632.7ZM632.7 65V70H631.3V65H632.7ZM632.7 74V79H631.3V74H632.7ZM632.7 83V88H631.3V83H632.7ZM632.7 92V97H631.3V92H632.7ZM632.7 101V106H631.3V101H632.7ZM632.7 110V114.99999H631.3V110H632.7ZM632.7 119.00001V124H631.3V119.00001H632.7ZM632.7 128V133H631.3V128H632.7ZM632.7 137V142H631.3V137H632.7ZM632.7 146V151H631.3V146H632.7ZM632.7 155V160H631.3V155H632.7ZM632.7 164V169H631.3V164H632.7ZM632.7 173V178H631.3V173H632.7ZM632.7 182V187H631.3V182H632.7ZM632.7 191V196H631.3V191H632.7ZM632.7 200V205H631.3V200H632.7ZM632.7 209V214H631.3V209H632.7ZM632.7 218V222.99999H631.3V218H632.7ZM632.7 226.99999V232.00002H631.3V226.99999H632.7ZM632.7 236.00002V241H631.3V236.00002H632.7ZM632.7 245V250H631.3V245H632.7ZM632.7 254V259H631.3V254H632.7ZM632.7 263V268H631.3V263H632.7ZM632.7 272V277H631.3V272H632.7ZM632.7 281V286H631.3V281H632.7ZM632.7 290V295H631.3V290H632.7ZM632.7 299V304H631.3V299H632.7ZM632.7 308V313H631.3V308H632.7ZM632.7 317V322H631.3V317H632.7ZM632.7 326V331H631.3V326H632.7ZM632.7 335V340H631.3V335H632.7ZM632.7 344V349H631.3V344H632.7ZM632.7 353V358H631.3V353H632.7ZM632.7 362V367H631.3V362H632.7ZM632.7 371V376H631.3V371H632.7ZM632.7 380V385H631.3V380H632.7ZM632.7 389V394H631.3V389H632.7ZM632.7 398V400.7H629V399.3H632V400H631.3V398H632.7ZM625 400.7H620V399.3H625V400.7ZM616 400.7H611V399.3H616V400.7ZM607 400.7H602V399.3H607V400.7ZM598 400.7H593V399.3H598V400.7ZM589 400.7H584V399.3H589V400.7ZM580 400.7H575V399.3H580V400.7ZM571 400.7H566V399.3H571V400.7ZM562 400.7H557V399.3H562V400.7ZM553 400.7H548V399.3H553V400.7ZM544 400.7H539V399.3H544V400.7ZM535 400.7H530V399.3H535V400.7ZM526 400.7H521V399.3H526V400.7ZM517 400.7H512V399.3H517V400.7ZM508 400.7H503V399.3H508V400.7ZM499 400.7H494V399.3H499V400.7ZM490 400.7H485V399.3H490V400.7ZM481 400.7H476V399.3H481V400.7ZM472 400.7H467V399.3H472V400.7ZM463 400.7H458V399.3H463V400.7ZM454 400.7H449V399.3H454V400.7ZM445 400.7H440V399.3H445V400.7ZM436 400.7H431V399.3H436V400.7ZM427 400.7H422V399.3H427V400.7ZM418 400.7H413V399.3H418V400.7ZM409 400.7H404V399.3H409V400.7ZM400 400.7H395V399.3H400V400.7ZM391 400.7H386V399.3H391V400.7ZM382 400.7H377V399.3H382V400.7ZM373 400.7H368V399.3H373V400.7ZM364 400.7H359V399.3H364V400.7ZM355 400.7H350V399.3H355V400.7ZM346 400.7H341V399.3H346V400.7ZM337 400.7H332V399.3H337V400.7ZM328 400.7H323V399.3H328V400.7ZM319.3 399V394H320.7V399H319.3ZM319.3 390V385H320.7V390H319.3ZM319.3 381V376H320.7V381H319.3ZM319.3 372V367H320.7V372H319.3ZM319.3 363V358H320.7V363H319.3ZM319.3 354V349H320.7V354H319.3ZM319.3 345V340H320.7V345H319.3ZM319.3 336V331H320.7V336H319.3ZM319.3 327V322H320.7V327H319.3ZM319.3 318V313H320.7V318H319.3ZM319.3 309V304H320.7V309H319.3ZM319.3 300V295H320.7V300H319.3ZM319.3 291V286H320.7V291H319.3ZM319.3 282V277H320.7V282H319.3ZM319.3 273V268H320.7V273H319.3ZM319.3 264V259H320.7V264H319.3ZM319.3 255V250H320.7V255H319.3ZM319.3 246V241H320.7V246H319.3ZM319.3 237V232H320.7V237H319.3ZM319.3 228V223H320.7V228H319.3ZM319.3 219V214H320.7V219H319.3ZM319.3 210V205H320.7V210H319.3ZM319.3 201V196H320.7V201H319.3ZM319.3 192V187.00002H320.7V192H319.3ZM319.3 183.00002V177.99999H320.7V183.00002H319.3ZM319.3 173.99999V169H320.7V173.99999H319.3ZM319.3 165V160H320.7V165H319.3ZM319.3 156V151H320.7V156H319.3ZM319.3 147V142H320.7V147H319.3ZM319.3 138V133H320.7V138H319.3ZM319.3 129V124H320.7V129H319.3ZM319.3 120V115H320.7V120H319.3ZM319.3 111V106H320.7V111H319.3ZM319.3 102V97H320.7V102H319.3ZM319.3 93V88H320.7V93H319.3ZM319.3 84V79H320.7V84H319.3ZM319.3 75V70H320.7V75H319.3ZM319.3 66V61H320.7V66H319.3ZM319.3 57V52H320.7V57H319.3ZM319.3 48V43H320.7V48H319.3ZM319.3 39V34H320.7V39H319.3ZM319.3 30V25H320.7V30H319.3ZM319.3 21V16H320.7V21H319.3ZM319.3 12V7.3H325V8.7H320V8H320.7V12H319.3Z" fill="#4d4d4d"/>
 <use data-text="M" xlink:href="#font_3_48" transform="matrix(9,0,0,-9,247.5,18.75)"/>
 <use data-text="a" xlink:href="#font_3_68" transform="matrix(9,0,0,-9,254.99701,18.75)"/>
 <use data-text="r" xlink:href="#font_3_85" transform="matrix(9,0,0,-9,260.001,18.75)"/>
@@ -234,7 +234,7 @@
 <use data-text="i" xlink:href="#font_3_76" transform="matrix(9,0,0,-9,340.524,18.75)"/>
 <use data-text="n" xlink:href="#font_3_81" transform="matrix(9,0,0,-9,343.026,18.75)"/>
 <use data-text="d" xlink:href="#font_3_71" transform="matrix(9,0,0,-9,348.525,18.75)"/>
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#666666" d="M760 8H976V400H760Z"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#4d4d4d" d="M760 8H976V400H760Z"/>
 <use data-text="C" xlink:href="#font_3_38" transform="matrix(9,0,0,-9,577.5,18.75)"/>
 <use data-text="o" xlink:href="#font_3_82" transform="matrix(9,0,0,-9,583.998,18.75)"/>
 <use data-text="n" xlink:href="#font_3_81" transform="matrix(9,0,0,-9,589.49697,18.75)"/>
@@ -247,7 +247,7 @@
 <use data-text="i" xlink:href="#font_3_76" transform="matrix(9,0,0,-9,619.9979,18.75)"/>
 <use data-text="o" xlink:href="#font_3_82" transform="matrix(9,0,0,-9,622.4999,18.75)"/>
 <use data-text="n" xlink:href="#font_3_81" transform="matrix(9,0,0,-9,627.9989,18.75)"/>
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M92 112V176"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M92 112V176"/>
 </g>
 <g clip-path="url(#clip_4)">
 <g clip-path="url(#clip_5)">
@@ -257,7 +257,7 @@
 </g>
 </g>
 <g clip-path="url(#clip_7)">
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M92 248V312"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M92 248V312"/>
 </g>
 <g clip-path="url(#clip_8)">
 <g clip-path="url(#clip_9)">
@@ -267,7 +267,7 @@
 </g>
 </g>
 <g clip-path="url(#clip_11)">
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M232 112V312"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M232 112V312"/>
 </g>
 <g clip-path="url(#clip_12)">
 <g clip-path="url(#clip_13)">
@@ -277,7 +277,7 @@
 </g>
 </g>
 <g clip-path="url(#clip_15)">
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M400 112V176"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M400 112V176"/>
 </g>
 <g clip-path="url(#clip_16)">
 <g clip-path="url(#clip_17)">
@@ -287,7 +287,7 @@
 </g>
 </g>
 <g clip-path="url(#clip_19)">
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M552 112V176"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M552 112V176"/>
 </g>
 <g clip-path="url(#clip_20)">
 <g clip-path="url(#clip_21)">
@@ -297,7 +297,7 @@
 </g>
 </g>
 <g clip-path="url(#clip_23)">
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M400 248V312"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M400 248V312"/>
 </g>
 <g clip-path="url(#clip_24)">
 <g clip-path="url(#clip_25)">
@@ -307,7 +307,7 @@
 </g>
 </g>
 <g clip-path="url(#clip_27)">
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M552 248V312"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M552 248V312"/>
 </g>
 <g clip-path="url(#clip_28)">
 <g clip-path="url(#clip_29)">
@@ -317,13 +317,13 @@
 </g>
 </g>
 <g clip-path="url(#clip_31)">
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M616 348H776"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M616 348H776"/>
 </g>
 <g clip-path="url(#clip_32)">
 <path transform="matrix(.75,0,0,.75,573.75,257.25)" d="M0 0 12 5 0 10 3 5 0 0Z"/>
 </g>
 <g clip-path="url(#clip_33)">
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M92 384V444H904V384"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M92 384V444H904V384"/>
 </g>
 <g clip-path="url(#clip_34)">
 <g clip-path="url(#clip_35)">
@@ -333,7 +333,7 @@
 </g>
 </g>
 <g clip-path="url(#clip_37)">
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M232 384V424H832V384"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M232 384V424H832V384"/>
 </g>
 <g clip-path="url(#clip_38)">
 <g clip-path="url(#clip_39)">
@@ -464,7 +464,7 @@
 <use data-text="x" xlink:href="#font_42_91" transform="matrix(9,0,0,-9,540.24667,312)"/>
 <use data-text="t" xlink:href="#font_42_87" transform="matrix(9,0,0,-9,544.74667,312)"/>
 <path transform="matrix(.75,0,0,.75,0,0)" d="M24 40H264V112H24Z" fill="#d5e8d4"/>
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#82b366" d="M24 40H264V112H24Z"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#4f8a3a" d="M24 40H264V112H24Z"/>
 <use data-text="Q" xlink:href="#font_3_52" transform="matrix(9.75,0,0,-9.75,75.21094,49.125)"/>
 <use data-text="u" xlink:href="#font_3_88" transform="matrix(9.75,0,0,-9.75,82.79643,49.125)"/>
 <use data-text="e" xlink:href="#font_3_72" transform="matrix(9.75,0,0,-9.75,88.753688,49.125)"/>
@@ -520,7 +520,7 @@
 <use data-text="u" xlink:href="#font_42_88" transform="matrix(9,0,0,-9,136.99265,73.125)" fill="#333333"/>
 <use data-text="t" xlink:href="#font_42_87" transform="matrix(9,0,0,-9,141.99665,73.125)" fill="#333333"/>
 <path transform="matrix(.75,0,0,.75,0,0)" d="M24 176H172V248H24Z" fill="#ffffff"/>
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M24 176H172V248H24Z"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M24 176H172V248H24Z"/>
 <use data-text="R" xlink:href="#font_3_53" transform="matrix(9.75,0,0,-9.75,44.777345,151.125)"/>
 <use data-text="i" xlink:href="#font_3_76" transform="matrix(9.75,0,0,-9.75,51.816846,151.125)"/>
 <use data-text="s" xlink:href="#font_3_86" transform="matrix(9.75,0,0,-9.75,54.527345,151.125)"/>
@@ -560,7 +560,7 @@
 <use data-text="L" xlink:href="#font_42_47" transform="matrix(9,0,0,-9,76.00227,175.125)" fill="#333333"/>
 <use data-text="M" xlink:href="#font_42_48" transform="matrix(9,0,0,-9,81.00627,175.125)" fill="#333333"/>
 <path transform="matrix(.75,0,0,.75,0,0)" d="M24 312H160V384H24Z" fill="#f5f5f5"/>
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#666666" d="M24 312H160V384H24Z"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#4d4d4d" d="M24 312H160V384H24Z"/>
 <use data-text="C" xlink:href="#font_3_38" transform="matrix(9.75,0,0,-9.75,41.90625,253.125)"/>
 <use data-text="o" xlink:href="#font_3_82" transform="matrix(9.75,0,0,-9.75,48.94575,253.125)"/>
 <use data-text="n" xlink:href="#font_3_81" transform="matrix(9.75,0,0,-9.75,54.903,253.125)"/>
@@ -596,7 +596,7 @@
 <use data-text="g" xlink:href="#font_42_74" transform="matrix(9,0,0,-9,68.98837,277.125)" fill="#333333"/>
 <use data-text="s" xlink:href="#font_42_86" transform="matrix(9,0,0,-9,73.99237,277.125)" fill="#333333"/>
 <path transform="matrix(.75,0,0,.75,0,0)" d="M184 312H280V384H184Z" fill="#f5f5f5"/>
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#666666" d="M184 312H280V384H184Z"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#4d4d4d" d="M184 312H280V384H184Z"/>
 <use data-text="C" xlink:href="#font_3_38" transform="matrix(9.75,0,0,-9.75,155.84766,253.125)"/>
 <use data-text="o" xlink:href="#font_3_82" transform="matrix(9.75,0,0,-9.75,162.88716,253.125)"/>
 <use data-text="n" xlink:href="#font_3_81" transform="matrix(9.75,0,0,-9.75,168.8444,253.125)"/>
@@ -623,7 +623,7 @@
 <use data-text="a" xlink:href="#font_42_68" transform="matrix(9,0,0,-9,180.00019,277.125)" fill="#333333"/>
 <use data-text="l" xlink:href="#font_42_79" transform="matrix(9,0,0,-9,185.00418,277.125)" fill="#333333"/>
 <path transform="matrix(.75,0,0,.75,0,0)" d="M336 40H616V112H336Z" fill="#d5e8d4"/>
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#82b366" d="M336 40H616V112H336Z"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#4f8a3a" d="M336 40H616V112H336Z"/>
 <use data-text="M" xlink:href="#font_3_48" transform="matrix(9.75,0,0,-9.75,316.4414,49.125)"/>
 <use data-text="a" xlink:href="#font_3_68" transform="matrix(9.75,0,0,-9.75,324.56318,49.125)"/>
 <use data-text="r" xlink:href="#font_3_85" transform="matrix(9.75,0,0,-9.75,329.98417,49.125)"/>
@@ -681,7 +681,7 @@
 <use data-text="t" xlink:href="#font_42_87" transform="matrix(9,0,0,-9,399.01274,73.125)" fill="#333333"/>
 <use data-text="s" xlink:href="#font_42_86" transform="matrix(9,0,0,-9,401.5147,73.125)" fill="#333333"/>
 <path transform="matrix(.75,0,0,.75,0,0)" d="M336 176H464V248H336Z" fill="#ffffff"/>
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M336 176H464V248H336Z"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M336 176H464V248H336Z"/>
 <use data-text="M" xlink:href="#font_3_48" transform="matrix(9.75,0,0,-9.75,270.65626,151.125)"/>
 <use data-text="a" xlink:href="#font_3_68" transform="matrix(9.75,0,0,-9.75,278.778,151.125)"/>
 <use data-text="c" xlink:href="#font_3_70" transform="matrix(9.75,0,0,-9.75,284.199,151.125)"/>
@@ -718,7 +718,7 @@
 <use data-text="e" xlink:href="#font_42_72" transform="matrix(9,0,0,-9,309.75038,175.125)" fill="#333333"/>
 <use data-text="s" xlink:href="#font_42_86" transform="matrix(9,0,0,-9,314.75437,175.125)" fill="#333333"/>
 <path transform="matrix(.75,0,0,.75,0,0)" d="M488 176H616V248H488Z" fill="#ffffff"/>
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M488 176H616V248H488Z"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M488 176H616V248H488Z"/>
 <use data-text="S" xlink:href="#font_3_54" transform="matrix(9.75,0,0,-9.75,383.83595,151.125)"/>
 <use data-text="e" xlink:href="#font_3_72" transform="matrix(9.75,0,0,-9.75,390.3392,151.125)"/>
 <use data-text="c" xlink:href="#font_3_70" transform="matrix(9.75,0,0,-9.75,395.76023,151.125)"/>
@@ -761,7 +761,7 @@
 <use data-text="l" xlink:href="#font_42_79" transform="matrix(9,0,0,-9,431.25636,175.125)" fill="#333333"/>
 <use data-text="y" xlink:href="#font_42_92" transform="matrix(9,0,0,-9,433.25437,175.125)" fill="#333333"/>
 <path transform="matrix(.75,0,0,.75,0,0)" d="M376 312H616V384H376Z" fill="#ffffff"/>
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M376 312H616V384H376Z"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#000000" d="M376 312H616V384H376Z"/>
 <use data-text="D" xlink:href="#font_3_39" transform="matrix(9.75,0,0,-9.75,340.7578,253.125)"/>
 <use data-text="e" xlink:href="#font_3_72" transform="matrix(9.75,0,0,-9.75,347.7973,253.125)"/>
 <use data-text="b" xlink:href="#font_3_69" transform="matrix(9.75,0,0,-9.75,353.2183,253.125)"/>
@@ -809,7 +809,7 @@
 <use data-text="t" xlink:href="#font_42_87" transform="matrix(9,0,0,-9,393.00349,277.125)" fill="#333333"/>
 <use data-text="s" xlink:href="#font_42_86" transform="matrix(9,0,0,-9,395.5055,277.125)" fill="#333333"/>
 <path transform="matrix(.75,0,0,.75,0,0)" d="M776 312H960V384H776Z" fill="#dae8fc"/>
-<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#6c8ebf" d="M776 312H960V384H776Z"/>
+<path transform="matrix(.75,0,0,.75,0,0)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="4" stroke-linejoin="miter" fill="none" stroke="#3f6aa8" d="M776 312H960V384H776Z"/>
 <use data-text="P" xlink:href="#font_3_51" transform="matrix(9.75,0,0,-9.75,601.71096,253.125)"/>
 <use data-text="o" xlink:href="#font_3_82" transform="matrix(9.75,0,0,-9.75,608.21426,253.125)"/>
 <use data-text="r" xlink:href="#font_3_85" transform="matrix(9.75,0,0,-9.75,614.17147,253.125)"/>

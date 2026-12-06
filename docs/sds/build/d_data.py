@@ -142,7 +142,7 @@ def d04a() -> Diagram:
     w3 = _cw(DO, CA, CF)
     x1 = 24
     x2 = x1 + w1 + 100
-    x3 = x2 + w2 + 120
+    x3 = x2 + w2 + 136
     d.width = x3 + w3 + 24
     dm = _e(d, x1, 24, *DM[:2], w=w1, **DM[2])
     d.tag_text(x1 + w1 + 16, 60, "describes a dataset's files,", layer="top")
@@ -155,13 +155,16 @@ def d04a() -> Diagram:
     cf = _e(d, x3, ca[1] + ca[3] + 20, *CF[:2], w=w3, **CF[2])
     sm = _e(d, x2, co[1] + co[3] + 60, *SM[:2], w=w2, **SM[2])
     cr = x2 + w2
-    xe = cr + 92
+    # each relationship gets its own route: prices leave the top edge, actions go straight across,
+    # statements bend down in their own column
+    xp = cr - 40
+    xs = cr + 40
     rel(d, [(un[0] + w1, 250), (x2, 250)], "1", "1..*", label="lists")
     rel(d, [(se[0] + w1, 366), (x2, 366)], "1", "1..*", label="groups")
-    rel(d, [(cr, 215), (xe, 215), (xe, 100), (x3, 100)], "1", "0..*", label="prices", label_seg=1, side="left")
+    rel(d, [(xp, co[1]), (xp, 100), (x3, 100)], "1", "0..*", label="prices", label_seg=1)
     rel(d, [(cr, 300), (x3, 300)], "1", "0..*", label="actions")
-    rel(d, [(cr, 345), (xe, 345), (xe, cf[1] + 60), (x3, cf[1] + 60)], "1", "0..*", label="statements",
-        label_seg=1, side="left", label_at=402)
+    rel(d, [(cr, 345), (xs, 345), (xs, cf[1] + 60), (x3, cf[1] + 60)], "1", "0..*", label="statements",
+        label_seg=1, side="right", label_at=cf[1] + 20)
     cx = x2 + w2 // 2
     rel(d, [(cx, co[1] + co[3]), (cx, sm[1])], "1", "1", label="mapped as", side="right")
     d.height = max(sm[1] + sm[3], cf[1] + cf[3]) + 24
