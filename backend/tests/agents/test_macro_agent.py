@@ -139,6 +139,32 @@ def test_from_groq_env_passes_low_reasoning_effort(monkeypatch: pytest.MonkeyPat
 
     assert isinstance(result, MacroAgent)
     assert captured["reasoning_effort"] == "low"
+    assert captured["max_tokens"] == 900
+
+
+def test_macro_payload_bounds_long_passages_and_keeps_all_evidence_ids() -> None:
+    data = macro_input()
+    long_text = "Opening evidence. " + ("middle evidence. " * 500) + " Closing evidence."
+    data = data.model_copy(update={
+        "retrieved_passages": [
+            data.retrieved_passages[0].model_copy(update={"text": long_text}),
+            data.retrieved_passages[1],
+        ]
+    })
+
+    payload = MacroAgent.build_payload(data)
+    passages = payload["passages"]
+    assert isinstance(passages, list)
+    assert len(passages) == 2
+    assert passages[0]["passage_id"] == "mps-1"
+    assert passages[0]["source_citation_id"] == "src-mps"
+    assert len(passages[0]["text"]) <= 1_600
+    assert "Opening evidence." in passages[0]["text"]
+    assert "Closing evidence." in passages[0]["text"]
+    assert "omitted to fit context budget" in passages[0]["text"]
+    assert payload["allowed_source_citation_ids"] == [
+        "src-cpi", "src-mps", "src-rate", "src-unused"
+    ]
 
 
 PARTLY_AND_FULLY_BLOCKED = [

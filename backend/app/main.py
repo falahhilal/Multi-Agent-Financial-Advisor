@@ -20,7 +20,10 @@ from app.orchestration.composition import build_pipeline
 
 
 def _allowed_origins() -> list[str]:
-    raw = os.getenv("FRONTEND_ORIGINS", "http://localhost:3000")
+    raw = os.getenv(
+        "FRONTEND_ORIGINS",
+        "http://localhost:3000,http://127.0.0.1:3000",
+    )
     return [origin.strip() for origin in raw.split(",") if origin.strip()]
 
 

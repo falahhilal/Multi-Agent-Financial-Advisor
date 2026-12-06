@@ -1,34 +1,111 @@
 'use client';
-import Link from 'next/link';
-import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Plus, Trash2, Info } from 'lucide-react';
-import type { PortfolioMode } from '@/types/ui';
 
-const tickers = ['HBL','UBL','MEBL','OGDC','PPL','MARI','LUCK','DGKC','MLCF','FFC','EFERT','FATIMA','SYS','TRG','NETSOL','NCL','NML','GATM'];
-type Holding = { ticker: string; quantity: string; average: string };
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { apiRequest } from '@/lib/api';
+import { clearLatestRun, saveLatestRun, type RunResult } from '@/lib/run-store';
+
+const localDate = () => {
+  const date = new Date();
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+};
+
 export default function CreatePortfolioPage() {
- const [mode,setMode] = useState<PortfolioMode>('new'); const [step,setStep] = useState(1); const [amount,setAmount] = useState('500000');
- const [answers,setAnswers] = useState({risk_tolerance:'medium',time_horizon:'medium',investment_goal:'balanced_growth',investment_experience:'beginner',maximum_acceptable_loss_pct:'15',liquidity_need:'medium',reaction_to_20pct_loss:'hold'});
- const [holdings,setHoldings] = useState<Holding[]>([{ticker:'HBL',quantity:'100',average:'250'}]);
- const setAnswer = (key:string,value:string) => setAnswers(a=>({...a,[key]:value}));
- const addHolding = () => setHoldings(h=>[...h,{ticker:'UBL',quantity:'100',average:''}]);
- const updateHolding = (i:number,key:keyof Holding,value:string) => setHoldings(h=>h.map((x,n)=>n===i?{...x,[key]:value}:x));
- const removeHolding = (i:number) => setHoldings(h=>h.filter((_,n)=>n!==i));
- return <div className="form-page"><div className="page-heading compact-heading"><div><div className="eyebrow eyebrow-dark">PORTFOLIO SETUP</div><h1>Let's start with you.</h1><p>A few details help establish the right investment boundaries.</p></div><Link href="/app" className="back-link"><ArrowLeft size={15}/> Back to overview</Link></div>
- <div className="form-layout"><aside className="form-progress"><div className="progress-title">YOUR SETUP</div>{[{n:1,t:'Portfolio type',d:'New or rebalance'},{n:2,t:'Investor profile',d:'Goals and risk comfort'},{n:3,t:'Investment details',d:'Capital and holdings'},{n:4,t:'Review',d:'Confirm your answers'}].map(s=><div className={`progress-step ${step===s.n?'current':''} ${step>s.n?'done':''}`} key={s.n}><span className="progress-num">{step>s.n?'✓':`0${s.n}`}</span><div><b>{s.t}</b><small>{s.d}</small></div></div>)}</aside>
- <section className="form-card"><div className="form-card-top"><span>STEP 0{step} OF 04</span><span>{Math.round(step/4*100)}% COMPLETE</span></div><div className="progress-track"><i style={{width:`${step/4*100}%`}}/></div>
- {step===1&&<><div className="form-section-title"><h2>What would you like to do?</h2><p>Choose how you want to approach your PSX investments.</p></div><div className="mode-options"><button className={`mode-option ${mode==='new'?'selected':''}`} onClick={()=>setMode('new')}><span className="mode-icon">＋</span><b>Build a new portfolio</b><small>Start with an investment amount and create a diversified allocation.</small><i>{mode==='new'?'Selected':'Select option'}</i></button><button className={`mode-option ${mode==='rebalance'?'selected':''}`} onClick={()=>setMode('rebalance')}><span className="mode-icon">↗</span><b>Rebalance existing holdings</b><small>Review your current PSX positions and explore a revised allocation.</small><i>{mode==='rebalance'?'Selected':'Select option'}</i></button></div></>}
- {step===2&&<><div className="form-section-title"><h2>Understand your investment profile.</h2><p>Answer based on your own circumstances. There are no right or wrong answers.</p></div><div className="question-grid">
- <label className="field"><span>How comfortable are you with investment risk?</span><select value={answers.risk_tolerance} onChange={e=>setAnswer('risk_tolerance',e.target.value)}><option value="low">Low - I prefer stability</option><option value="medium">Medium - I can accept some volatility</option><option value="high">High - I can accept significant volatility</option></select></label>
- <label className="field"><span>How long can you keep this money invested?</span><select value={answers.time_horizon} onChange={e=>setAnswer('time_horizon',e.target.value)}><option value="short">Short - under 1 year</option><option value="medium">Medium - 1 to 5 years</option><option value="long">Long - over 5 years</option></select></label>
- <label className="field"><span>What is your primary investment goal?</span><select value={answers.investment_goal} onChange={e=>setAnswer('investment_goal',e.target.value)}><option value="capital_preservation">Capital preservation</option><option value="income">Income</option><option value="balanced_growth">Balanced growth</option><option value="capital_growth">Capital growth</option></select></label>
- <label className="field"><span>How would you describe your investing experience?</span><select value={answers.investment_experience} onChange={e=>setAnswer('investment_experience',e.target.value)}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="experienced">Experienced</option></select></label>
- <label className="field"><span>Maximum loss you could financially tolerate (%)</span><input type="number" min="0" max="100" value={answers.maximum_acceptable_loss_pct} onChange={e=>setAnswer('maximum_acceptable_loss_pct',e.target.value)}/></label>
- <label className="field"><span>How much access to this money might you need?</span><select value={answers.liquidity_need} onChange={e=>setAnswer('liquidity_need',e.target.value)}><option value="low">Low - I can leave it invested</option><option value="medium">Medium - I may need some access</option><option value="high">High - I may need it soon</option></select></label>
- <label className="field full-field"><span>If your portfolio fell by 20%, what would you most likely do?</span><select value={answers.reaction_to_20pct_loss} onChange={e=>setAnswer('reaction_to_20pct_loss',e.target.value)}><option value="sell_all">Sell everything</option><option value="sell_some">Sell some holdings</option><option value="hold">Hold and wait</option><option value="buy_more">Consider buying more</option></select></label>
- </div><div className="form-note"><Info size={16}/><span>Your questionnaire is used by the Risk Profiler only. Macro and Sector agents do not receive your personal answers.</span></div></>}
- {step===3&&<><div className="form-section-title"><h2>{mode==='new'?'How much would you like to invest?':'Tell us about your current holdings.'}</h2><p>{mode==='new'?'Enter the amount you are considering investing in your new portfolio.':'Add your current PSX positions so a future rebalance can account for them.'}</p></div>{mode==='new'?<label className="field capital-field"><span>Investable capital (PKR)</span><div className="currency-input"><span>PKR</span><input type="number" min="1" value={amount} onChange={e=>setAmount(e.target.value)}/></div><small>Enter the amount you can invest. Keep emergency savings separate.</small></label>:<><div className="holdings-list">{holdings.map((h,i)=><div className="holding-row" key={i}><label className="field"><span>PSX ticker</span><select value={h.ticker} onChange={e=>updateHolding(i,'ticker',e.target.value)}>{tickers.map(t=><option key={t}>{t}</option>)}</select></label><label className="field"><span>Quantity</span><input type="number" min="1" value={h.quantity} onChange={e=>updateHolding(i,'quantity',e.target.value)}/></label><label className="field"><span>Avg. purchase price (PKR)</span><input type="number" min="0" value={h.average} onChange={e=>updateHolding(i,'average',e.target.value)}/></label><button className="icon-button remove-holding" onClick={()=>removeHolding(i)} aria-label="Remove holding"><Trash2 size={16}/></button></div>)}</div><button className="add-holding" onClick={addHolding}><Plus size={15}/> Add another holding</button><label className="field capital-field"><span>Additional investable capital (PKR)</span><div className="currency-input"><span>PKR</span><input type="number" min="0" value={amount} onChange={e=>setAmount(e.target.value)}/></div></label></>}</>}
- {step===4&&<><div className="form-section-title"><h2>Review your details.</h2><p>Check your answers before submitting the demo setup.</p></div><div className="review-block"><div><span>PORTFOLIO TYPE</span><b>{mode==='new'?'New portfolio':'Rebalance existing holdings'}</b></div><div><span>INVESTABLE CAPITAL</span><b>PKR {Number(amount||0).toLocaleString('en-PK')}</b></div><div><span>RISK TOLERANCE</span><b>{answers.risk_tolerance}</b></div><div><span>TIME HORIZON</span><b>{answers.time_horizon}</b></div><div><span>GOAL</span><b>{answers.investment_goal.replaceAll('_',' ')}</b></div><div><span>EXPERIENCE</span><b>{answers.investment_experience}</b></div>{mode==='rebalance'&&<div><span>HOLDINGS ADDED</span><b>{holdings.length}</b></div>}</div><div className="form-note"><Info size={16}/><span>This frontend currently runs in demo mode. It will not submit a live portfolio request until the FastAPI orchestration endpoint is implemented.</span></div></>}
- <div className="form-actions">{step>1?<button className="button button-outline" onClick={()=>setStep(s=>s-1)}><ArrowLeft size={15}/> Back</button>:<span/>}{step<4?<button className="button button-dark" onClick={()=>setStep(s=>s+1)}>Continue <ArrowRight size={15}/></button>:<Link href="/app/analysis" className="button button-dark">View demo analysis <ArrowRight size={15}/></Link>}</div>
- </section></div></div>;
+  const router = useRouter();
+  const [step, setStep] = useState(1);
+  const [amount, setAmount] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [answers, setAnswers] = useState({
+    risk_tolerance: 'medium', time_horizon: 'medium', investment_goal: 'balanced_growth',
+    investment_experience: 'beginner', maximum_acceptable_loss_pct: '15',
+    liquidity_need: 'medium', reaction_to_20pct_loss: 'hold'
+  });
+  const setAnswer = (key: keyof typeof answers, value: string) => setAnswers((current) => ({ ...current, [key]: value }));
+  const capital = Number(amount);
+  const lossLimit = Number(answers.maximum_acceptable_loss_pct);
+  const validSubmission = Number.isFinite(capital) && capital > 0 && Number.isFinite(lossLimit) && lossLimit >= 0 && lossLimit <= 100;
+  const validProfile = Number.isFinite(lossLimit) && lossLimit >= 0 && lossLimit <= 100;
+
+  const submit = async () => {
+    if (!validSubmission || loading) return;
+    setLoading(true);
+    setError('');
+    clearLatestRun();
+    try {
+      const run = await apiRequest<RunResult>('/api/v1/runs', {
+        method: 'POST',
+        body: JSON.stringify({
+          as_of_date: localDate(),
+          questionnaire: {
+            ...answers,
+            maximum_acceptable_loss_pct: lossLimit,
+            portfolio_mode: 'new',
+            investable_capital_pkr: capital,
+            existing_holdings: []
+          }
+        })
+      });
+      saveLatestRun(run);
+      router.push('/app/analysis');
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'The recommendation could not be completed. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return <div className="form-page">
+    <div className="page-heading compact-heading">
+      <div><div className="eyebrow eyebrow-dark">PORTFOLIO SETUP</div><h1>Let&apos;s start with you.</h1><p>A few details help establish the right investment boundaries.</p></div>
+      <Link href="/app" className="back-link"><ArrowLeft size={15}/> Back to overview</Link>
+    </div>
+    <div className="form-layout">
+      <aside className="form-progress"><div className="progress-title">YOUR SETUP</div>{[
+        { n: 1, t: 'Portfolio type', d: 'New portfolio' }, { n: 2, t: 'Investor profile', d: 'Goals and risk comfort' },
+        { n: 3, t: 'Investment details', d: 'Capital amount' }, { n: 4, t: 'Review', d: 'Confirm your answers' }
+      ].map((item) => <div className={`progress-step ${step === item.n ? 'current' : ''} ${step > item.n ? 'done' : ''}`} key={item.n}>
+        <span className="progress-num">{step > item.n ? '✓' : `0${item.n}`}</span><div><b>{item.t}</b><small>{item.d}</small></div>
+      </div>)}</aside>
+      <section className="form-card">
+        <div className="form-card-top"><span>STEP 0{step} OF 04</span><span>{Math.round(step / 4 * 100)}% COMPLETE</span></div>
+        <div className="progress-track"><i style={{ width: `${step / 4 * 100}%` }}/></div>
+        {step === 1 && <>
+          <div className="form-section-title"><h2>Build a new portfolio.</h2><p>Start with your goals and investment boundaries.</p></div>
+          <div className="mode-options mode-options-single"><article className="mode-option selected"><span className="mode-icon">＋</span><b>Build a new portfolio</b><small>Create an allocation from the configured PSX research universe.</small></article></div>
+        </>}
+        {step === 2 && <>
+          <div className="form-section-title"><h2>Understand your investment profile.</h2><p>Answer based on your own circumstances.</p></div>
+          <div className="question-grid">
+            <label className="field"><span>How comfortable are you with investment risk?</span><select value={answers.risk_tolerance} onChange={(event) => setAnswer('risk_tolerance', event.target.value)}><option value="low">Low - I prefer stability</option><option value="medium">Medium - I can accept some volatility</option><option value="high">High - I can accept significant volatility</option></select></label>
+            <label className="field"><span>How long can you keep this money invested?</span><select value={answers.time_horizon} onChange={(event) => setAnswer('time_horizon', event.target.value)}><option value="short">Short - under 1 year</option><option value="medium">Medium - 1 to 5 years</option><option value="long">Long - over 5 years</option></select></label>
+            <label className="field"><span>What is your primary investment goal?</span><select value={answers.investment_goal} onChange={(event) => setAnswer('investment_goal', event.target.value)}><option value="capital_preservation">Capital preservation</option><option value="income">Income</option><option value="balanced_growth">Balanced growth</option><option value="capital_growth">Capital growth</option></select></label>
+            <label className="field"><span>How would you describe your investing experience?</span><select value={answers.investment_experience} onChange={(event) => setAnswer('investment_experience', event.target.value)}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="experienced">Experienced</option></select></label>
+            <label className="field"><span>Maximum loss you could financially tolerate (%)</span><input type="number" min="0" max="100" value={answers.maximum_acceptable_loss_pct} aria-invalid={!validProfile} onChange={(event) => setAnswer('maximum_acceptable_loss_pct', event.target.value)}/>{!validProfile && <small role="alert">Enter a percentage from 0 to 100.</small>}</label>
+            <label className="field"><span>How much access to this money might you need?</span><select value={answers.liquidity_need} onChange={(event) => setAnswer('liquidity_need', event.target.value)}><option value="low">Low - I can leave it invested</option><option value="medium">Medium - I may need some access</option><option value="high">High - I may need it soon</option></select></label>
+            <label className="field full-field"><span>If your portfolio fell by 20%, what would you most likely do?</span><select value={answers.reaction_to_20pct_loss} onChange={(event) => setAnswer('reaction_to_20pct_loss', event.target.value)}><option value="sell_all">Sell everything</option><option value="sell_some">Sell some holdings</option><option value="hold">Hold and wait</option><option value="buy_more">Consider buying more</option></select></label>
+          </div>
+        </>}
+        {step === 3 && <>
+          <div className="form-section-title"><h2>How much would you like to invest?</h2><p>Enter the amount you are considering for this new portfolio.</p></div>
+          <label className="field capital-field"><span>Investable capital (PKR)</span><div className="currency-input"><span>PKR</span><input type="number" min="1" value={amount} onChange={(event) => setAmount(event.target.value)} aria-invalid={amount !== '' && (!Number.isFinite(capital) || capital <= 0)}/></div></label>
+        </>}
+        {step === 4 && <>
+          <div className="form-section-title"><h2>Review your details.</h2><p>Check your answers before sending them for analysis.</p></div>
+          <div className="review-block">
+            <div><span>PORTFOLIO TYPE</span><b>New portfolio</b></div><div><span>INVESTABLE CAPITAL</span><b>{validSubmission ? `PKR ${capital.toLocaleString('en-PK')}` : 'Enter a valid amount'}</b></div>
+            <div><span>RISK TOLERANCE</span><b>{answers.risk_tolerance}</b></div><div><span>TIME HORIZON</span><b>{answers.time_horizon}</b></div>
+            <div><span>GOAL</span><b>{answers.investment_goal.replaceAll('_', ' ')}</b></div><div><span>EXPERIENCE</span><b>{answers.investment_experience}</b></div>
+          </div>
+          {error && <div className="form-note" role="alert">{error}</div>}
+        </>}
+        <div className="form-actions">
+          {step > 1 ? <button className="button button-outline" onClick={() => setStep((current) => current - 1)} disabled={loading}><ArrowLeft size={15}/> Back</button> : <span/>}
+          {step < 4 ? <button className="button button-dark" onClick={() => setStep((current) => current + 1)} disabled={loading || (step === 2 && !validProfile)}>Continue <ArrowRight size={15}/></button> : <button className="button button-dark" onClick={submit} disabled={loading || !validSubmission}>{loading ? 'Running recommendation…' : 'Generate recommendation'} <ArrowRight size={15}/></button>}
+        </div>
+      </section>
+    </div>
+  </div>;
 }

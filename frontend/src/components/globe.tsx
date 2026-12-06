@@ -1,37 +1,136 @@
 'use client';
-import dynamic from 'next/dynamic';
-import { useMemo } from 'react';
-import { feature } from 'topojson-client';
-import world from 'world-atlas/countries-110m.json';
 
-const Globe = dynamic(() => import('react-globe.gl'), { ssr: false, loading: () => <div className="globe-fallback"><div className="globe-fallback-sphere"><span>PAKISTAN + KASHMIR</span></div></div> });
+import dynamic from 'next/dynamic';
+import { feature } from 'topojson-client';
+import type { Feature, FeatureCollection, Geometry, Polygon, MultiPolygon } from 'geojson';
+import type { Topology, GeometryCollection as TopologyGeometryCollection } from 'topojson-specification';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { GlobeMethods } from 'react-globe.gl';
+import countriesTopology from 'world-atlas/countries-110m.json';
+import pakistanAdmin1 from '@/data/pakistan-admin1.json';
+
+type Ring = number[][];
+type PolygonGeometry = Polygon | MultiPolygon;
+type Country = Feature<Geometry, { name?: string } | null>;
+type AdminBoundary = Feature<PolygonGeometry, { shapeName: string; shapeISO: string }>;
+type WorldTopology = Topology<{ countries: TopologyGeometryCollection<{ name: string }> }>;
+
+const COUNTRY_LAYER = '#AEB9C7';
+const COUNTRY_SIDE = '#738196';
+const BORDER = '#D8E0E9';
+const PAKISTAN_GOLD = '#B69A68';
+
+function signedRingArea(ring: Ring): number {
+  let area = 0;
+  for (let i = 0; i < ring.length - 1; i += 1) {
+    const [x1, y1] = ring[i];
+    const [x2, y2] = ring[i + 1];
+    area += x1 * y2 - x2 * y1;
+  }
+  return area / 2;
+}
+
+// The existing Pakistan dataset uses the opposite winding from three-globe's
+// polygon convention. Normalize its clockwise exterior rings (and counter-
+// clockwise holes) so regions cannot become the spherical complement. Keep
+// world-atlas's tested source winding intact.
+function normalizePolygon(polygon: Ring[]): Ring[] {
+  return polygon.map((ring, index) => {
+    const wantsPositive = index !== 0;
+    return (signedRingArea(ring) > 0) === wantsPositive ? ring : [...ring].reverse();
+  });
+}
+
+function normalizeGeometry(geometry: PolygonGeometry): PolygonGeometry {
+  if (geometry.type === 'Polygon') {
+    return { ...geometry, coordinates: normalizePolygon(geometry.coordinates as Ring[]) };
+  }
+  return {
+    ...geometry,
+    coordinates: geometry.coordinates.map((polygon) => normalizePolygon(polygon as Ring[])),
+  };
+}
+
+function isPakistanRegion(polygon: object): boolean {
+  const properties = (polygon as { properties?: Record<string, unknown> }).properties;
+  return properties != null && 'shapeISO' in properties;
+}
+
+const topology = countriesTopology as unknown as WorldTopology;
+const worldFeatures = feature(topology, topology.objects.countries) as FeatureCollection<Geometry, { name?: string }>;
+const worldCountries: Country[] = worldFeatures.features
+  .filter((country) => (country.id == null ? country.properties?.name !== 'Pakistan' : String(country.id) !== '586'));
+
+const pakistanBoundaries = (pakistanAdmin1 as { features: AdminBoundary[] }).features.map((region) => ({
+  ...region,
+  geometry: normalizeGeometry(region.geometry),
+}));
+
+const Globe = dynamic(() => import('react-globe.gl'), {
+  ssr: false,
+  loading: () => <div className="globe-loading" aria-hidden="true"><span /></div>,
+});
 
 export function PakistanGlobe() {
-  const polygons = useMemo(() => {
-    const topology = world as unknown as { objects: { countries: unknown } };
-    const collection = feature(topology as never, topology.objects.countries as never) as unknown as { features: Array<Record<string, unknown>> };
-    const countryFeatures = collection.features.map((f) => ({ ...f, properties: { ...(f.properties as object), regionKey: String((f as { id?: number }).id) === '586' ? 'pakistan' : 'world' } }));
-    // Stylised Kashmir-region overlay to include the full intended product coverage.
-    // The outline is an editorial illustration, not a legal boundary depiction.
-    const kashmir = {
-      type: 'Feature', properties: { regionKey: 'kashmir' },
-      geometry: { type: 'Polygon', coordinates: [[[73.55, 37.05], [75.1, 37.35], [77.0, 36.75], [78.7, 35.45], [79.2, 33.9], [77.9, 32.55], [76.1, 32.1], [74.7, 33.15], [73.7, 34.6], [73.55, 37.05]]] }
+  const containerRef = useRef<HTMLDivElement>(null);
+  const globeRef = useRef<GlobeMethods | undefined>(undefined);
+  const [size, setSize] = useState({ width: 640, height: 480 });
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const resize = () => {
+      const { width, height } = container.getBoundingClientRect();
+      if (width > 0 && height > 0) setSize({ width: Math.round(width), height: Math.round(height) });
     };
-    return [...countryFeatures, kashmir];
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(container);
+    return () => observer.disconnect();
   }, []);
-  return <div className="globe-wrap">
+
+  const onGlobeReady = useCallback(() => {
+    const globe = globeRef.current;
+    if (!globe) return;
+    const globeWithMaterial = globe as GlobeMethods & {
+      globeMaterial: () => {
+        color: { set: (value: string) => void };
+        emissive: { set: (value: string) => void };
+        shininess: number;
+      };
+    };
+    const material = globeWithMaterial.globeMaterial();
+    material.color.set('#101C2B');
+    material.emissive.set('#080F19');
+    material.shininess = 0.18;
+    globe.pointOfView({ lat: 27, lng: 67, altitude: 2.05 }, 0);
+    const controls = globe.controls();
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.62;
+    controls.enableRotate = false;
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableDamping = false;
+    controls.update();
+  }, []);
+
+  return <div ref={containerRef} className="globe-wrap" aria-label="Rotating world globe highlighting Pakistan">
     <Globe
-      width={640} height={500} backgroundColor="rgba(0,0,0,0)"
-      globeMaterial={{ color: '#0B1B30', emissive: '#071426', shininess: 0.15 }}
-      polygonsData={polygons}
-      polygonCapColor={(d: object) => (['pakistan', 'kashmir'].includes(String((d as { properties?: { regionKey?: string } }).properties?.regionKey)) ? '#B69A68' : '#F1F2EF')}
-      polygonSideColor={() => 'rgba(182,154,104,0.12)'}
-      polygonStrokeColor={(d: object) => (['pakistan', 'kashmir'].includes(String((d as { properties?: { regionKey?: string } }).properties?.regionKey)) ? '#D7C39B' : '#AAB4C0')}
-      polygonAltitude={(d: object) => (['pakistan', 'kashmir'].includes(String((d as { properties?: { regionKey?: string } }).properties?.regionKey)) ? 0.018 : 0.004)}
-      showAtmosphere atmosphereColor="#9CAFC6" atmosphereAltitude={0.12}
-      enablePointerInteraction={false} animateIn
-      onGlobeReady={() => {}}
+      ref={globeRef}
+      width={size.width}
+      height={size.height}
+      backgroundColor="rgba(0,0,0,0)"
+      polygonsData={[...worldCountries, ...pakistanBoundaries]}
+      polygonCapColor={(polygon: object) => (isPakistanRegion(polygon) ? PAKISTAN_GOLD : COUNTRY_LAYER)}
+      polygonSideColor={(polygon: object) => (isPakistanRegion(polygon) ? '#594A31' : COUNTRY_SIDE)}
+      polygonStrokeColor={() => BORDER}
+      polygonAltitude={(polygon: object) => (isPakistanRegion(polygon) ? 0.012 : 0.0015)}
+      showAtmosphere
+      atmosphereColor="#71839A"
+      atmosphereAltitude={0.09}
+      enablePointerInteraction={false}
+      animateIn={false}
+      onGlobeReady={onGlobeReady}
     />
-    <div className="globe-caption"><span className="gold-dot" /> Pakistan + Kashmir region <span className="caption-separator">/</span> PSX market focus</div>
   </div>;
 }

@@ -35,6 +35,7 @@ from typing import Any
 
 from pydantic import ValidationError, model_validator
 
+from app.agents.provider import invoke_provider
 from app.agents.debate import StructuredChatModel
 from app.quant.allocation import AllocationResult, allocate_new_portfolio
 from app.quant.params import AllocationParams, load_allocation_params
@@ -187,9 +188,9 @@ class PortfolioConstructor:
                 api_key=api_key,
                 base_url="https://api.groq.com/openai/v1",
                 temperature=0,
-                # transport retries on 429 only; the answer itself is never
-                # retried (one call, Rule 2)
-                max_retries=8,
+                timeout=60,
+                max_retries=0,
+                max_tokens=900,
             ),
             now if now is not None else _utc_now,
             model_id=f"groq:{model_name}",
@@ -277,7 +278,9 @@ class PortfolioConstructor:
 
         human = json.dumps(payload, ensure_ascii=False, sort_keys=True)
         try:
-            raw = self._model.invoke([("system", self._template), ("human", human)])
+            raw = invoke_provider(
+                self._model, [("system", self._template), ("human", human)]
+            )
         except Exception as exc:  # noqa: BLE001 - any provider failure keeps quant's text
             failure = f"the model call failed ({type(exc).__name__})"
             raw = None

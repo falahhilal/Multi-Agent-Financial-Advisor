@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Activity, ArrowUpRight, Bell, ChartNoAxesCombined, ChevronDown, CircleHelp, FileClock, LayoutDashboard, Menu, PanelLeftClose, Plus, Settings2, ShieldCheck, Sparkles, WalletCards, X } from 'lucide-react';
+import { Activity, ArrowUpRight, Bell, ChevronDown, CircleHelp, FileClock, LayoutDashboard, Menu, Plus, Settings2, WalletCards, X } from 'lucide-react';
 import { useState } from 'react';
 import { Brand } from '@/components/brand';
 
@@ -22,8 +22,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="workspace-label dev-label">DEVELOPER</div>
       <nav className="side-nav"><Link href="/app/runs" className={`side-link ${path.startsWith('/app/runs') ? 'active' : ''}`}><Settings2 size={17}/><span>Run inspector</span></Link></nav>
       <div className="sidebar-spacer"/>
-      <div className="sidebar-help"><CircleHelp size={17}/><span>How it works</span><ArrowUpRight size={14}/></div>
-      <div className="profile-mini"><div className="avatar">FH</div><div className="profile-copy"><strong>Demo investor</strong><span>Personal workspace</span></div><ChevronDown size={15}/></div>
+      <Link href="/app/how-it-works" className="sidebar-help"><CircleHelp size={17}/><span>How it works</span><ArrowUpRight size={14}/></Link>
+      <div className="profile-mini"><div className="avatar">PS</div><div className="profile-copy"><strong>Investor profile</strong><span>Current session</span></div><ChevronDown size={15}/></div>
     </aside>
     {open && <button className="mobile-scrim" onClick={() => setOpen(false)} aria-label="Close navigation"/>}
     <main className="app-main">
