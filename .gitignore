@@ -50,5 +50,5 @@ npm-debug.log*
 # Pytest temporary output
 .pytest_tmp/
 
-# oh-my-claudecode plugin state (local, per session)
+# local plugin state
 .omc/
