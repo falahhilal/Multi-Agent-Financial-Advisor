@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data flow diagram, level 0 (context)</title>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --paper: #ffffff; --ink: #000000; --muted: #333333; --soft: #555555; --accent: #2f5597;
+  --sans: Arial, Helvetica, sans-serif; --serif: Arial, Helvetica, sans-serif; --mono: Arial, Helvetica, sans-serif; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink);
+  min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 3rem 2rem; }
+.frame { max-width: 1048px; width: 100%; min-width: 0; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.eyebrow { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
+h1 { font-size: 1.5rem; font-weight: bold; line-height: 1.2; color: var(--ink); margin-bottom: 0.4rem; }
+.sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; max-width: 72ch; }
+svg { width: 100%; min-width: 1000px; display: block; }
+.cap { margin-top: 1rem; font-size: 0.85rem; color: var(--ink); max-width: 90ch; }
+.ev { margin-top: 0.5rem; font-size: 0.75rem; color: var(--muted); max-width: 110ch; line-height: 1.5; }
+.ev code { font-family: var(--mono); font-size: 0.7rem; }
+.notes { margin: 0.5rem 0 0 1.1rem; font-size: 0.75rem; color: var(--muted); max-width: 100ch; line-height: 1.5; }
+footer { margin-top: 1.25rem; padding-top: 0.6rem; border-top: 1px solid rgba(31,36,48,0.12);
+  font-family: var(--mono); font-size: 0.65rem; color: var(--muted); }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">SDS §4.1 · DFD level 0</p>
+<h1>Data flow diagram, level 0 (context)</h1>
+<p class="sub">One process for the whole system. The Groq API and the Hugging Face hub are outside the repository, so they are drawn as external entities here.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 1000 476" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dfd-level-0-title dfd-level-0-desc">
+<title id="dfd-level-0-title">Data flow diagram, level 0 (context)</title>
+<desc id="dfd-level-0-desc">The whole system as one process, with the five external entities it exchanges data with: the retail investor, the data publishers, the research developer, the Groq LLM API and the Hugging Face dataset hub.</desc>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M 0,0 L 12,5 L 0,10 L 3,5 Z" fill="#000000"/></marker><marker id="arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><polyline points="1 1, 11 6, 1 11" fill="none" stroke="#000000" stroke-width="1.2"/></marker><marker id="u-tri" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="15" refY="7" orient="auto"><polygon points="1 1, 15 7, 1 13" fill="#ffffff" stroke="#000000" stroke-width="1"/></marker><marker id="u-dia-f" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto"><polygon points="1 6, 10 1, 19 6, 10 11" fill="#000000" stroke="#000000" stroke-width="1"/></marker><marker id="u-dia-h" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto"><polygon points="1 6, 10 1, 19 6, 10 11" fill="#ffffff" stroke="#000000" stroke-width="1"/></marker><marker id="u-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><polyline points="1 1, 11 6, 1 11" fill="none" stroke="#000000" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 186,64 L 510,64 L 510,190" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 186,228 L 390,228" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 390,260 L 186,260" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 186,400 L 470,400 L 470,340" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 550,340 L 550,436 L 186,436" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 630,200 L 800,200" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 800,232 L 630,232" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 630,300 L 800,300" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 800,332 L 630,332" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="307.5" y="44" width="81" height="16" fill="#ffffff"/><text x="348" y="56" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">source data</text>
+<rect x="240.5" y="208" width="95" height="16" fill="#ffffff"/><text x="288" y="220" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">questionnaire</text>
+<rect x="250.5" y="264" width="75" height="16" fill="#ffffff"/><text x="288" y="276" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">run result</text>
+<rect x="284" y="380" width="88" height="16" fill="#ffffff"/><text x="328" y="392" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">job commands</text>
+<rect x="330.5" y="440" width="75" height="16" fill="#ffffff"/><text x="368" y="452" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">saved runs</text>
+<rect x="687.5" y="180" width="55" height="16" fill="#ffffff"/><text x="715" y="192" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">prompts</text>
+<rect x="674.5" y="236" width="81" height="16" fill="#ffffff"/><text x="715" y="248" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">json output</text>
+<rect x="684.5" y="280" width="61" height="16" fill="#ffffff"/><text x="715" y="292" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">datasets</text>
+<rect x="664" y="336" width="102" height="16" fill="#ffffff"/><text x="715" y="348" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">datasets, tags</text>
+<rect x="390" y="190" width="240" height="150" rx="10" fill="#dae8fc" stroke="#3f6aa8" stroke-width="1.4"/><line x1="390" y1="212" x2="630" y2="212" stroke="#3f6aa8" stroke-width="1.4"/><text x="510" y="206" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">0</text><text x="510" y="265.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">PSX Advisor System</text><text x="510" y="282.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">recommendation pipeline</text><text x="510" y="298.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">+ ingestion jobs</text>
+<rect x="16" y="24" width="170" height="80" fill="#d5e8d4" stroke="#4f8a3a" stroke-width="2"/><text x="101" y="53.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Data Publishers</text><text x="101" y="69.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">PSX, SBP, World Bank</text><text x="101" y="85.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">US Fed, news feeds</text>
+<rect x="16" y="192" width="170" height="96" fill="#d5e8d4" stroke="#4f8a3a" stroke-width="2"/><text x="101" y="229.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Retail Investor</text><text x="101" y="245.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">questionnaire,</text><text x="101" y="261.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">as-of date</text>
+<rect x="16" y="380" width="170" height="72" fill="#d5e8d4" stroke="#4f8a3a" stroke-width="2"/><text x="101" y="413.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Research Developer</text><text x="101" y="429.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">CLI, local machine</text>
+<rect x="800" y="168" width="184" height="80" fill="#fff2cc" stroke="#a8862a" stroke-width="2"/><text x="892" y="205.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Groq LLM API</text><text x="892" y="221.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">OpenAI-compatible</text>
+<rect x="800" y="284" width="184" height="80" fill="#fff2cc" stroke="#a8862a" stroke-width="2"/><text x="892" y="321.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">HF Dataset Hub</text><text x="892" y="337.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">fyp-psx-advisor/fyp-data</text>
+<text x="23" y="40" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="bold">E2</text>
+<text x="23" y="208" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="bold">E1</text>
+<text x="23" y="396" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="bold">E3</text>
+<text x="807" y="184" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="bold">E4</text>
+<text x="807" y="300" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="bold">E5</text>
+
+</svg>
+</div>
+<p class="cap">Figure 4.1 — Context diagram. The investor reaches the system through POST /api/v1/runs, either from the web frontend&#x27;s questionnaire (branch feature/frontend-integration) or directly. Scheduled news jobs are triggered by GitHub Actions; every other job, the index build and saved runs are started by a developer from the command line.</p>
+<p class="ev"><b>Evidence:</b> <code>backend/app/api/routes.py</code>, <code>backend/app/orchestration/composition.py</code>, <code>backend/jobs/</code>, <code>backend/scripts/run_pipeline_demo.py</code>, <code>.github/workflows/</code>, <code>backend/app/agents/</code></p>
+
+<footer>PSX Multi-Agent Financial Advisor · Software Design Specification · reverse-engineered from commit 8ff879c</footer>
+</div>
+</body>
+</html>

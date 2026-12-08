@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>State machine: pipeline step and run status</title>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --paper: #ffffff; --ink: #000000; --muted: #333333; --soft: #555555; --accent: #2f5597;
+  --sans: Arial, Helvetica, sans-serif; --serif: Arial, Helvetica, sans-serif; --mono: Arial, Helvetica, sans-serif; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink);
+  min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 3rem 2rem; }
+.frame { max-width: 1032px; width: 100%; min-width: 0; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.eyebrow { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
+h1 { font-size: 1.5rem; font-weight: bold; line-height: 1.2; color: var(--ink); margin-bottom: 0.4rem; }
+.sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; max-width: 72ch; }
+svg { width: 100%; min-width: 984px; display: block; }
+.cap { margin-top: 1rem; font-size: 0.85rem; color: var(--ink); max-width: 90ch; }
+.ev { margin-top: 0.5rem; font-size: 0.75rem; color: var(--muted); max-width: 110ch; line-height: 1.5; }
+.ev code { font-family: var(--mono); font-size: 0.7rem; }
+.notes { margin: 0.5rem 0 0 1.1rem; font-size: 0.75rem; color: var(--muted); max-width: 100ch; line-height: 1.5; }
+footer { margin-top: 1.25rem; padding-top: 0.6rem; border-top: 1px solid rgba(31,36,48,0.12);
+  font-family: var(--mono); font-size: 0.65rem; color: var(--muted); }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">SDS §6.2a · State machine</p>
+<h1>State machine: pipeline step and run status</h1>
+<p class="sub">Five steps per run, in fixed order: risk_profiler, macro, sector, debate, portfolio_constructor. Only terminal states are stored.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 984 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="state-pipeline-step-title state-pipeline-step-desc">
+<title id="state-pipeline-step-title">State machine: pipeline step and run status</title>
+<desc id="state-pipeline-step-desc">Lifecycle of one pipeline step as recorded in StepRecord: pending and running are implicit, and every step ends as succeeded, failed or skipped; the run fails if any step failed.</desc>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M 0,0 L 12,5 L 0,10 L 3,5 Z" fill="#000000"/></marker><marker id="arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><polyline points="1 1, 11 6, 1 11" fill="none" stroke="#000000" stroke-width="1.2"/></marker><marker id="u-tri" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="15" refY="7" orient="auto"><polygon points="1 1, 15 7, 1 13" fill="#ffffff" stroke="#000000" stroke-width="1"/></marker><marker id="u-dia-f" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto"><polygon points="1 6, 10 1, 19 6, 10 11" fill="#000000" stroke="#000000" stroke-width="1"/></marker><marker id="u-dia-h" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto"><polygon points="1 6, 10 1, 19 6, 10 11" fill="#ffffff" stroke="#000000" stroke-width="1"/></marker><marker id="u-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><polyline points="1 1, 11 6, 1 11" fill="none" stroke="#000000" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 32,140 L 60,140" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 210,140 L 310,140" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 470,124 L 520,124 L 520,60 L 610,60" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 470,156 L 520,156 L 520,220 L 610,220" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 135,172 L 135,322 L 310,322" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 790,60 L 834,60" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 790,220 L 834,220" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 470,322 L 514,322" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="212.5" y="120" width="95" height="16" fill="#ffffff"/><text x="260" y="132" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">step() called</text>
+<rect x="527.5" y="40" width="75" height="16" fill="#ffffff"/><text x="565" y="52" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">fn returns</text>
+<rect x="448" y="182" width="68" height="17" fill="#ffffff"/><text x="512" y="194" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="end">fn raises</text>
+<rect x="428" y="199" width="88" height="17" fill="#ffffff"/><text x="512" y="211" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="end">/ StepFailed</text>
+<rect x="148" y="302" width="149" height="16" fill="#ffffff"/><text x="222.5" y="314" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">[earlier step failed]</text>
+<circle cx="24" cy="140" r="8" fill="#000000"/>
+<circle cx="844" cy="60" r="10" fill="#ffffff" stroke="#000000" stroke-width="1.6"/><circle cx="844" cy="60" r="6" fill="#000000"/>
+<circle cx="844" cy="220" r="10" fill="#ffffff" stroke="#000000" stroke-width="1.6"/><circle cx="844" cy="220" r="6" fill="#000000"/>
+<circle cx="524" cy="322" r="10" fill="#ffffff" stroke="#000000" stroke-width="1.6"/><circle cx="524" cy="322" r="6" fill="#000000"/>
+<rect x="60" y="108" width="150" height="64" rx="10" fill="#ffffff" stroke="#4d4d4d" stroke-width="1.4" stroke-dasharray="5,4"/><text x="135" y="137.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Pending</text><text x="135" y="153.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">no record yet</text>
+<rect x="310" y="108" width="160" height="64" rx="10" fill="#ffffff" stroke="#4d4d4d" stroke-width="1.4" stroke-dasharray="5,4"/><text x="390" y="137.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Running</text><text x="390" y="153.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">started_at = now()</text>
+<rect x="610" y="28" width="180" height="64" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/><text x="700" y="57.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Succeeded</text><text x="700" y="73.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">status = succeeded</text>
+<rect x="610" y="188" width="180" height="64" rx="10" fill="#dae8fc" stroke="#3f6aa8" stroke-width="1.4"/><text x="700" y="217.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Failed</text><text x="700" y="233.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">status = failed, error</text>
+<rect x="310" y="290" width="160" height="64" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/><text x="390" y="319.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Skipped</text><text x="390" y="335.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">status = skipped</text>
+<path d="M 560,290 L 958,290 L 970,302 L 970,366 L 560,366 Z" fill="#fff2cc" stroke="#a8862a" stroke-width="1.4"/><path d="M 958,290 L 958,302 L 970,302" fill="none" stroke="#a8862a" stroke-width="1.4"/><text x="568" y="309" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" xml:space="preserve">Run status: failed if any step failed, else succeeded.</text><text x="568" y="325" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" xml:space="preserve">failed_step names the step; error holds its message</text><text x="568" y="341" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" xml:space="preserve">(truncated to 500 characters).</text><text x="568" y="357" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" xml:space="preserve">Pending and Running (dashed) are not stored.</text>
+
+</svg>
+</div>
+<p class="cap">Figure 6.2a — Step lifecycle (orchestration/pipeline.py). step() records started_at before calling the step function and finished_at after it. The record list always has exactly five entries, in order. There is no retry, cancel or timeout transition in the code.</p>
+<p class="ev"><b>Evidence:</b> <code>backend/app/orchestration/pipeline.py:80-180</code>, <code>backend/app/schemas/run.py:30-63</code></p>
+
+<footer>PSX Multi-Agent Financial Advisor · Software Design Specification · reverse-engineered from commit 8ff879c</footer>
+</div>
+</body>
+</html>

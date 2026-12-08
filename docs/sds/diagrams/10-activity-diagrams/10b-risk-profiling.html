@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activity: risk profiling rules</title>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --paper: #ffffff; --ink: #000000; --muted: #333333; --soft: #555555; --accent: #2f5597;
+  --sans: Arial, Helvetica, sans-serif; --serif: Arial, Helvetica, sans-serif; --mono: Arial, Helvetica, sans-serif; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink);
+  min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 3rem 2rem; }
+.frame { max-width: 612px; width: 100%; min-width: 0; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.eyebrow { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
+h1 { font-size: 1.5rem; font-weight: bold; line-height: 1.2; color: var(--ink); margin-bottom: 0.4rem; }
+.sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; max-width: 72ch; }
+svg { width: 100%; min-width: 564px; display: block; }
+.cap { margin-top: 1rem; font-size: 0.85rem; color: var(--ink); max-width: 90ch; }
+.ev { margin-top: 0.5rem; font-size: 0.75rem; color: var(--muted); max-width: 110ch; line-height: 1.5; }
+.ev code { font-family: var(--mono); font-size: 0.7rem; }
+.notes { margin: 0.5rem 0 0 1.1rem; font-size: 0.75rem; color: var(--muted); max-width: 100ch; line-height: 1.5; }
+footer { margin-top: 1.25rem; padding-top: 0.6rem; border-top: 1px solid rgba(31,36,48,0.12);
+  font-family: var(--mono); font-size: 0.65rem; color: var(--muted); }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">SDS §6.3b · Activity diagram</p>
+<h1>Activity: risk profiling rules</h1>
+<p class="sub">Willingness and capacity are each scored 0–6 and mapped to a level; the lower level wins. A beginner is never placed above moderate.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 564 718" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="activity-risk-profiling-title activity-risk-profiling-desc">
+<title id="activity-risk-profiling-title">Activity: risk profiling rules</title>
+<desc id="activity-risk-profiling-desc">How the rule-based Risk Profiler turns questionnaire answers into a risk level, portfolio limits and behavioural flags, without any LLM.</desc>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M 0,0 L 12,5 L 0,10 L 3,5 Z" fill="#000000"/></marker><marker id="arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><polyline points="1 1, 11 6, 1 11" fill="none" stroke="#000000" stroke-width="1.2"/></marker><marker id="u-tri" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="15" refY="7" orient="auto"><polygon points="1 1, 15 7, 1 13" fill="#ffffff" stroke="#000000" stroke-width="1"/></marker><marker id="u-dia-f" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto"><polygon points="1 6, 10 1, 19 6, 10 11" fill="#000000" stroke="#000000" stroke-width="1"/></marker><marker id="u-dia-h" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto"><polygon points="1 6, 10 1, 19 6, 10 11" fill="#ffffff" stroke="#000000" stroke-width="1"/></marker><marker id="u-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><polyline points="1 1, 11 6, 1 11" fill="none" stroke="#000000" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 134,44 L 134,64" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 134,128 L 134,152" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 134,216 L 134,240" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 134,304 L 134,336" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 150,352 L 310,352" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 134,368 L 134,408" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 410,380 L 410,440 L 244,440" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 134,472 L 134,496" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 134,560 L 134,584" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 134,648 L 134,674" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="209.5" y="356" width="41" height="16" fill="#ffffff"/><text x="230" y="368" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">[yes]</text>
+<rect x="140" y="380" width="34" height="16" fill="#ffffff"/><text x="157" y="392" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">[no]</text>
+<circle cx="134" cy="36" r="8" fill="#000000"/>
+<circle cx="134" cy="684" r="10" fill="#ffffff" stroke="#000000" stroke-width="1.6"/><circle cx="134" cy="684" r="6" fill="#000000"/>
+<polygon points="134,336 150,352 134,368 118,352" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<rect x="24" y="64" width="220" height="64" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/><text x="134" y="85.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Score willingness</text><text x="134" y="101.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">tolerance + reaction + goal</text><text x="134" y="117.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">0..6</text>
+<rect x="24" y="152" width="220" height="64" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/><text x="134" y="173.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Score capacity</text><text x="134" y="189.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">horizon + liquidity + loss</text><text x="134" y="205.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">0..6</text>
+<rect x="24" y="240" width="220" height="64" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/><text x="134" y="261.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Map and keep lower</text><text x="134" y="277.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">≤2 cons, ≤4 mod, else agg</text><text x="134" y="293.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">min(willing, capacity)</text>
+<rect x="310" y="324" width="200" height="56" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/><text x="410" y="349.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Cap at moderate</text><text x="410" y="365.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">experience_cap_applied</text>
+<rect x="24" y="408" width="220" height="64" rx="10" fill="#dae8fc" stroke="#3f6aa8" stroke-width="1.4"/><text x="134" y="429.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Look up LIMITS</text><text x="134" y="445.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">equity / stock / sector cap</text><text x="134" y="461.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">min_liq = 100 − equity</text>
+<rect x="24" y="496" width="220" height="64" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/><text x="134" y="517.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Raise flags</text><text x="134" y="533.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">7 possible, e.g.</text><text x="134" y="549.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">panic_selling_risk</text>
+<rect x="24" y="584" width="220" height="64" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/><text x="134" y="605.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Build output</text><text x="134" y="621.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">constraints, rationale,</text><text x="134" y="637.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">warnings</text>
+<rect x="152" y="326" width="169" height="17" fill="#ffffff"/><text x="156" y="338" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start">beginner and aggressive?</text>
+<path d="M 290,490 L 528,490 L 540,502 L 540,582 L 290,582 Z" fill="#fff2cc" stroke="#a8862a" stroke-width="1.4"/><path d="M 528,490 L 528,502 L 540,502" fill="none" stroke="#a8862a" stroke-width="1.4"/><text x="298" y="509" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" xml:space="preserve">LIMITS, % (max equity /</text><text x="298" y="525" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" xml:space="preserve">single stock / sector):</text><text x="298" y="541" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" xml:space="preserve">  conservative   30 /  5 / 15</text><text x="298" y="557" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" xml:space="preserve">  moderate       60 / 10 / 25</text><text x="298" y="573" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" xml:space="preserve">  aggressive     85 / 15 / 35</text>
+
+</svg>
+</div>
+<p class="cap">Figure 6.3b — Risk profiling (agents/risk_profiler.py, rules version risk-rules-v1). Points: tolerance low/medium/high = 0/1/2; reaction sell_all 0, sell_some 1, hold or buy_more 2; goal preservation 0, income or balanced 1, growth 2; horizon short/medium/long = 0/1/2; liquidity need high/medium/low = 0/1/2; loss limit &lt; 10% = 0, &lt; 25% = 1, else 2.</p>
+<p class="ev"><b>Evidence:</b> <code>backend/app/agents/risk_profiler.py:40-240</code>, <code>backend/app/schemas/risk_profiler.py</code></p>
+
+<footer>PSX Multi-Agent Financial Advisor · Software Design Specification · reverse-engineered from commit 8ff879c</footer>
+</div>
+</body>
+</html>

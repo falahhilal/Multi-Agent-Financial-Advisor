@@ -301,15 +301,33 @@ are backed up in the HF dataset under `pipeline_runs/`.
    runs, 18 propositions were debated and 3 resolved (Fertilizer in run 6;
    Cement and Fertilizer in run 7); in all three the Macro side moved to
    the Sector view. The other 15 went to the tie-breaker.
-7. **Most blocked claims are not hallucinations.** Of the 14 Macro claims
-   blocked across the four runs: 8 were blocked only because of digits in
-   names (M2, 3-month, 10-year; finding 3); 4 gave a correct figure rounded
-   (15.0% for 15.02417663%, US$9,244.22 for 9,244.222526 million), which
-   the checker treats as a different number; 1 gave the correct USD/PKR
-   rate but cited the dollar index instead; 1 attributed a statement to
-   "SBP's monetary policy committee" that the cited passage did not
-   support. Only the last two are the kind of error Rule 2 is meant to
-   catch, which matters when the blocked-claim rate is reported for RQ1.
+7. **Only 1 of the 14 blocked claims was a real error.** Of the 14 Macro
+   claims blocked across the four runs:
+   - 8 were blocked only because of digits in names (M2, 3-month, 10-year;
+     finding 3).
+   - 4 gave a correct figure rounded (15.0% for 15.02417663%, US$9,244.22
+     for 9,244.222526 million), which the checker treats as a different
+     number.
+   - 1 attributed a statement to "SBP's monetary policy committee". The
+     cited passage (SBP monetary policy statement, 18 March 2024) does
+     support it: "The MPC noted … moderate pick-up in economic activity …
+     the external current account balance is turning out better … inflation
+     expectations … have also inched up". It was blocked only because the
+     passage writes "MPC", not "SBP" or "Monetary Policy Committee". This is
+     the checker's known acronym-versus-full-name false positive (case c36
+     in the labelled test set).
+   - 1 gave the correct USD/PKR rate but cited the dollar index instead.
+     This is the only real error, and it is a citation error, not a made-up
+     figure.
+
+   The four runs had at least 41 numeric or attributed Macro claims. So at
+   most 34% were blocked, but at most 2.4% were real errors. "At least"
+   because a finding dropped by a block takes its passing claims with it,
+   and the claim registry was not saved. The blocked-claim rate therefore
+   overstates errors about fourteen-fold, which matters when it is reported
+   alongside RQ1. (Corrected 2026-12-06: this finding first counted the MPC
+   claim as unsupported, giving 2 real errors; its cited passage was then
+   checked.)
 
 ## 8. Limitations and open items
 
@@ -317,8 +335,13 @@ are backed up in the HF dataset under `pipeline_runs/`.
   inter-annotator agreement figure.
 - Four saved runs for one date and one investor; more dates and the other
   investor profiles are needed before any variation figure is reported.
-- The claim checker blocks sentences with digits inside names such as M2
-  or 10-year (finding 3).
+- The claim checker blocks correct sentences. Three causes:
+  - digits inside names such as M2 or 10-year (finding 3);
+  - rounded figures;
+  - a source written as an acronym in the passage (MPC) but named in full
+    in the claim (finding 7).
+
+  13 of the 14 blocks in the saved runs were of these kinds.
 - The demo gives the Sector Agent no company prices (the agent accepts
   them; the demo passes the company list only).
 - The claim checker (Rule 2, Mahrukh's `app/grounding`) is applied only to

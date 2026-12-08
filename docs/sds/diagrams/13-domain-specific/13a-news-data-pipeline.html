@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News data pipeline</title>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --paper: #ffffff; --ink: #000000; --muted: #333333; --soft: #555555; --accent: #2f5597;
+  --sans: Arial, Helvetica, sans-serif; --serif: Arial, Helvetica, sans-serif; --mono: Arial, Helvetica, sans-serif; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink);
+  min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 3rem 2rem; }
+.frame { max-width: 1084px; width: 100%; min-width: 0; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.eyebrow { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
+h1 { font-size: 1.5rem; font-weight: bold; line-height: 1.2; color: var(--ink); margin-bottom: 0.4rem; }
+.sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; max-width: 72ch; }
+svg { width: 100%; min-width: 1036px; display: block; }
+.cap { margin-top: 1rem; font-size: 0.85rem; color: var(--ink); max-width: 90ch; }
+.ev { margin-top: 0.5rem; font-size: 0.75rem; color: var(--muted); max-width: 110ch; line-height: 1.5; }
+.ev code { font-family: var(--mono); font-size: 0.7rem; }
+.notes { margin: 0.5rem 0 0 1.1rem; font-size: 0.75rem; color: var(--muted); max-width: 100ch; line-height: 1.5; }
+footer { margin-top: 1.25rem; padding-top: 0.6rem; border-top: 1px solid rgba(31,36,48,0.12);
+  font-family: var(--mono); font-size: 0.65rem; color: var(--muted); }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">SDS §9.1 · Domain diagram</p>
+<h1>News data pipeline</h1>
+<p class="sub">Every step left of the Sector Agent is an offline job; the request path only reads news/tags/tags-v1/tags.parquet from the HF dataset.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 1036 404" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="news-data-pipeline-title news-data-pipeline-desc">
+<title id="news-data-pipeline-title">News data pipeline</title>
+<desc id="news-data-pipeline-desc">How news headlines travel from publishers to the Sector Agent: fetch jobs write raw snapshots and article datasets, FinBERT scores them, the tagging job joins tags and scores, and the agent reads the tags dataset point in time.</desc>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M 0,0 L 12,5 L 0,10 L 3,5 Z" fill="#000000"/></marker><marker id="arrow-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><polyline points="1 1, 11 6, 1 11" fill="none" stroke="#000000" stroke-width="1.2"/></marker><marker id="u-tri" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="15" refY="7" orient="auto"><polygon points="1 1, 15 7, 1 13" fill="#ffffff" stroke="#000000" stroke-width="1"/></marker><marker id="u-dia-f" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto"><polygon points="1 6, 10 1, 19 6, 10 11" fill="#000000" stroke="#000000" stroke-width="1"/></marker><marker id="u-dia-h" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto"><polygon points="1 6, 10 1, 19 6, 10 11" fill="#ffffff" stroke="#000000" stroke-width="1"/></marker><marker id="u-open" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><polyline points="1 1, 11 6, 1 11" fill="none" stroke="#000000" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="848" y="280" width="184" height="116" fill="none" stroke="#4d4d4d" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="858" y="297" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="start" font-weight="bold">Request path</text>
+<path d="M 152,204 L 208,204" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 286,168 L 286,104" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 364,204 L 432,204" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 510,240 L 510,312" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 588,348 L 656,348" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 588,204 L 656,204" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 731,312 L 731,240" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 806,204 L 862,204" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 940,240 L 940,312" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="159.5" y="184" width="41" height="16" fill="#ffffff"/><text x="180" y="196" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">items</text>
+<rect x="292" y="128" width="88" height="16" fill="#ffffff"/><text x="336" y="140" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">raw response</text>
+<rect x="367.5" y="184" width="61" height="16" fill="#ffffff"/><text x="398" y="196" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">new rows</text>
+<rect x="516" y="268" width="61" height="16" fill="#ffffff"/><text x="546.5" y="280" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">articles</text>
+<rect x="598" y="328" width="48" height="16" fill="#ffffff"/><text x="622" y="340" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">scores</text>
+<rect x="591.5" y="184" width="61" height="16" fill="#ffffff"/><text x="622" y="196" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">articles</text>
+<rect x="737" y="268" width="75" height="16" fill="#ffffff"/><text x="774.5" y="280" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">join score</text>
+<rect x="817" y="184" width="34" height="16" fill="#ffffff"/><text x="834" y="196" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">tags</text>
+<rect x="946" y="268" width="61" height="16" fill="#ffffff"/><text x="976.5" y="280" fill="#000000" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">evidence</text>
+<rect x="12" y="168" width="140" height="72" fill="#d5e8d4" stroke="#4f8a3a" stroke-width="1.4"/><text x="82" y="193.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">News publishers</text><text x="82" y="209.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">RSS feeds, GDELT</text><text x="82" y="225.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">Aaj, Nation</text>
+<rect x="208" y="168" width="156" height="72" fill="#ffffff" stroke="#000000" stroke-width="1.4"/><text x="286" y="193.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Fetch jobs</text><text x="286" y="209.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">news_rss (hourly)</text><text x="286" y="225.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">news_gdelt, archives</text>
+<path d="M 208,49 A 78,9 0 0 1 364,49 L 364,95 A 78,9 0 0 1 208,95 Z" fill="#f5f5f5" stroke="#4d4d4d" stroke-width="1.4"/><path d="M 208,49 A 78,9 0 0 0 364,49" fill="none" stroke="#4d4d4d" stroke-width="1.4"/><text x="286" y="78.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Raw snapshots</text><text x="286" y="94.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">gzip, never edited</text>
+<path d="M 432,177 A 78,9 0 0 1 588,177 L 588,231 A 78,9 0 0 1 432,231 Z" fill="#f5f5f5" stroke="#4d4d4d" stroke-width="1.4"/><path d="M 432,177 A 78,9 0 0 0 588,177" fill="none" stroke="#4d4d4d" stroke-width="1.4"/><text x="510" y="202.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Article datasets</text><text x="510" y="218.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">HF news/rss/articles</text><text x="510" y="234.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">news/backfill/*</text>
+<rect x="432" y="312" width="156" height="72" fill="#ffffff" stroke="#000000" stroke-width="1.4"/><text x="510" y="337.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">news_finbert</text><text x="510" y="353.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">ProsusAI/finbert</text><text x="510" y="369.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">English rows only</text>
+<path d="M 656,321 A 75,9 0 0 1 806,321 L 806,375 A 75,9 0 0 1 656,375 Z" fill="#f5f5f5" stroke="#4d4d4d" stroke-width="1.4"/><path d="M 656,321 A 75,9 0 0 0 806,321" fill="none" stroke="#4d4d4d" stroke-width="1.4"/><text x="731" y="346.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Sentiment scores</text><text x="731" y="362.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">HF news/sentiment/…</text><text x="731" y="378.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">scores.parquet</text>
+<rect x="656" y="168" width="150" height="72" fill="#ffffff" stroke="#000000" stroke-width="1.4"/><text x="731" y="193.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">news_tags</text><text x="731" y="209.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">rules tags-v1</text><text x="731" y="225.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">universe psx_v1</text>
+<path d="M 862,177 A 78,9 0 0 1 1018,177 L 1018,231 A 78,9 0 0 1 862,231 Z" fill="#f5f5f5" stroke="#4d4d4d" stroke-width="1.4"/><path d="M 862,177 A 78,9 0 0 0 1018,177" fill="none" stroke="#4d4d4d" stroke-width="1.4"/><text x="940" y="202.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Ticker tags</text><text x="940" y="218.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">HF news/tags/tags-v1</text><text x="940" y="234.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">tags.parquet</text>
+<rect x="862" y="312" width="156" height="72" fill="#dae8fc" stroke="#3f6aa8" stroke-width="1.4"/><rect x="994" y="320" width="16" height="18" fill="#dae8fc" stroke="#3f6aa8" stroke-width="1.4"/><rect x="990" y="323" width="8" height="4" fill="#dae8fc" stroke="#3f6aa8" stroke-width="1.4"/><rect x="990" y="331" width="8" height="4" fill="#dae8fc" stroke="#3f6aa8" stroke-width="1.4"/><text x="934" y="339.5" fill="#000000" font-size="13" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold">Sector Agent</text><text x="934" y="355.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">via data/news.py</text><text x="934" y="371.5" fill="#333333" font-size="12" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">≤ 2 per sector</text>
+
+</svg>
+</div>
+<p class="cap">Figure 9.1 — News data pipeline. news_rss runs hourly and news_gdelt daily on GitHub Actions; the Aaj and Nation archive loaders, news_finbert and news_tags are run by hand. The Sector Agent keeps primary, scored, sector-tagged articles first public in the 30 days before the as-of day (cut-off 00:00 Pakistan time) and the two newest per sector.</p>
+<p class="ev"><b>Evidence:</b> <code>backend/jobs/news_rss.py</code>, <code>backend/jobs/news_gdelt.py</code>, <code>backend/jobs/news_finbert.py</code>, <code>backend/jobs/news_tags.py</code>, <code>backend/jobs/config/news_tags.yaml</code>, <code>backend/app/data/news.py</code>, <code>.github/workflows/news_rss_hourly.yml</code>, <code>.github/workflows/news_gdelt_backfill.yml</code></p>
+
+<footer>PSX Multi-Agent Financial Advisor · Software Design Specification · reverse-engineered from commit 8ff879c</footer>
+</div>
+</body>
+</html>
