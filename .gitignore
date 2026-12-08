@@ -6,7 +6,7 @@ prototype.html
 .env
 .env.*
 !.env.example
-.claude/settings.local.json
+.claude/
 
 # --- data: caches, vector store, downloaded documents ---
 # Everything under data/ is reproducible from jobs/ingest_*. Never committed.

@@ -1,7 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Stage, commit and push files when asked to"
-    ]
-  }
-}
