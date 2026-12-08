@@ -43,7 +43,6 @@ line. If that branch changes before it is merged, re-check 01, 02, 03, 06,
     or to Groq.
   - **Times**: the start times shown are in local time (PKT).
 - **Generator**: `docs/sds/build/` (`py -3.12 build.py [filter]`).
-  Validation: `sh check.sh <filter>`.
 - **Status values**:
   - **Implemented**: everything drawn exists and runs in the code.
   - **Partial**: drawn as it exists, but part of it is a prototype or not
